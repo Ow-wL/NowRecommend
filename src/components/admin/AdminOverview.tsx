@@ -1,9 +1,10 @@
-import { useMemo } from 'react';
+import React, { useMemo } from 'react';
 import { AlertTriangle, Bot, Eye, Inbox, LogIn, MessageSquare, Sparkles, UserPlus } from 'lucide-react';
 import { fetchOverview } from '../../api/admin';
 import { DayChart } from '../AdminStats';
 import { Delta, KpiCard, Meter, Notice, Panel, num, short, useLoad } from './common';
 import type { Section } from './AdminConsole';
+import { SOURCE_LABEL, SOURCES } from '../../source';
 
 // 개요 (admin console, 2026-11-26): this period against the one before, the days, and what waits for the admin.
 export function AdminOverview({ token, days, go, stamp }: { token?: string; days: number; go: (s: Section) => void; stamp: number }) {
@@ -12,7 +13,8 @@ export function AdminOverview({ token, days, go, stamp }: { token?: string; days
     if (!data || data.days !== days) return null;
     const pick = (...names: string[]) => data.series.map(d => names.reduce((n, name) => n + (d.counts[name] || 0), 0));
     return { days: data.series.map(d => d.day), visit: pick('visit'), recommend: pick('recommend:food', 'recommend:music'), food: pick('recommend:food'), music: pick('recommend:music'),
-      signup: pick('signup'), login: pick('login'), ai: pick('ai'), errors: pick('client_error') };
+      signup: pick('signup'), login: pick('login'), ai: pick('ai'), errors: pick('client_error'),
+      sources: SOURCES.map(s => ({ source: s, came: pick(`from:${s}`).reduce((a, b) => a + b, 0), reached: pick(`reached:${s}`).reduce((a, b) => a + b, 0) })).filter(r => r.came > 0).sort((a, b) => b.came - a.came) };
   }, [data, days]);
   if (error) return <Notice><strong>{error}</strong></Notice>;
   if (!data || !view) return <div className="ac-skeleton" aria-busy="true">불러오는 중…</div>;
@@ -50,6 +52,15 @@ export function AdminOverview({ token, days, go, stamp }: { token?: string; days
         <button type="button" className="button secondary compact ac-full" onClick={() => go('members')}>회원 관리로</button>
       </Panel>
     </div>
+    <Panel title="들어온 곳" sub={`최근 ${days}일 · 2026-11-30부터 셈 · 링크 출처와 검색·다른 사이트`}>
+      {view.sources.length ? <div className="ac-table-wrap"><table className="ac-table">
+        <thead><tr><th scope="col">어디서</th><th scope="col">들어옴</th><th scope="col">첫 결과까지</th><th scope="col">비율</th></tr></thead>
+        <tbody>{view.sources.map(r => <tr key={r.source}><td>{SOURCE_LABEL[r.source]} <span className="mono muted">{r.source}</span></td><td>{num(r.came)}</td><td>{num(r.reached)}</td>
+          <td>{Math.min(100, Math.round(r.reached / r.came * 100))}% <span className="muted">({r.reached}/{r.came})</span></td></tr>)}</tbody>
+      </table></div> : <p className="ac-empty">아직 출처를 아는 방문이 없어요.</p>}
+      <p className="ac-footnote">나눠 주는 링크 끝에 <code>?from=kakao</code>처럼 붙이면 여기서 따로 세요. 쓸 수 있는 이름: {SOURCES.filter(s => s !== 'search' && s !== 'other').map(s => <code key={s}>{s}</code>).reduce<React.ReactNode[]>((all, c, n) => n ? [...all, ' ', c] : [c], [])}. 목록에 없는 이름은 "그 밖의 곳"으로 세요.
+        "들어옴"은 페이지를 열 때 한 번(새로 고침은 빼고), "첫 결과까지"는 그 방문이 유형 결과·추천 결과·조합 중 하나를 본 경우예요. 날짜는 각각 센 날이라 자정을 넘긴 방문은 갈릴 수 있어요. 친구가 보낸 유형 링크는 자동으로 <code>share</code>예요.</p>
+    </Panel>
     <div className="ac-grid-2">
       <Panel title="하루 가입" sub={`최근 ${days}일`}>
         <DayChart kind="bar" days={view.days} label={`최근 ${days}일 하루 가입 수`} series={[{ name: '가입', color: 'var(--ac-chart-mint)', values: view.signup }]} />

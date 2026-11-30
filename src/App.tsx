@@ -47,9 +47,10 @@ const AdminConsole = lazy(() => import('./components/admin/AdminConsole').then(m
   .catch(() => ({ default: ({ onExit }: { onExit: () => void }) => <AdminUnavailable onExit={onExit} /> })));
 import { LearnLoop } from './components/LearnLoop';
 import { countVisit, sendStat } from './api/stats';
+import { dropFromParam, noteLanding, noteReached } from './source';
 import { TasteReasons } from './components/TasteReasons';
 import { TasteType } from './components/TasteType';
-import { percentsOf, requestForType } from './tasteType';
+import { parseShared, percentsOf, requestForType } from './tasteType';
 import type { SongStatus } from './songCheck';
 import { readStoreResult, writeStore, replaceStore, downloadRecovery, clearBrowserData } from './storage';
 import { DataManagement } from './components/DataManagement';
@@ -112,6 +113,9 @@ export default function App() {
   useEffect(() => { void loadCatalog(); }, []);
   // The admin dashboard counts this browser once a day (only the date is kept here; src/api/stats.ts).
   useEffect(() => { if (apiEnabled()) countVisit(); }, []);
+  // Where this visit came from (?from=, or the referring site; src/source.ts), counted once per tab session, and whether
+  // it got as far as a first result. The ?from= is then taken out of the address so a copied link does not carry it.
+  useEffect(() => { if (apiEnabled()) noteLanding(sendStat); dropFromParam(); }, []);
   const [store, setStore] = useState(loaded.store);
   useLayoutEffect(()=>{const apply=()=>applyAppearance(store.appearance);apply();const media=window.matchMedia('(prefers-color-scheme:dark)');if(store.appearance?.mode!=='system')return;media.addEventListener('change',apply);return ()=>media.removeEventListener('change',apply);},[store.appearance]);
   const [storageBlocked, setStorageBlocked] = useState(loaded.issue === 'damaged');
@@ -293,6 +297,8 @@ export default function App() {
   const repeatedCount = (session.repeatIds || []).filter(id => results.some(r => r.item.id === id) && !session.pinnedIds?.includes(id)).length;
   const unseenLeft = eligibleCandidates(session, store.profiles[session.category], items).filter(i => !session.seenIds?.includes(i.id)).length;
   // AI picks carry the model's own tags, so a missing tag is not a shortage of registered candidates: no off-topic notice for them.
+  // A first result for a visit with a known source (src/source.ts): results on screen.
+  useEffect(() => { if (step === 'results' && results.length > 0 && apiEnabled()) noteReached(sendStat); }, [step, results.length]);
   const offTopicCount = session.conditions.tags.length && session.quality?.engine !== 'ai' ? results.filter(r => !r.item.tags.some(t => session.conditions.tags.includes(t))).length : 0;
 
   const storeNow = useRef(store); storeNow.current = store;
@@ -666,7 +672,7 @@ export default function App() {
         {/* One promise (2026-11-23): tell today's situation in a sentence, get three dishes for it. Music and pairs come after. */}
         <section className="home-hero home-promise">
           <h1><span>오늘 뭐 먹지?</span> <span>한 문장이면 끝.</span></h1>
-          <p>지금 상황을 적으면 내 입맛에 맞는 메뉴 3개를 바로 골라 드려요.</p>
+          <p>지금 상황을 적으면 내 입맛에 맞는 메뉴 3개를 바로 골라 드려요. <b className="promise-free">가입 없이 바로</b></p>
           <form className="promise-form" onSubmit={e => { e.preventDefault(); askFromHome(homeText); }}>
             <label className="sr-only" htmlFor="home-sentence">지금 상황</label>
             <input id="home-sentence" value={homeText} maxLength={300} onChange={e => setHomeText(e.target.value)} placeholder={HOME_HINT[slot]} autoComplete="off" enterKeyHint="go" />
@@ -679,6 +685,11 @@ export default function App() {
           <button className="text-button resume-end" onClick={endRequest}>요청 종료</button>
           <button className="button primary compact" onClick={() => start(session.category)}>이어서 보기</button>
         </section>}
+        {/* The type test is what people send to each other (2026-11-30): on the home page until this browser has a type. */}
+        {!store.tasteTypes?.food && !store.tasteTypes?.music && <button className="home-type-cta" onClick={() => navigate('type')}>
+          <span><strong>나는 어떤 음식·음악 유형일까?</strong><small>3분 테스트 · 16가지 유형 · 친구와 궁합까지</small></span>
+          <span className="home-type-go">테스트 하기 <ArrowRight size={17} /></span>
+        </button>}
         <h2 className="doors-title">이것도 골라 볼까요?</h2>
         <section className="doors doors-more" aria-label="다른 추천">{(['food', 'music'] as Category[]).map(c => <button className={`door ${c}`} key={c} onClick={() => start(c)}>
           <span className="door-copy">
@@ -897,7 +908,7 @@ export default function App() {
 
       {(page === 'terms' || page === 'privacy') && <Legal kind={page} onBack={() => navigate('home')} onOther={() => navigate(page === 'terms' ? 'privacy' : 'terms')} />}
       {page === 'type' && <TasteType items={items} results={store.tasteTypes || {}} likedItems={{ food: store.profiles.food.selected.flatMap(id => { const i = resolveItem(items, id); return i ? [i] : []; }), music: store.profiles.music.selected.flatMap(id => { const i = resolveItem(items, id); return i ? [i] : []; }) }}
-        onSave={(c, result) => { if (result.source === 'quiz' && apiEnabled()) sendStat(`type:${c}`); setStore(s => ({ ...s, tasteTypes: { ...s.tasteTypes, [c]: result } })); }} owner={store.name === '취향 탐험가' ? '' : store.name} onNotice={notify} onEditTaste={editTaste}
+        onSave={(c, result) => { if (result.source === 'quiz' && apiEnabled()) sendStat(`type:${c}`); if (apiEnabled()) noteReached(sendStat); setStore(s => ({ ...s, tasteTypes: { ...s.tasteTypes, [c]: result } })); }} owner={store.name === '취향 탐험가' ? '' : store.name} onNotice={notify} onEditTaste={editTaste}
         onRecommend={(c, result) => { const base = { ...newSession(c), ...requestForType(c, result.code, undefined, percentsOf(result)) }; start(c, base.raw, true); setSession(base); setStep('input'); }} />}
       {page === 'favorites' && <Favorites ids={store.favorites} card={itemCard} onRecommend={recommendSaved} onStart={start}/>}
       {page === 'pair' && <Pairing guard={withHealth} items={items} {...pairingInput()} moment={{ food: momentPreset('food', slot, weather), music: momentPreset('music', slot, weather) }} onChoose={choosePair} onHome={() => navigate('home')} notify={notify} />}
@@ -1001,7 +1012,7 @@ export default function App() {
     </Modal>}
     {healthAsk ? <HealthConsent terms={healthAsk.terms} onDecline={() => setHealthAsk(null)} onAgree={() => { const { proceed } = healthAsk; agreeHealth(); setHealthAsk(null); proceed(); }} />
       : healthOwed.length > 0 && adult && !['terms', 'privacy', 'login'].includes(page) && <HealthConsent existing terms={healthOwed} onAgree={agreeHealth} onDecline={() => { dropHealthTexts(); notify('건강 관련 표현이 든 글을 지웠어요.'); }} />}
-    {!adult && page !== 'terms' && page !== 'privacy' && <AgeGate onConfirm={() => { confirmAdult(); setAdult(true); }} />}
+    {!adult && page !== 'terms' && page !== 'privacy' && <AgeGate friend={!!parseShared(window.location.search)} onConfirm={() => { confirmAdult(); setAdult(true); }} />}
     {dialog === 'changePassword' && account && <Modal neutral title="비밀번호 변경" onClose={() => setDialog(null)}><p className="modal-description">비밀번호를 바꾸면 다른 기기에서는 모두 로그아웃돼요. 이 브라우저는 그대로 로그인되어 있어요.</p><form onSubmit={e => { e.preventDefault(); void submitPasswordChange(); }}><label className="field-title" htmlFor="current-password">현재 비밀번호</label><input id="current-password" type="password" autoComplete="current-password" required minLength={8} maxLength={128} value={deletePassword} onChange={e => setDeletePassword(e.target.value)} /><label className="field-title" htmlFor="new-password">새 비밀번호 <small>8자 이상</small></label><input id="new-password" type="password" autoComplete="new-password" required minLength={8} maxLength={128} value={newPassword} onChange={e => setNewPassword(e.target.value)} />{deleteError && <div className="error-box" role="alert">{deleteError}</div>}<div className="modal-actions"><button type="button" data-safe-focus className="button secondary" onClick={() => setDialog(null)}>취소</button><button className="button primary" disabled={deletePassword.length < 8 || newPassword.length < 8}>비밀번호 변경</button></div></form></Modal>}
     {dialog === 'deleteAccount' && account && <Modal neutral title="계정을 삭제할까요?" onClose={() => setDialog(null)}><p className="modal-description">계정과 계정에 저장된 취향·즐겨찾기·기록을 서버에서 지워요. 이 브라우저의 데이터는 남아 있고, 되돌릴 수 없어요.</p><form onSubmit={async e => { e.preventDefault(); setDeleteError(''); try { await deleteAccount(account.token, deletePassword); sync.forget(); writeAccount(null); setAccount(null); setDialog(null); notify('계정을 삭제했어요. 이 브라우저의 데이터는 그대로예요.'); } catch (err) { setDeleteError(err instanceof ApiError && err.status === 401 ? '비밀번호가 맞지 않아요.' : '계정을 삭제하지 못했어요. 잠시 후 다시 시도해주세요.'); } }}><label className="field-title" htmlFor="delete-password">비밀번호 확인</label><input id="delete-password" type="password" autoComplete="current-password" required minLength={8} value={deletePassword} onChange={e => setDeletePassword(e.target.value)} />{deleteError && <div className="error-box" role="alert">{deleteError}</div>}<div className="modal-actions"><button type="button" data-safe-focus className="button secondary" onClick={() => setDialog(null)}>취소</button><button className="button danger-button" disabled={deletePassword.length < 8}>계정 삭제</button></div></form></Modal>}
     {['reset', 'deleteHistory', 'resetTaste'].includes(dialog || '') && <Modal neutral title={dialog === 'reset' ? '이 브라우저의 데이터를 초기화할까요?' : dialog === 'resetTaste' ? `${categoryLabel[category]} 취향을 초기화할까요?` : '이 추천 기록을 삭제할까요?'} onClose={() => setDialog(null)}><p className="modal-description">{dialog === 'reset' ? account && storageBlocked ? '이 브라우저의 손상된 데이터를 지워요. 로그인 중이라 계정에 저장된 취향·기록을 다시 받아와요.' : account ? '이 브라우저의 취향, 즐겨찾기와 추천 기록을 모두 삭제해요. 로그인 중이라 계정에 저장된 데이터도 함께 지워져요. 이 브라우저에서만 지우려면 내 계정의 "로그아웃하고 이 브라우저에서 지우기"를 쓰세요.' : '이 브라우저의 취향, 즐겨찾기와 추천 기록을 모두 삭제해요.' : dialog === 'resetTaste' ? '이 분야의 선호 항목과 장기 비선호를 삭제해요. 즐겨찾기와 기록은 유지해요.' : '삭제한 기록은 복구할 수 없어요. 취향과 즐겨찾기는 유지해요.'}</p><div className="modal-actions"><button data-safe-focus className="button secondary" onClick={() => setDialog(null)}>취소</button><button className="button danger-button" onClick={() => { if (dialog === 'reset') { if (!clearBrowserData(['nowrecommend-auth-v1', ADULT_KEY])) { notify('데이터를 삭제하지 못했어요.'); setDialog(null); return; } if (storageBlocked) sync.forget(false); setStorageBlocked(false); setStore(emptyStore()); setSession(newSession()); setActive(false); setToast(null); navigate('home'); } else if (dialog === 'resetTaste') { setStore(s => ({ ...s, profiles: { ...s.profiles, [category]: { selected: [], tags: [], disliked: [] } } })); } else setStore(s => ({ ...s, history: s.history.filter(h => h.id !== deleteId) })); setDialog(null); notify('삭제했어요.'); }}>삭제하기</button></div></Modal>}

@@ -214,3 +214,29 @@ def test_mails_sent_before_an_address_is_confirmed_do_not_carry_the_typed_name()
     from app.mail import reset_mail, verify_mail
     for subject, text, html in (verify_mail("확인 evil.example", "https://app.example.com/#/verify/t", 24), reset_mail("확인 evil.example", "https://app.example.com/#/reset/t", 30)):
         assert "evil" not in text and "evil" not in html
+
+
+def test_where_a_visit_came_from_is_counted_by_name_only(world):
+    """src/source.ts (2026-11-30): "from:<source>" and "reached:<source>" for the listed sources; anything else is refused,
+    and neither is kept with the address (only coming in is)."""
+    client, _, app, make, signer = world
+    app.dependency_overrides[get_settings] = lambda: settings(trust_proxy=True)
+    there = {"X-Forwarded-For": "203.0.113.9"}
+    assert client.post("/api/stats", json={"event": "from:kakao"}, headers=there).status_code == 204
+    assert client.post("/api/stats", json={"event": "reached:kakao"}, headers=there).status_code == 204
+    assert client.post("/api/stats", json={"event": "from:somewhere"}, headers=there).status_code == 422
+    assert client.post("/api/stats", json={"event": "reached:"}, headers=there).status_code == 422
+    with make() as s:
+        counted = {row.name: row.count for row in s.scalars(select(StatsDaily))}
+        assert counted == {"from:kakao": 1, "reached:kakao": 1}
+        assert s.scalars(select(AccessLog)).all() == []
+
+
+def test_the_server_and_the_browser_name_the_same_sources():
+    import re
+    from pathlib import Path
+
+    from app.stats import SOURCES
+    text = (Path(__file__).resolve().parents[2] / "src" / "source.ts").read_text(encoding="utf-8")
+    listed = re.search(r"export const SOURCES = \[([^\]]*)\]", text).group(1)
+    assert tuple(re.findall(r"'([a-z]+)'", listed)) == SOURCES

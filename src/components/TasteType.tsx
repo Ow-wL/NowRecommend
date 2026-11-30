@@ -28,6 +28,8 @@ function FriendPanel({ category, shared, friend, mine, items, onStart, onClose }
     <Letters code={friend.code} />
     <h2><span className="sr-only">{friend.code} </span>{typeName(category, friend.code)}</h2>
     {profile && <p className="type-line">{profile.line}</p>}
+    {/* Before the bars (2026-11-30): on a phone they pushed this button under the tab bar, and it is why the link was sent. */}
+    {!compared && <div className="type-actions type-friend-go"><button className="button primary" onClick={onStart}>나도 테스트하고 궁합 보기<ArrowRight size={16} /></button><small>24문장 · 3분 · 가입 없이</small></div>}
     {compared && <div className="type-match">
       <p className="type-match-score" tabIndex={-1}><b>{compared.percent}%</b>{compared.verdict}</p>
       {compared.same.length > 0 && <p><strong>통하는 점</strong>{compared.same.join(', ')}</p>}
@@ -37,7 +39,6 @@ function FriendPanel({ category, shared, friend, mine, items, onStart, onClose }
       <small>재미로 보는 궁합이에요.</small>
     </div>}
     <Leans category={category} percents={percentsOf(friend)} />
-    {!compared && <div className="type-actions"><button className="button primary" onClick={onStart}>나도 테스트하고 궁합 보기<ArrowRight size={16} /></button></div>}
     <button className="text-button" onClick={onClose}>친구 결과 닫기</button>
   </section>;
 }
@@ -50,7 +51,8 @@ export function TasteType({ results, likedItems, items, onSave, onRecommend, onB
   backLabel?: string; /** The person's name on the card and in the link, when they set one. */ owner?: string; onNotice?: (message: string) => void;
 }) {
   const [shared, setShared] = useState<SharedTypes | null>(() => parseShared(window.location.search));
-  const [category, setCategory] = useState<Category>(() => shared && !shared.types.food && shared.types.music ? 'music' : 'food');
+  // ?c=music opens on music (the music type page links here, src/landing.ts).
+  const [category, setCategory] = useState<Category>(() => (shared && !shared.types.food && shared.types.music) || (!shared && new URLSearchParams(window.location.search).get('c') === 'music') ? 'music' : 'food');
   // Answers in progress, one test per field: switching 음식/음악 halfway keeps both (review 2026-11-26).
   const [progress, setProgress] = useState<Record<Category, Answer[] | null>>({ food: null, music: null });
   const answers = progress[category];
@@ -107,6 +109,8 @@ export function TasteType({ results, likedItems, items, onSave, onRecommend, onB
             {profile && <p className="type-line">{profile.line}</p>}
           </div>
         </div>
+        {/* Sending it to a friend is the first thing offered (2026-11-30): it is how the test reaches new people. */}
+        <div className="type-share-top"><button className="button primary" onClick={() => void sendLink()}><Send size={16} />친구에게 보내고 궁합 보기</button></div>
         <ul className="type-glance" aria-label="한눈에 보기">{sides(category, result.code).map((s, n) => <li key={s.letter}><b>{s.letter}</b>{s.label}{percents && <em>{s.letter === AXES[category][n].a ? percents[n] : 100 - percents[n]}%</em>}</li>)}</ul>
         {profile && <ul className="type-quick">
           <li className="good"><small>강점</small><span>{profile.strengths[0]}</span></li>
@@ -119,7 +123,6 @@ export function TasteType({ results, likedItems, items, onSave, onRecommend, onB
           <p><small>티격태격 유형</small><strong>{related.worst.code} {related.worst.name}</strong><span>{related.worst.why}</span></p>
         </div>}
         <div className="type-actions">
-          <button className="button primary" onClick={() => void sendLink()}><Send size={16} />친구에게 보내고 궁합 보기</button>
           {!profile && <button className="button secondary" onClick={() => onRecommend(category, result)}><Sparkles size={16} />이 유형으로 추천받기</button>}
           <button className="button secondary" onClick={begin}><RefreshCw size={16} />다시 테스트</button>
         </div>

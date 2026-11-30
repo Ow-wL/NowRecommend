@@ -1,8 +1,9 @@
 import { apiJson, API_BASE_URL } from './client';
 import { authHeaders } from './auth';
+import type { Source } from '../source';
 
 // The admin dashboard's daily counts (server/app/stats.py, 2026-11-23). Counts only: nothing here names a person.
-export type StatsEvent = 'visit' | 'pair' | 'type:food' | 'type:music';
+export type StatsEvent = 'visit' | 'pair' | 'type:food' | 'type:music' | `from:${Source}` | `reached:${Source}`;
 export type StatsDay = { day: string; counts: Record<string, number> };
 export type StatsBoard = { days: StatsDay[]; totals: { accounts: number; confirmedAccounts: number; feedback: number; openReports: number } };
 

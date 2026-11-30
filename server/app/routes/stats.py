@@ -19,7 +19,7 @@ from ..stats import CLIENT_EVENTS, EVENTS, count, today
 from .reports import require_admin
 
 router = APIRouter()
-ClientEvent = Literal["visit", "pair", "type:food", "type:music"]
+ClientEvent = Literal[CLIENT_EVENTS]  # type: ignore[valid-type] - the names are fixed in stats.py
 assert set(ClientEvent.__args__) == set(CLIENT_EVENTS)
 
 
