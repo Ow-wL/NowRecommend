@@ -1,10 +1,11 @@
 // @ts-nocheck — this file runs in Node (the build), and the project carries no Node type definitions; the app's own
 // code under src/ is checked as before.
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { landingPages, sitemap } from './src/landing';
 
 /** What a built site needs beyond the bundle (2026-11-17). None of it runs on the dev server.
  *  - Where the site lives (VITE_PUBLIC_URL) goes into the link-preview tags, so moving hosts is a build setting.
@@ -19,10 +20,10 @@ function site(env: Record<string, string>): Plugin {
   // The commit, then the moment of the build: the same commit built again with other settings is another release to the
   // service worker too (its page and files differ), so the worker is replaced and the page's mark tells the two apart.
   const build = (env.VITE_RELEASE || '').toLowerCase().replace(/[^0-9a-z]/g, '').slice(0, 12) + Date.now().toString(36);
-  let outDir = 'dist';
+  let outDir = 'dist', building = false;  // the dev server calls closeBundle too, when it stops
   return {
     name: 'nowrecommend-site',
-    configResolved(config) { outDir = config.build.outDir; },
+    configResolved(config) { outDir = config.build.outDir; building = config.command === 'build'; },
     transformIndexHtml: { order: 'post', handler(html, context) {
       const page = html.replaceAll('__PUBLIC_URL__', publicUrl);
       if (context.server) return page;  // the dev server injects scripts of its own; the policy is for what is shipped
@@ -45,6 +46,14 @@ function site(env: Record<string, string>): Plugin {
       // The shared type link's page (public/type/index.html) is copied as it is; its preview needs the site's address too.
       const typePage = join(outDir, 'type', 'index.html');
       if (existsSync(typePage)) writeFileSync(typePage, readFileSync(typePage, 'utf8').replaceAll('__PUBLIC_URL__', publicUrl));
+      // Pages a search engine can read, the sitemap, and where robots.txt points to it (src/landing.ts, 2026-11-30).
+      if (!building) return;
+      for (const p of landingPages(publicUrl)) { mkdirSync(join(outDir, p.path), { recursive: true }); writeFileSync(join(outDir, p.path, 'index.html'), p.html); }
+      writeFileSync(join(outDir, 'sitemap.xml'), sitemap(publicUrl));
+      const robots = join(outDir, 'robots.txt');
+      if (existsSync(robots)) writeFileSync(robots, `${readFileSync(robots, 'utf8').trimEnd()}
+Sitemap: ${publicUrl}sitemap.xml
+`);
       const worker = join(outDir, 'sw.js');
       if (existsSync(worker)) writeFileSync(worker, readFileSync(worker, 'utf8').replaceAll('__BUILD__', build));
     },

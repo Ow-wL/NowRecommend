@@ -72,6 +72,21 @@ test('a release ships its icons, its own address in link previews and a cache na
   await friend.goto('/type/?t=f-SHTA#/type');
   await expect(friend).toHaveURL(/\/\?t=f-SHTA#\/type$/);
   await friend.close();
+  // Pages a search engine can read, in the sitemap that robots.txt names (2026-11-30, src/landing.ts).
+  const robots = await (await request.get('/robots.txt')).text();
+  const sitemapUrl = robots.match(/^Sitemap: (https:\/\/\S+\/sitemap\.xml)$/m)?.[1];
+  expect(sitemapUrl).toBeTruthy();
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  for (const path of ['food-type/', 'music-type/', 'menu/']) {
+    expect(sitemap).toContain(`${path}</loc>`);
+    const landing = await request.get(`/${path}`);
+    expect(landing.status()).toBe(200);
+    const html = await landing.text();
+    expect(html).toMatch(/<link rel="canonical" href="https:\/\/[^"]+\/(food-type|music-type|menu)\/" \/>/);
+    expect(html).not.toMatch(/<script|noindex|__PUBLIC_URL__/);
+  }
+  // The home page has words before the app starts, for a search engine that does not run it.
+  expect(await (await request.get('/')).text()).toContain('<h1>오늘 뭐 먹지? 한 문장이면 끝.</h1>');
   const worker = await (await request.get('/sw.js')).text();
   expect(worker).not.toContain('__BUILD__');
   const build = worker.match(/const BUILD = '([0-9a-z]+)'/)?.[1];
