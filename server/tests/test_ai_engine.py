@@ -241,3 +241,55 @@ def test_a_spare_replaces_a_pick_that_turns_out_already_seen(catalog):
     names = [r["item"]["name"] for r in answer["results"]]
     assert names == ["새 곡", "예비 곡"]
     assert "blocked_id=1" in answer["meta"]["issues"]
+
+
+def test_songs_sent_often_lately_go_behind_the_others_while_there_are_spares(catalog):
+    """2026-12-02: the same hits answered unrelated requests ("Super Shy" in 11 of 49). A song in three or more answers of the
+    last two weeks goes after the songs that were not, and still fills in when picks would run short."""
+    from datetime import datetime, timedelta, timezone
+
+    from app.ai_engine import overused_songs
+    from app.ai_items import ai_item_id
+
+    first = FakeModel({"picks": [pick("Super Shy", "NewJeans")]})
+    with client_for(catalog, first) as client:  # puts the song in the catalog as an AI item, and its id in a log
+        client.post("/api/recommend", json={"category": "music", "count": 1})
+    hit = ai_item_id("music", "Super Shy", "NewJeans")
+    old = datetime.now(timezone.utc) - timedelta(days=30)
+    catalog.add_all([RecommendationLog(category="music", conditions={}, params={}, candidate_ids=[], candidate_scores={}, result_ids=[hit], mode="rag")
+                     for _ in range(2)] + [RecommendationLog(category="music", conditions={}, params={}, candidate_ids=[], candidate_scores={}, result_ids=[hit],
+                                                             mode="rag", created_at=old) for _ in range(5)])
+    other = ai_item_id("music", "Hype Boy", "NewJeans")  # two recent answers and old ones: not overused
+    with client_for(catalog, FakeModel({"picks": [pick("Hype Boy", "NewJeans")]})) as client:
+        client.post("/api/recommend", json={"category": "music", "count": 1})
+    catalog.add_all([RecommendationLog(category="music", conditions={}, params={}, candidate_ids=[], candidate_scores={}, result_ids=[other], mode="rag")
+                     for _ in range(2)] + [RecommendationLog(category="music", conditions={}, params={}, candidate_ids=[], candidate_scores={}, result_ids=[other],
+                                                             mode="rag", created_at=old) for _ in range(3)])
+    catalog.commit()
+    assert overused_songs(catalog, cached=False) == {"supershynewjeans"}  # three recent answers; old ones do not count
+
+    model = FakeModel({"picks": [pick("Super Shy", "NewJeans"), pick("다른 곡", "다른 가수"), pick("셋째 곡", "셋째 가수")]})
+    with client_for(catalog, model) as client:
+        two = client.post("/api/recommend", json={"category": "music", "count": 2}).json()
+        three = client.post("/api/recommend", json={"category": "music", "count": 3, "seenIds": []}).json()
+    assert [r["item"]["name"] for r in two["results"]] == ["다른 곡", "셋째 곡"]
+    assert [r["item"]["name"] for r in three["results"]][-1] == "Super Shy"  # no spare left: it still fills in
+
+
+def test_a_store_title_is_shown_but_the_song_keeps_its_id(catalog, monkeypatch):
+    """The store's title goes out ("혜화동", not the invented "혜화동 (또는 로터리)"), but the id stays the model's: a song seen
+    under the old name is still seen (GPT review, 2026-12-02)."""
+    from app import ai_engine
+    from app.ai_items import ai_item_id
+    from app.song_store import SongStore
+
+    def store(path, params, timeout):
+        return [{"trackId": 1, "trackName": "혜화동", "artistName": "동물원"}] if params.get("term") == "동물원 혜화동" else []
+    monkeypatch.setattr(ai_engine, "song_store", lambda: SongStore(store))
+    model = FakeModel({"picks": [pick("혜화동 (또는 로터리)", "동물원"), pick("다른 곡", "다른 가수")]})
+    with client_for(catalog, model) as client:
+        first = client.post("/api/recommend", json={"category": "music", "count": 1}).json()
+        again = client.post("/api/recommend", json={"category": "music", "count": 1, "seenIds": [first["results"][0]["item"]["id"]]}).json()
+    assert first["results"][0]["item"]["name"] == "혜화동"
+    assert first["results"][0]["item"]["id"] == ai_item_id("music", "혜화동 (또는 로터리)", "동물원")
+    assert [r["item"]["name"] for r in again["results"]] == ["다른 곡"]

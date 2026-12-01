@@ -8,8 +8,10 @@ catalog pipeline (recommend.recommend) instead of returning nothing.
 import logging
 import time
 import uuid
+from collections import Counter
 from collections.abc import Callable, Collection, Mapping
 from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -18,13 +20,13 @@ from .ai_items import is_ai_pick, item_label, labels_for, persist_picks
 from .catalog import catalog_version, public_item, reviewed_items
 from .config import get_settings
 from .llm.client import JsonModel
-from .llm.free import FreePick, FreeValidation, build_payload, recommend_free, validate_free
+from .llm.free import FreePick, FreeValidation, build_payload, pick_key, recommend_free, split_label, validate_free
 from .models import Item, RecommendationLog
 from .parsing.rules import situation_text
 from .recommend import PipelineConfig, recommend
 from .retrieval.reasons import NO_TASTE_REASON
 from .schemas import RecommendRequest
-from .song_store import MISSING, UNKNOWN, SongStore, song_store
+from .song_store import MISSING, ORDER, UNKNOWN, SongStore, song_store
 from .vocab import get_vocab
 
 log = logging.getLogger(__name__)
@@ -46,10 +48,34 @@ class AiAnswer:
     error: str | None = None
 
 
+OVERUSED_DAYS, OVERUSED_MIN, OVERUSED_MAX, OVERUSED_TTL = 14, 3, 40, 600.0
+_overused_cache: dict[str, tuple[float, set[str]]] = {}
+
+
+def overused_songs(session: Session, category: str = "music", now: datetime | None = None, cached: bool = True) -> set[str]:
+    """Songs the service has sent often lately (2026-12-02): over the last two weeks, those in OVERUSED_MIN answers or more,
+    the most frequent OVERUSED_MAX, as pick keys. The evaluation saw the same hits answer unrelated requests ("Super Shy" in
+    11 of 49), and the operator found the lists samey; these go behind the other picks while there are spares."""
+    # Read again at most every ten minutes per process: two weeks of logs on every request would be wasted work (GPT review).
+    hit = _overused_cache.get(category)
+    if cached and hit and time.monotonic() - hit[0] < OVERUSED_TTL:
+        return hit[1]
+    since = (now or datetime.now(timezone.utc)) - timedelta(days=OVERUSED_DAYS)
+    rows = session.scalars(select(RecommendationLog.result_ids).where(RecommendationLog.category == category, RecommendationLog.created_at >= since)).all()
+    counts = Counter(i for ids in rows for i in dict.fromkeys(ids or []))
+    common = sorted((i for i, n in counts.items() if n >= OVERUSED_MIN), key=lambda i: -counts[i])
+    # Labels first, then the cut: a logged id whose item is gone takes no place among the forty.
+    labels = labels_for(session, common, category)[:OVERUSED_MAX] if common else []
+    found = {pick_key(*split_label(label)) for label in labels}
+    _overused_cache[category] = (time.monotonic(), found)
+    return found
+
+
 def ask_picks(request: RecommendRequest, model: JsonModel, liked: list[str], disliked: list[str], avoid: list[str], wanted: int,
-              dishes: Mapping[str, Collection[str]] | None, store: SongStore | None = None) -> FreeValidation:
+              dishes: Mapping[str, Collection[str]] | None, store: SongStore | None = None, overused: Collection[str] = ()) -> FreeValidation:
     """The model's answer after the server's checks, with no database: what production sends is what the evaluation measures.
-    `store` (music): songs Apple's store lists go first, so a spare replaces one it does not list."""
+    `store` (music): songs Apple's store lists go first, so a spare replaces one it does not list. `overused` (pick keys,
+    overused_songs): within the same store standing, these go after the others."""
     category, conditions, profile = request.category, request.conditions, request.profile
     vocab = get_vocab().for_category(category)
     # Checks drop picks after the model answers, so it is asked for a few spare ones; only `wanted` go out.
@@ -67,11 +93,26 @@ def ask_picks(request: RecommendRequest, model: JsonModel, liked: list[str], dis
     raw, reference = recommend_free(model, category, payload)
     validation = validate_free(raw, wanted, [*avoid, *disliked, *liked, *profile.customNames], [*vocab.conditionTags, *vocab.extraTags],
                                detail_required=not food, excluded_values=vocab.blocked(conditions.excluded) if conditions.excluded else None, years=years,
-                               dishes=dishes, rank=store.rank if store and not food else None, reference=None if food else reference)
+                               dishes=dishes, rank=None if food else _ranker(store, set(overused)), reference=None if food else reference)
     validation.reference = reference
     # Read in the request log: how often an unlisted or unchecked song still went out.
     validation.issues.update(f"store_{p.listed}" for p in validation.picks if p.listed in (MISSING, UNKNOWN))
     return validation
+
+
+def _ranker(store: SongStore | None, overused: set[str]) -> Callable[[list[FreePick]], list[FreePick]] | None:
+    """Store standing first (listed, unknown, unlisted), then songs not sent often lately before those that were."""
+    if store is None and not overused:
+        return None
+
+    def rank(picks: list[FreePick]) -> list[FreePick]:
+        ranked = store.rank(picks) if store else picks
+        tier = (lambda p: ORDER[p.listed or UNKNOWN]) if store else (lambda p: 0)
+        demoted = sum(pick_key(p.name, p.detail) in overused for p in ranked)
+        if demoted:
+            log.info("ai engine: %d overused picks moved back", demoted)
+        return sorted(ranked, key=lambda p: (tier(p), pick_key(p.name, p.detail) in overused))
+    return rank
 
 
 def ask_model(session: Session, request: RecommendRequest, model: JsonModel) -> AiAnswer:
@@ -91,7 +132,8 @@ def ask_model(session: Session, request: RecommendRequest, model: JsonModel) -> 
     avoid = list(dict.fromkeys([*labels_for(session, [*request.seenIds, *request.excludedIds], category), *(item_label(r) for r in pinned_rows),
                                 *(item_label(r) for r in hidden[:60])]))
     dishes = {r.name: {*r.tags, *r.ingredients} for r in reviewed_items(session) if r.category == "food"} if category == "food" else None
-    validation = ask_picks(request, model, liked, disliked, avoid, wanted, dishes, song_store())
+    overused = overused_songs(session) if category == "music" else set()
+    validation = ask_picks(request, model, liked, disliked, avoid, wanted, dishes, song_store(), overused)
     # A pick that resolved to an item the client already saw or excluded (same song, different spelling) is dropped too,
     # and a spare takes its place (2026-11-24: before, the answer simply came back one short).
     blocked = {*request.seenIds, *request.excludedIds, *profile.disliked, *(r.id for r in pinned_rows)}
@@ -143,6 +185,8 @@ def recommend_ai(session: Session, request: RecommendRequest, model: JsonModel |
         if not has_taste:
             taste = NO_TASTE_REASON
         item = public_item(row)
+        if pick and pick.shown:  # the store's title (song_store.shown_title); the id stays the model's, so seen and excluded songs still match
+            item["name"] = pick.shown
         results.append({"item": item, "tasteReason": taste, "contextReason": context,
                         **({"confidence": confidence} if confidence else {}), **({"aiPick": True} if is_ai_pick(row.id) or pick else {}),
                         **({"broad": True} if pick and pick.broad else {})})
