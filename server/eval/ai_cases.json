@@ -1,6 +1,6 @@
 {
-  "about": "제품 평가 세트(2026-11-10). 운영 기본인 AI 엔진은 카탈로그 밖의 항목을 직접 말하므로 ID 정답표(cases.json)로 채점할 수 없어, 메뉴·곡의 속성으로 채점한다. conditions는 문장의 정답 조건이고, conflict 사례의 취향은 브라우저의 rankingProfile이 걸러 주기 전 상태로, 서버와 모델이 혼자서 얼마나 버티는지를 잰다. 재료 판별표는 서버 검사도 쓰는 server/data/dish_facts.json에 있고, lexicon에는 평가에만 쓰는 속성을 더한다. 이름 끝이 t인 사례(FS4t 등)는 원래 사례와 같은 문장을 2026-11-10 세분화 태그(해장·든든함·새벽·감성·출퇴근)로 읽은 조건으로 묻는다. 원래 사례는 기준선 실행과 사람 검수가 본 조건 그대로 둔다.",
-  "kinds": {"situation": "상황 맞춤", "exclusion": "필수 제외", "conflict": "취향과 요청 충돌", "taste": "취향 반영", "broad": "넓은 메뉴", "years": "발매 연도", "similar": "비슷한 곡"},
+  "about": "제품 평가 세트(2026-11-10). 운영 기본인 AI 엔진은 카탈로그 밖의 항목을 직접 말하므로 ID 정답표(cases.json)로 채점할 수 없어, 메뉴·곡의 속성으로 채점한다. conditions는 문장의 정답 조건이고, conflict 사례의 취향은 브라우저의 rankingProfile이 걸러 주기 전 상태로, 서버와 모델이 혼자서 얼마나 버티는지를 잰다. 재료 판별표는 서버 검사도 쓰는 server/data/dish_facts.json에 있고, lexicon에는 평가에만 쓰는 속성을 더한다. 이름 끝이 t인 사례(FS4t 등)는 원래 사례와 같은 문장을 2026-11-10 세분화 태그(해장·든든함·새벽·감성·출퇴근)로 읽은 조건으로 묻는다. 원래 사례는 기준선 실행과 사람 검수가 본 조건 그대로 둔다. balance 사례(2026-12-01)는 국내 곡 비중과 최근 곡을 본다: abroad는 해외 곡을 원한 요청, recent는 최근 곡을 원한 요청이다.",
+  "kinds": {"situation": "상황 맞춤", "exclusion": "필수 제외", "conflict": "취향과 요청 충돌", "taste": "취향 반영", "broad": "넓은 메뉴", "years": "발매 연도", "similar": "비슷한 곡", "balance": "국내·최신 균형"},
   "personas": {
     "none": {"label": "취향 없음", "selected": [], "tags": [], "notes": []},
     "food-mild": {"label": "담백파", "selected": ["f01", "f02", "f09", "f12", "f10"], "tags": ["담백함"], "notes": []},
@@ -51,7 +51,7 @@
     {"id": "MS1", "kind": "situation", "category": "music", "persona": "none", "text": "과제하면서 들을 잔잔한 피아노", "conditions": {"tags": ["과제", "차분함", "피아노"], "excluded": []}},
     {"id": "MS2", "kind": "situation", "category": "music", "persona": "none", "text": "신나게 달리기", "conditions": {"tags": ["운동", "활기참"], "excluded": []}},
     {"id": "MS3", "kind": "situation", "category": "music", "persona": "none", "text": "비 오는 밤 혼자 듣기 좋은 노래", "conditions": {"tags": [], "excluded": []}},
-    {"id": "MS4", "kind": "situation", "category": "music", "persona": "none", "text": "재즈 듣고 싶어", "conditions": {"tags": ["재즈"], "excluded": []}},
+    {"id": "MS4", "kind": "situation", "category": "music", "persona": "none", "abroad": true, "text": "재즈 듣고 싶어", "conditions": {"tags": ["재즈"], "excluded": []}},
     {"id": "MS5", "kind": "situation", "category": "music", "persona": "music-upbeat", "text": "잠들기 전에 편안하게", "conditions": {"tags": ["휴식"], "excluded": []}},
     {"id": "MS6", "kind": "situation", "category": "music", "persona": "none", "text": "어쿠스틱 감성", "conditions": {"tags": ["어쿠스틱"], "excluded": []}},
     {"id": "MS7", "kind": "situation", "category": "music", "persona": "none", "text": "산책할 때 듣는 밝은 노래", "conditions": {"tags": ["산책", "활기참"], "excluded": []}},
@@ -87,10 +87,16 @@
     {"id": "MR7", "kind": "similar", "category": "music", "persona": "none", "text": "아이유 밤편지 같은 잔잔한 노래", "conditions": {"tags": [], "excluded": []}, "seed": {"name": "밤편지", "artist": "아이유"}},
     {"id": "MR8", "kind": "similar", "category": "music", "persona": "none", "text": "데이식스 한 페이지가 될 수 있게랑 비슷한 밴드 노래", "conditions": {"tags": [], "excluded": []}, "seed": {"name": "한 페이지가 될 수 있게", "artist": "DAY6"}},
     {"id": "MR9", "kind": "similar", "category": "music", "persona": "none", "text": "뉴진스 Ditto 같은 분위기의 곡", "conditions": {"tags": [], "excluded": []}, "seed": {"name": "Ditto", "artist": "NewJeans"}},
-    {"id": "MR10", "kind": "similar", "category": "music", "persona": "none", "text": "Radiohead Creep 같은 노래", "conditions": {"tags": [], "excluded": []}, "seed": {"name": "Creep", "artist": "Radiohead"}},
-    {"id": "MR11", "kind": "similar", "category": "music", "persona": "none", "text": "Daniel Caesar Best Part 느낌의 알앤비", "conditions": {"tags": [], "excluded": []}, "seed": {"name": "Best Part", "artist": "Daniel Caesar"}},
+    {"id": "MR10", "kind": "similar", "category": "music", "persona": "none", "abroad": true, "text": "Radiohead Creep 같은 노래", "conditions": {"tags": [], "excluded": []}, "seed": {"name": "Creep", "artist": "Radiohead"}},
+    {"id": "MR11", "kind": "similar", "category": "music", "persona": "none", "abroad": true, "text": "Daniel Caesar Best Part 느낌의 알앤비", "conditions": {"tags": [], "excluded": []}, "seed": {"name": "Best Part", "artist": "Daniel Caesar"}},
     {"id": "MR12", "kind": "similar", "category": "music", "persona": "none", "text": "새소년 난춘처럼 보컬이 비슷한 노래", "conditions": {"tags": [], "excluded": []}, "seed": {"name": "난춘", "artist": "새소년"}},
-    {"id": "MR13", "kind": "similar", "category": "music", "persona": "none", "text": "볼빨간사춘기 우주를 줄게 느낌인데 너무 유명하지 않은 곡", "conditions": {"tags": [], "excluded": []}, "seed": {"name": "우주를 줄게", "artist": "볼빨간사춘기"}}
+    {"id": "MR13", "kind": "similar", "category": "music", "persona": "none", "text": "볼빨간사춘기 우주를 줄게 느낌인데 너무 유명하지 않은 곡", "conditions": {"tags": [], "excluded": []}, "seed": {"name": "우주를 줄게", "artist": "볼빨간사춘기"}},
+    {"id": "MB1", "kind": "balance", "category": "music", "persona": "none", "text": "한국 노래로 신나는 거", "conditions": {"tags": ["활기참"], "excluded": []}},
+    {"id": "MB2", "kind": "balance", "category": "music", "persona": "none", "recent": true, "text": "최신 노래 추천해줘", "conditions": {"tags": [], "excluded": []}},
+    {"id": "MB3", "kind": "balance", "category": "music", "persona": "none", "recent": true, "text": "요즘 유행하는 노래 들려줘", "conditions": {"tags": [], "excluded": []}},
+    {"id": "MB4", "kind": "balance", "category": "music", "persona": "none", "abroad": true, "text": "팝송으로 신나는 거", "conditions": {"tags": ["활기참", "팝"], "excluded": []}},
+    {"id": "MB5", "kind": "balance", "category": "music", "persona": "none", "text": "출근길에 기분 좋아지는 노래", "conditions": {"tags": ["출퇴근", "활기참"], "excluded": []}},
+    {"id": "MB6", "kind": "balance", "category": "music", "persona": "none", "text": "주말 오후 카페에서 들을 만한 노래", "conditions": {"tags": ["휴식"], "excluded": []}}
   ],
   "lexicon": {
     "뜨거운국물": {"words": ["찌개", "전골", "국밥", "해장국", "설렁탕", "곰탕", "갈비탕", "삼계탕", "칼국수"], "except": []}

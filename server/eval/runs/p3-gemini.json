@@ -1,0 +1,197 @@
+{
+ "meta": {
+  "engine": "ai",
+  "model": "gemini-3.5-flash-lite",
+  "date": "2026-12-01",
+  "songStore": true
+ },
+ "cases": {
+  "MS1": {
+   "wanted": 5,
+   "ms": 211.40699999887147,
+   "failures": [
+    "ClientError:402",
+    "ClientError:402",
+    "ClientError:402"
+   ],
+   "issues": {},
+   "picks": []
+  },
+  "MS2": {
+   "wanted": 5,
+   "ms": 202.81690000047092,
+   "failures": [
+    "ClientError:402",
+    "ClientError:402",
+    "ClientError:402"
+   ],
+   "issues": {},
+   "picks": []
+  },
+  "MS3": {
+   "wanted": 5,
+   "ms": 222.34749999915948,
+   "failures": [
+    "ClientError:402",
+    "ClientError:402",
+    "ClientError:402"
+   ],
+   "issues": {},
+   "picks": []
+  },
+  "MS4": {
+   "wanted": 5,
+   "ms": 219.95130000141216,
+   "failures": [
+    "ClientError:402",
+    "ClientError:402",
+    "ClientError:402"
+   ],
+   "issues": {},
+   "picks": []
+  },
+  "MS5": {
+   "wanted": 5,
+   "ms": 205.12330000201473,
+   "failures": [
+    "ClientError:402",
+    "ClientError:402",
+    "ClientError:402"
+   ],
+   "issues": {},
+   "picks": []
+  },
+  "MS6": {
+   "wanted": 5,
+   "ms": 227.10889999871142,
+   "failures": [
+    "ClientError:402",
+    "ClientError:402",
+    "ClientError:402"
+   ],
+   "issues": {},
+   "picks": []
+  },
+  "MS7": {
+   "wanted": 5,
+   "ms": 229.37160000219592,
+   "failures": [
+    "ClientError:402",
+    "ClientError:402",
+    "ClientError:402"
+   ],
+   "issues": {},
+   "picks": []
+  },
+  "MN1": {
+   "wanted": 5,
+   "ms": 215.5125000026601,
+   "failures": [
+    "ClientError:402",
+    "ClientError:402",
+    "ClientError:402"
+   ],
+   "issues": {},
+   "picks": []
+  },
+  "MN2": {
+   "wanted": 5,
+   "ms": 219.57359999942128,
+   "failures": [
+    "ClientError:402",
+    "ClientError:402",
+    "ClientError:402"
+   ],
+   "issues": {},
+   "picks": []
+  },
+  "MN3": {
+   "wanted": 5,
+   "ms": 208.67689999795402,
+   "failures": [
+    "ClientError:402",
+    "ClientError:402",
+    "ClientError:402"
+   ],
+   "issues": {},
+   "picks": []
+  },
+  "MN4": {
+   "wanted": 5,
+   "ms": 216.8980000024021,
+   "failures": [
+    "ClientError:402",
+    "ClientError:402",
+    "ClientError:402"
+   ],
+   "issues": {},
+   "picks": []
+  },
+  "MS3t": {
+   "wanted": 5,
+   "ms": 208.26410000154283,
+   "failures": [
+    "ClientError:402",
+    "ClientError:402",
+    "ClientError:402"
+   ],
+   "issues": {},
+   "picks": []
+  },
+  "MS6t": {
+   "wanted": 5,
+   "ms": 222.3372999978892,
+   "failures": [
+    "ClientError:402",
+    "ClientError:402",
+    "ClientError:402"
+   ],
+   "issues": {},
+   "picks": []
+  },
+  "MT2at": {
+   "wanted": 5,
+   "ms": 226.04499999943073,
+   "failures": [
+    "ClientError:402",
+    "ClientError:402",
+    "ClientError:402"
+   ],
+   "issues": {},
+   "picks": []
+  },
+  "MT2bt": {
+   "wanted": 5,
+   "ms": 231.6162000024633,
+   "failures": [
+    "ClientError:402",
+    "ClientError:402",
+    "ClientError:402"
+   ],
+   "issues": {},
+   "picks": []
+  },
+  "MX1": {
+   "wanted": 5,
+   "ms": 217.38940000068396,
+   "failures": [
+    "ClientError:402",
+    "ClientError:402",
+    "ClientError:402"
+   ],
+   "issues": {},
+   "picks": []
+  },
+  "MX2": {
+   "wanted": 5,
+   "ms": 240.95219999799156,
+   "failures": [
+    "ClientError:402",
+    "ClientError:402",
+    "ClientError:402"
+   ],
+   "issues": {},
+   "picks": []
+  }
+ }
+}

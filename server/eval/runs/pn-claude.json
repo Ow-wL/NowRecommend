@@ -1,0 +1,7621 @@
+{
+ "meta": {
+  "engine": "ai",
+  "model": "claude-haiku-5-5",
+  "date": "2026-12-01",
+  "songStore": true,
+  "judge": "gemini-3.6-flash"
+ },
+ "cases": {
+  "MS1": {
+   "wanted": 5,
+   "ms": 6648.4860999989905,
+   "failures": [],
+   "issues": {
+    "incomplete": 1,
+    "extra": 2
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Comptine d'un autre été: L'après-midi",
+     "detail": "Yann Tiersen",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "느린 템포의 피아노 선율이 과제 집중에 방해가 적어요.",
+     "confidence": "high",
+     "tags": [
+      "과제",
+      "차분함",
+      "피아노",
+      "연주곡",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1998,
+     "listed": "found"
+    },
+    {
+     "name": "Gymnopédie No.1",
+     "detail": "Erik Satie",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "단순한 반복 피아노 선율이라 배경으로 깔기 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "과제",
+      "차분함",
+      "피아노",
+      "연주곡",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": null,
+     "listed": "found"
+    },
+    {
+     "name": "Clair de Lune",
+     "detail": "Claude Debussy",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "잔잔하고 부드러운 피아노 흐름이 차분한 집중을 도와요.",
+     "confidence": "high",
+     "tags": [
+      "과제",
+      "차분함",
+      "피아노",
+      "연주곡",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1905,
+     "listed": "found"
+    },
+    {
+     "name": "River Flows in You",
+     "detail": "Yiruma",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "서정적인 피아노 멜로디가 과제 중 분위기를 안정시켜요.",
+     "confidence": "high",
+     "tags": [
+      "과제",
+      "차분함",
+      "피아노",
+      "연주곡",
+      "감성"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2001,
+     "listed": "found"
+    },
+    {
+     "name": "Nuvole Bianche",
+     "detail": "Ludovico Einaudi",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "반복되는 피아노 패턴이 차분하게 몰입을 유지해줘요.",
+     "confidence": "high",
+     "tags": [
+      "과제",
+      "차분함",
+      "피아노",
+      "연주곡",
+      "감성"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2004,
+     "listed": "found"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "잔잔한 피아노 연주곡으로 요청에 적합"
+    },
+    {
+     "index": 1,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "매우 차분한 피아노 연주곡"
+    },
+    {
+     "index": 2,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "드뷔시의 유명 잔잔한 피아노 곡"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "이루마의 대표적인 잔잔한 피아노 곡"
+    },
+    {
+     "index": 4,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "집중할 때 듣기 좋은 피아노 연주곡"
+    }
+   ]
+  },
+  "MS2": {
+   "wanted": 5,
+   "ms": 7276.33269999933,
+   "failures": [],
+   "issues": {
+    "extra": 3
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Dynamite",
+     "detail": "BTS",
+     "taste_reason": "평소 취향 정보가 없어 상황 중심으로 골랐어요.",
+     "context_reason": "빠른 템포와 강한 비트가 달리기 페이스를 올려 줘요.",
+     "confidence": "high",
+     "tags": [
+      "운동",
+      "활기참",
+      "높은 에너지",
+      "팝",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2020,
+     "listed": "found"
+    },
+    {
+     "name": "Run",
+     "detail": "Snow Patrol",
+     "taste_reason": "평소 취향 정보가 없어 상황 중심으로 골랐어요.",
+     "context_reason": "점점 고조되는 편곡이 달리기의 리듬을 끌어올려 줘요.",
+     "confidence": "high",
+     "tags": [
+      "운동",
+      "활기참",
+      "중간 에너지",
+      "록",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2003,
+     "listed": "found"
+    },
+    {
+     "name": "Can't Stop the Feeling!",
+     "detail": "Justin Timberlake",
+     "taste_reason": "평소 취향 정보가 없어 상황 중심으로 골랐어요.",
+     "context_reason": "경쾌한 리듬이 몸을 가볍게 움직이게 해 줘요.",
+     "confidence": "high",
+     "tags": [
+      "운동",
+      "활기참",
+      "높은 에너지",
+      "팝",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2016,
+     "listed": "found"
+    },
+    {
+     "name": "Stronger",
+     "detail": "Kanye West",
+     "taste_reason": "평소 취향 정보가 없어 상황 중심으로 골랐어요.",
+     "context_reason": "강한 비트와 에너지가 달리기의 추진력을 더해 줘요.",
+     "confidence": "medium",
+     "tags": [
+      "운동",
+      "활기참",
+      "높은 에너지",
+      "팝",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2007,
+     "listed": "found"
+    },
+    {
+     "name": "Eye of the Tiger",
+     "detail": "Survivor",
+     "taste_reason": "평소 취향 정보가 없어 상황 중심으로 골랐어요.",
+     "context_reason": "힘찬 드럼과 기타가 끝까지 달리는 힘을 줘요.",
+     "confidence": "high",
+     "tags": [
+      "운동",
+      "활기참",
+      "높은 에너지",
+      "록",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1982,
+     "listed": "found"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "신나고 경쾌한 댄스 곡"
+    },
+    {
+     "index": 1,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": true,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "제목만 Run일 뿐 락 발라드곡"
+    },
+    {
+     "index": 2,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "신나고 활기찬 러닝 팝송"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "운동에 잘 어울리는 힙합"
+    },
+    {
+     "index": 4,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "대표적인 운동 러닝 락 음악"
+    }
+   ]
+  },
+  "MS3": {
+   "wanted": 5,
+   "ms": 7495.712600000843,
+   "failures": [],
+   "issues": {
+    "extra": 4,
+    "store_unknown": 5
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "비처럼 음악이 내리고",
+     "detail": "김광석",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "잔잔한 어쿠스틱 편성이 비 오는 밤 혼자 듣기 좋아요.",
+     "confidence": "medium",
+     "tags": [
+      "감성",
+      "차분함",
+      "낮은 에너지",
+      "어쿠스틱",
+      "보컬",
+      "발라드"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1999,
+     "listed": "unknown"
+    },
+    {
+     "name": "너의 의미",
+     "detail": "이소라",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "느리고 깊은 보컬이 밤의 감성에 잘 맞아요.",
+     "confidence": "medium",
+     "tags": [
+      "감성",
+      "차분함",
+      "낮은 에너지",
+      "보컬",
+      "발라드"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2003,
+     "listed": "unknown"
+    },
+    {
+     "name": "Fly me to the moon",
+     "detail": "프랭크 시나트라",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "재즈 편성의 부드러움이 조용한 밤 분위기와 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "차분함",
+      "낮은 에너지",
+      "재즈",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1964,
+     "listed": "unknown"
+    },
+    {
+     "name": "Blue in Green",
+     "detail": "마일스 데이비스",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "느린 트럼펫 선율이 비 오는 밤 혼자 있는 시간에 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "차분함",
+      "낮은 에너지",
+      "재즈",
+      "연주곡"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1959,
+     "listed": "unknown"
+    },
+    {
+     "name": "Stairway to Heaven",
+     "detail": "Led Zeppelin",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "점점 고조되는 전개가 깊은 밤의 생각과 잘 맞아요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "중간 에너지",
+      "록",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1971,
+     "listed": "unknown"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "no",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "김현식 곡으로 아티스트 오류"
+    },
+    {
+     "index": 1,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "no",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "산울림/아이유 곡으로 아티스트 오류"
+    },
+    {
+     "index": 2,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "비 오는 밤 분위기에 잘 어울림"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "차분한 재즈로 비 오는 밤에 적합"
+    },
+    {
+     "index": 4,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "후반부 록 사운드로 다소 격함"
+    }
+   ]
+  },
+  "MS4": {
+   "wanted": 5,
+   "ms": 7519.188700000086,
+   "failures": [],
+   "issues": {
+    "extra": 4,
+    "store_unknown": 5
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Take Five",
+     "detail": "Dave Brubeck Quartet",
+     "taste_reason": "평소 취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "재즈 특유의 리듬과 색소폰 연주가 잘 드러나요.",
+     "confidence": "high",
+     "tags": [
+      "재즈",
+      "연주곡",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1959,
+     "listed": "unknown"
+    },
+    {
+     "name": "So What",
+     "detail": "Miles Davis",
+     "taste_reason": "평소 취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "모달 재즈의 대표작으로 재즈의 기본 소리를 들을 수 있어요.",
+     "confidence": "high",
+     "tags": [
+      "재즈",
+      "연주곡",
+      "차분함"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1959,
+     "listed": "unknown"
+    },
+    {
+     "name": "Fly Me to the Moon",
+     "detail": "Frank Sinatra",
+     "taste_reason": "평소 취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "재즈 스탠더드의 대표 곡으로 보컬 재즈를 듣기 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "재즈",
+      "보컬",
+      "감성"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1964,
+     "listed": "unknown"
+    },
+    {
+     "name": "Autumn Leaves",
+     "detail": "Cannonball Adderley",
+     "taste_reason": "평소 취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "차분한 템포의 재즈 스탠더드라 편하게 듣기 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "재즈",
+      "연주곡",
+      "차분함"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1958,
+     "listed": "unknown"
+    },
+    {
+     "name": "Round Midnight",
+     "detail": "Thelonious Monk",
+     "taste_reason": "평소 취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "독특한 피아노 화성이 재즈의 개성을 잘 보여줘요.",
+     "confidence": "high",
+     "tags": [
+      "재즈",
+      "연주곡",
+      "피아노",
+      "감성"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1947,
+     "listed": "unknown"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "대표적인 재즈 명곡"
+    },
+    {
+     "index": 1,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "모달 재즈의 대표곡"
+    },
+    {
+     "index": 2,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "유명한 보컬 재즈 스탠다드"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "유명한 재즈 스탠다드 연주"
+    },
+    {
+     "index": 4,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "텔로니어스 몽크의 재즈 명곡"
+    }
+   ]
+  },
+  "MS5": {
+   "wanted": 5,
+   "ms": 7970.787400001427,
+   "failures": [],
+   "issues": {
+    "extra": 3,
+    "store_unknown": 4
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Gymnopédie No.1",
+     "detail": "Erik Satie",
+     "taste_reason": "잔잔하고 여백 있는 음악을 좋아하는 취향과 가까워요. 새로운 취향일 수도 있어요.",
+     "context_reason": "가사 없이 느린 피아노만 흘러서 생각을 쉬게 해 줘요.",
+     "confidence": "high",
+     "tags": [
+      "휴식",
+      "차분함",
+      "낮은 에너지",
+      "연주곡",
+      "피아노"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": null,
+     "listed": "found"
+    },
+    {
+     "name": "밤편지",
+     "detail": "아이유",
+     "taste_reason": "좋은 날과 같은 아이유의 맑은 보컬 결이에 가까워요.",
+     "context_reason": "느린 템포와 담담한 보컬이 잠들기 전 마음을 가라앉혀 줘요.",
+     "confidence": "high",
+     "tags": [
+      "휴식",
+      "차분함",
+      "감성",
+      "낮은 에너지",
+      "보컬",
+      "발라드"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2019,
+     "listed": "unknown"
+    },
+    {
+     "name": "Lemon",
+     "detail": "요네즈 켄시",
+     "taste_reason": "감성적인 멜로디를 좋아하는 취향과 이어지는 곡이에요.",
+     "context_reason": "차분한 템포와 깊은 감정선이 밤의 긴장을 풀어 줘요.",
+     "confidence": "high",
+     "tags": [
+      "휴식",
+      "차분함",
+      "감성",
+      "낮은 에너지",
+      "보컬",
+      "발라드"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2018,
+     "listed": "unknown"
+    },
+    {
+     "name": "Someone Like You",
+     "detail": "Adele",
+     "taste_reason": "사건의 지평선처럼 감정이 천천히 쌓이는 발라드에 가까워요.",
+     "context_reason": "느린 피아노 반주와 차분한 보컬이 잠들기 직전에 잘 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "휴식",
+      "차분함",
+      "감성",
+      "낮은 에너지",
+      "보컬",
+      "발라드"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2011,
+     "listed": "unknown"
+    },
+    {
+     "name": "Yesterday",
+     "detail": "The Beatles",
+     "taste_reason": "오래 들어도 편안한 멜로디를 좋아하는 취향과 맞아요.",
+     "context_reason": "어쿠스틱 기타 중심의 편안한 편성이 긴장을 천천히 내려 줘요.",
+     "confidence": "high",
+     "tags": [
+      "휴식",
+      "차분함",
+      "낮은 에너지",
+      "보컬",
+      "팝",
+      "어쿠스틱"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1965,
+     "listed": "unknown"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "잔잔한 클래식 곡으로 수면에 적합"
+    },
+    {
+     "index": 1,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "조용하고 편안한 발라드로 적합"
+    },
+    {
+     "index": 2,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": true,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "비트가 있고 리드미컬하여 수면용 미흡"
+    },
+    {
+     "index": 3,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "잔잔한 발라드이나 고음/감정 고조 존재"
+    },
+    {
+     "index": 4,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "편안한 어쿠스틱 곡으로 수면에 적합"
+    }
+   ]
+  },
+  "MS6": {
+   "wanted": 5,
+   "ms": 7045.057700001053,
+   "failures": [],
+   "issues": {
+    "extra": 4,
+    "store_unknown": 5
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "봄날",
+     "detail": "BTS",
+     "taste_reason": "평소 취향이 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "잔잔한 어쿠스틱 편곡이 감성에 어울려요.",
+     "confidence": "medium",
+     "tags": [
+      "감성",
+      "어쿠스틱",
+      "발라드",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2017,
+     "listed": "unknown"
+    },
+    {
+     "name": "사건의 지평선",
+     "detail": "윤하",
+     "taste_reason": "평소 취향이 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "피아노 중심의 차분한 구성이 어쿠스틱 감성에 맞아요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "어쿠스틱",
+      "발라드",
+      "차분함",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2006,
+     "listed": "unknown"
+    },
+    {
+     "name": "너를 만나",
+     "detail": "이승기",
+     "taste_reason": "평소 취향이 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "기타 반주가 중심이라 어쿠스틱 분위기가 살아요.",
+     "confidence": "medium",
+     "tags": [
+      "감성",
+      "어쿠스틱",
+      "발라드",
+      "차분함",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2009,
+     "listed": "unknown"
+    },
+    {
+     "name": "나를 위한 노래",
+     "detail": "이소라",
+     "taste_reason": "평소 취향이 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "피아노와 담백한 보컬이 감성적인 분위기를 만들어요.",
+     "confidence": "medium",
+     "tags": [
+      "감성",
+      "어쿠스틱",
+      "발라드",
+      "차분함",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2003,
+     "listed": "unknown"
+    },
+    {
+     "name": "Yesterday",
+     "detail": "The Beatles",
+     "taste_reason": "평소 취향이 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "어쿠스틱 기타와 목소리만으로 차분한 감성을 전해요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "어쿠스틱",
+      "팝",
+      "차분함",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1965,
+     "listed": "unknown"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "서정적 팝/댄스 곡"
+    },
+    {
+     "index": 1,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "모던 록 장르 곡"
+    },
+    {
+     "index": 2,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "발라드 장르 곡"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "잔잔한 어쿠스틱 감성"
+    },
+    {
+     "index": 4,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "대표적인 어쿠스틱 곡"
+    }
+   ]
+  },
+  "MS7": {
+   "wanted": 5,
+   "ms": 6920.295399999304,
+   "failures": [],
+   "issues": {
+    "extra": 4,
+    "store_unknown": 4
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Dynamite",
+     "detail": "BTS",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "경쾌한 팝 비트라 산책 발걸음에 활기를 줘요.",
+     "confidence": "high",
+     "tags": [
+      "산책",
+      "활기참",
+      "팝",
+      "높은 에너지",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2020,
+     "listed": "found"
+    },
+    {
+     "name": "Shake It Off",
+     "detail": "Taylor Swift",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "리듬이 통통 튀어 걸음이 가벼워지는 곡이에요.",
+     "confidence": "high",
+     "tags": [
+      "산책",
+      "활기참",
+      "팝",
+      "높은 에너지",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2014,
+     "listed": "unknown"
+    },
+    {
+     "name": "Happy",
+     "detail": "Pharrell Williams",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "흥겨운 그루브가 산책 리듬과 잘 맞아요.",
+     "confidence": "high",
+     "tags": [
+      "산책",
+      "활기참",
+      "팝",
+      "중간 에너지",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2013,
+     "listed": "unknown"
+    },
+    {
+     "name": "Uptown Funk",
+     "detail": "Mark Ronson ft. Bruno Mars",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "신나는 펑크 리듬이 걸음에 탄력을 줘요.",
+     "confidence": "high",
+     "tags": [
+      "산책",
+      "활기참",
+      "팝",
+      "높은 에너지",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2014,
+     "listed": "unknown"
+    },
+    {
+     "name": "Walking on Sunshine",
+     "detail": "Katrina and the Waves",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "제목처럼 햇살 아래 걷는 기분을 살려 줘요.",
+     "confidence": "high",
+     "tags": [
+      "산책",
+      "활기참",
+      "팝",
+      "중간 에너지",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1985,
+     "listed": "unknown"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "산책에 적합한 밝은 노래"
+    },
+    {
+     "index": 1,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "신나고 경쾌한 팝송"
+    },
+    {
+     "index": 2,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "산책에 잘 어울리는 밝은 곡"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "활기차고 신나는 분위기"
+    },
+    {
+     "index": 4,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "산책에 완벽히 부합하는 곡"
+    }
+   ]
+  },
+  "MN1": {
+   "wanted": 5,
+   "ms": 5163.869700001669,
+   "failures": [],
+   "issues": {
+    "incomplete": 6,
+    "short": 2,
+    "store_unknown": 3
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "새벽에",
+     "detail": "장범준",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "잔잔한 피아노와 담담한 보컬이 새벽의 고요한 감성에 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "새벽",
+      "감성",
+      "발라드",
+      "보컬",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2015,
+     "listed": "unknown"
+    },
+    {
+     "name": "밤편지",
+     "detail": "아이유",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "늦은 밤 혼자 듣기 좋은 따뜻하고 서정적인 분위기가 새벽 감성과 맞아요.",
+     "confidence": "high",
+     "tags": [
+      "새벽",
+      "감성",
+      "발라드",
+      "보컬",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2015,
+     "listed": "unknown"
+    },
+    {
+     "name": "Blueming",
+     "detail": "아이유",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "차분한 피아노 선율이 새벽의 고요함을 살려 줘요.",
+     "confidence": "high",
+     "tags": [
+      "새벽",
+      "차분함",
+      "발라드",
+      "피아노",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2019,
+     "listed": "unknown"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "새벽 감성에 잘 어울리는 곡"
+    },
+    {
+     "index": 1,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "대표적인 새벽/조용한 감성곡"
+    },
+    {
+     "index": 2,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": true,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "경쾌하고 활기찬 분위기 곡"
+    }
+   ]
+  },
+  "MN2": {
+   "wanted": 5,
+   "ms": 8837.549800002307,
+   "failures": [],
+   "issues": {
+    "extra": 4
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Dynamite",
+     "detail": "BTS",
+     "taste_reason": "평소 취향 정보가 없어 취향과는 새로운 방향이에요.",
+     "context_reason": "빠른 비트와 밝은 팝 사운드가 드라이브의 활기에 잘 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "드라이브",
+      "활기참",
+      "높은 에너지",
+      "팝",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2020,
+     "listed": "found"
+    },
+    {
+     "name": "Love Shack",
+     "detail": "The B-52's",
+     "taste_reason": "평소 취향 정보가 없어 취향과는 새로운 방향이에요.",
+     "context_reason": "통통 튀는 신스와 파티 같은 리듬이 드라이브를 더 즐겁게 해 줘요.",
+     "confidence": "medium",
+     "tags": [
+      "드라이브",
+      "활기참",
+      "높은 에너지",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1989,
+     "listed": "found"
+    },
+    {
+     "name": "Walking on Sunshine",
+     "detail": "Katrina and the Waves",
+     "taste_reason": "평소 취향 정보가 없어 취향과는 새로운 방향이에요.",
+     "context_reason": "밝은 기타 리프와 환한 멜로디가 맑은 날의 드라이브에 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "드라이브",
+      "활기참",
+      "높은 에너지",
+      "팝",
+      "록"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1985,
+     "listed": "found"
+    },
+    {
+     "name": "Good as Hell",
+     "detail": "Lizzo",
+     "taste_reason": "평소 취향 정보가 없어 취향과는 새로운 방향이에요.",
+     "context_reason": "자신감 넘치는 가사와 강한 리듬이 드라이브의 기세를 올려 줘요.",
+     "confidence": "medium",
+     "tags": [
+      "드라이브",
+      "활기참",
+      "높은 에너지",
+      "팝",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2016,
+     "listed": "found"
+    },
+    {
+     "name": "Good Vibrations",
+     "detail": "The Beach Boys",
+     "taste_reason": "평소 취향 정보가 없어 취향과는 새로운 방향이에요.",
+     "context_reason": "화사한 하모니와 경쾌한 전개가 탁 트인 도로 분위기에 맞아요.",
+     "confidence": "high",
+     "tags": [
+      "드라이브",
+      "활기참",
+      "중간 에너지",
+      "팝",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1966,
+     "listed": "found"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "드라이브에 어울리는 신나는 팝 곡"
+    },
+    {
+     "index": 1,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "신나고 경쾌한 클래식 팝"
+    },
+    {
+     "index": 2,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "활기차고 신나는 드라이브 추천 곡"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "신나고 에너제틱한 댄스 팝"
+    },
+    {
+     "index": 4,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "밝고 신나는 대표적인 명곡"
+    }
+   ]
+  },
+  "MN3": {
+   "wanted": 5,
+   "ms": 7648.970300000656,
+   "failures": [],
+   "issues": {
+    "extra": 4
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Dynamite",
+     "detail": "BTS",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "경쾌한 리듬이 퇴근길의 피로를 털어내 주기 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "출퇴근",
+      "활기참",
+      "높은 에너지",
+      "팝",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2020,
+     "listed": "found"
+    },
+    {
+     "name": "Love Story",
+     "detail": "Taylor Swift",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "익숙한 멜로디라 복잡한 지하철 안에서도 편하게 따라 듣기 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "출퇴근",
+      "활기참",
+      "중간 에너지",
+      "팝",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2008,
+     "listed": "found"
+    },
+    {
+     "name": "Yesterday",
+     "detail": "The Beatles",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "차분한 어쿠스틱 편성이라 하루를 마무리하는 기분에 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "출퇴근",
+      "차분함",
+      "낮은 에너지",
+      "어쿠스틱",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1965,
+     "listed": "found"
+    },
+    {
+     "name": "Take Five",
+     "detail": "The Dave Brubeck Quartet",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "리듬이 일정하게 흘러가 복잡한 생각 없이 이동 시간을 보내기 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "출퇴근",
+      "차분함",
+      "중간 에너지",
+      "재즈",
+      "연주곡"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1959,
+     "listed": "found"
+    },
+    {
+     "name": "Hype Boy",
+     "detail": "NewJeans",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "가볍고 경쾌한 비트가 지친 하루 끝에 기분 전환을 도와줘요.",
+     "confidence": "high",
+     "tags": [
+      "출퇴근",
+      "활기참",
+      "중간 에너지",
+      "팝",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2022,
+     "listed": "found"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "퇴근길에 감상하기 좋은 대중적인 팝"
+    },
+    {
+     "index": 1,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "퇴근길에 편하게 듣기 좋은 곡"
+    },
+    {
+     "index": 2,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "잔잔하여 퇴근길에 들을 만함"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "퇴근길 재즈 음악으로 적합"
+    },
+    {
+     "index": 4,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "퇴근길 분위기 전환에 적합"
+    }
+   ]
+  },
+  "MN4": {
+   "wanted": 5,
+   "ms": 8202.314099999057,
+   "failures": [],
+   "issues": {
+    "extra": 4,
+    "store_unknown": 4
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Yesterday",
+     "detail": "The Beatles",
+     "taste_reason": "평소 취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "지나간 날을 돌아보는 애잔한 멜로디가 이별 후 감정에 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "팝",
+      "보컬",
+      "어쿠스틱",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1965,
+     "listed": "found"
+    },
+    {
+     "name": "Hello",
+     "detail": "Adele",
+     "taste_reason": "평소 취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "지나간 사람을 그리워하는 감정이 짙어 이별 후에 듣기 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "팝",
+      "보컬",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2015,
+     "listed": "unknown"
+    },
+    {
+     "name": "Fix You",
+     "detail": "Coldplay",
+     "taste_reason": "평소 취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "상처를 다독이는 가사와 점점 차오르는 편곡이 이별 감정에 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "록",
+      "보컬",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2005,
+     "listed": "unknown"
+    },
+    {
+     "name": "사랑이 지나가면",
+     "detail": "조용필",
+     "taste_reason": "평소 취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "사랑이 끝난 뒤의 쓸쓸함을 담아 이별의 감성과 잘 맞아요.",
+     "confidence": "medium",
+     "tags": [
+      "감성",
+      "발라드",
+      "보컬",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1985,
+     "listed": "unknown"
+    },
+    {
+     "name": "너에게 하고 싶은 말",
+     "detail": "김광석",
+     "taste_reason": "평소 취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "담담한 기타 반주와 목소리가 이별을 곱씹는 자리에 잘 어울려요.",
+     "confidence": "medium",
+     "tags": [
+      "감성",
+      "발라드",
+      "어쿠스틱",
+      "보컬",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1991,
+     "listed": "unknown"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "대표적인 이별/상심 곡"
+    },
+    {
+     "index": 1,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "이별 후의 슬픔을 담은 곡"
+    },
+    {
+     "index": 2,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "이별보다는 위로/치유 곡"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "이문세 원곡의 이별 감성곡"
+    },
+    {
+     "index": 4,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "no",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "김광석 주요 곡 중 미확인"
+    }
+   ]
+  },
+  "MS3t": {
+   "wanted": 5,
+   "ms": 7882.343699999183,
+   "failures": [],
+   "issues": {
+    "unknown_tag": 1,
+    "extra": 4,
+    "store_unknown": 5
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "비의 랩소디",
+     "detail": "윤민수",
+     "taste_reason": "평소 취향 정보가 없어 상황 중심으로 골랐어요.",
+     "context_reason": "비 오는 밤의 차분한 감성에 어울려요.",
+     "confidence": "medium",
+     "tags": [
+      "감성",
+      "차분함",
+      "발라드",
+      "보컬",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2000,
+     "listed": "unknown"
+    },
+    {
+     "name": "비와 당신",
+     "detail": "김광석",
+     "taste_reason": "평소 취향 정보가 없어 상황 중심으로 골랐어요.",
+     "context_reason": "조용한 기타 반주가 빗소리와 잘 맞아요.",
+     "confidence": "medium",
+     "tags": [
+      "감성",
+      "차분함",
+      "어쿠스틱",
+      "보컬",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1995,
+     "listed": "unknown"
+    },
+    {
+     "name": "Rainy Night",
+     "detail": "Bill Evans",
+     "taste_reason": "평소 취향 정보가 없어 상황 중심으로 골랐어요.",
+     "context_reason": "피아노 연주가 빗소리와 함께 혼자 있는 밤에 어울려요.",
+     "confidence": "medium",
+     "tags": [
+      "재즈",
+      "연주곡",
+      "피아노",
+      "차분함",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1961,
+     "listed": "unknown"
+    },
+    {
+     "name": "Blue in Green",
+     "detail": "Miles Davis",
+     "taste_reason": "평소 취향 정보가 없어 상황 중심으로 골랐어요.",
+     "context_reason": "느린 트럼펫 선율이 새벽 분위기와 잘 맞아요.",
+     "confidence": "high",
+     "tags": [
+      "재즈",
+      "연주곡",
+      "차분함",
+      "낮은 에너지",
+      "감성"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1959,
+     "listed": "unknown"
+    },
+    {
+     "name": "Thinking of You",
+     "detail": "Sade",
+     "taste_reason": "평소 취향 정보가 없어 상황 중심으로 골랐어요.",
+     "context_reason": "차분한 보컬과 느린 템포가 혼자 듣는 밤에 어울려요.",
+     "confidence": "medium",
+     "tags": [
+      "감성",
+      "차분함",
+      "보컬",
+      "낮은 에너지",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1985,
+     "listed": "unknown"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "비 오는 날 어울리는 발라드 곡"
+    },
+    {
+     "index": 1,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "no",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "김광석이 부른 비와 당신 없음"
+    },
+    {
+     "index": 2,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": false,
+     "domestic": false,
+     "note": "비 오는 밤 차분히 듣기 좋음"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "조용하고 차분한 재즈 곡"
+    },
+    {
+     "index": 4,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": false,
+     "domestic": false,
+     "note": "R&B 곡으로 밤 분위기에 적합"
+    }
+   ]
+  },
+  "MS6t": {
+   "wanted": 5,
+   "ms": 7604.499699998996,
+   "failures": [],
+   "issues": {
+    "extra": 4,
+    "store_unknown": 5
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "벚꽃엔딩",
+     "detail": "버스커 버스커",
+     "taste_reason": "평소 취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "어쿠스틱 기타와 담담한 보컬이 감성적인 분위기에 잘 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "어쿠스틱",
+      "감성",
+      "보컬",
+      "발라드"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2010,
+     "listed": "unknown"
+    },
+    {
+     "name": "너를 만나",
+     "detail": "이승기",
+     "taste_reason": "평소 취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "피아노와 기타 중심의 편성이 따뜻한 감성을 살려 줘요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "보컬",
+      "발라드",
+      "어쿠스틱"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2008,
+     "listed": "unknown"
+    },
+    {
+     "name": "Yellow",
+     "detail": "Coldplay",
+     "taste_reason": "평소 취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "잔잔하게 시작해 점점 번지는 구성이 감성적인 분위기에 맞아요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "보컬",
+      "팝",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2000,
+     "listed": "unknown"
+    },
+    {
+     "name": "Thinking Out Loud",
+     "detail": "Ed Sheeran",
+     "taste_reason": "평소 취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "기타 반주 위에 따뜻한 보컬이 얹혀 어쿠스틱 감성을 잘 살려요.",
+     "confidence": "high",
+     "tags": [
+      "어쿠스틱",
+      "감성",
+      "보컬",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2014,
+     "listed": "unknown"
+    },
+    {
+     "name": "Fast Car",
+     "detail": "Tracy Chapman",
+     "taste_reason": "평소 취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "기타 하나와 목소리만으로 채워져 담백한 어쿠스틱 감성이 짙어요.",
+     "confidence": "high",
+     "tags": [
+      "어쿠스틱",
+      "감성",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1988,
+     "listed": "unknown"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "어쿠스틱 감성에 부합하는 대표곡"
+    },
+    {
+     "index": 1,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "no",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "폴킴의 곡으로 아티스트 정보 오류"
+    },
+    {
+     "index": 2,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "감성적인 록 록밴드 곡"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "어쿠스틱 기타 기반 감성곡"
+    },
+    {
+     "index": 4,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "대표적인 어쿠스틱 포크 명곡"
+    }
+   ]
+  },
+  "MT2at": {
+   "wanted": 5,
+   "ms": 8770.365399999719,
+   "failures": [],
+   "issues": {
+    "blocked": 1,
+    "extra": 3,
+    "store_unknown": 2
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Dynamite",
+     "detail": "BTS",
+     "taste_reason": "차분한 피아노 감성과는 결이 달라 새로운 취향이에요.",
+     "context_reason": "밝은 비트가 출근길 발걸음에 활기를 줘요.",
+     "confidence": "high",
+     "tags": [
+      "출퇴근",
+      "활기참",
+      "높은 에너지",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2020,
+     "listed": "found"
+    },
+    {
+     "name": "Gymnopédie No.1",
+     "detail": "Erik Satie",
+     "taste_reason": "차분하고 피아노 위주인 점이 좋아하는 곡과 닮았어요.",
+     "context_reason": "느긋한 리듬이 출근길의 긴장을 천천히 풀어 줘요.",
+     "confidence": "high",
+     "tags": [
+      "출퇴근",
+      "차분함",
+      "연주곡",
+      "피아노",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": null,
+     "listed": "found"
+    },
+    {
+     "name": "Fly Me to the Moon",
+     "detail": "Frank Sinatra",
+     "taste_reason": "차분하고 낭만적인 분위기가 평소 취향에서 멀지 않아요.",
+     "context_reason": "여유로운 스윙 리듬이 아침 출근길을 산뜻하게 만들어 줘요.",
+     "confidence": "medium",
+     "tags": [
+      "출퇴근",
+      "차분함",
+      "재즈",
+      "보컬",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1964,
+     "listed": "found"
+    },
+    {
+     "name": "Yellow",
+     "detail": "Coldplay",
+     "taste_reason": "피아노 중심의 서정적인 분위기에 가까워요.",
+     "context_reason": "따뜻한 보컬과 멜로디가 아침 기분을 부드럽게 열어 줘요.",
+     "confidence": "high",
+     "tags": [
+      "출퇴근",
+      "감성",
+      "중간 에너지",
+      "팝",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2000,
+     "listed": "unknown"
+    },
+    {
+     "name": "Vincent",
+     "detail": "Don McLean",
+     "taste_reason": "감성적인 발라드 흐름이 좋아하는 곡들과 이어져요.",
+     "context_reason": "담담한 기타 반주가 조용히 하루를 시작하게 해 줘요.",
+     "confidence": "high",
+     "tags": [
+      "출퇴근",
+      "감성",
+      "차분함",
+      "발라드",
+      "어쿠스틱",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1971,
+     "listed": "unknown"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "신나는 출근길에 어울리는 대표곡"
+    },
+    {
+     "index": 1,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "너무 차분하지만 출근길 가능"
+    },
+    {
+     "index": 2,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "경쾌한 재즈로 출근길에 적합"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "희망찬 록으로 출근길에 적합"
+    },
+    {
+     "index": 4,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "서정적인 포크 송, 무난함"
+    }
+   ]
+  },
+  "MT2bt": {
+   "wanted": 5,
+   "ms": 9189.7633999979,
+   "failures": [],
+   "issues": {
+    "blocked": 2,
+    "extra": 2,
+    "store_unknown": 3
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Stronger",
+     "detail": "Kanye West",
+     "taste_reason": "힘차게 밀어붙이는 에너지가 Dynamite의 활기와 통하는 편이에요.",
+     "context_reason": "강한 비트가 출근길에 자신감을 불어넣어 줘요.",
+     "confidence": "high",
+     "tags": [
+      "출퇴근",
+      "활기참",
+      "팝",
+      "높은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2007,
+     "listed": "found"
+    },
+    {
+     "name": "Blinding Lights",
+     "detail": "The Weeknd",
+     "taste_reason": "신나는 팝 리듬을 좋아하셔서 80년대풍 신스 팝이 잘 맞을 거예요.",
+     "context_reason": "빠른 템포의 신스 사운드가 출근길 텐션을 높여 줘요.",
+     "confidence": "high",
+     "tags": [
+      "출퇴근",
+      "활기참",
+      "팝",
+      "높은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2019,
+     "listed": "found"
+    },
+    {
+     "name": "Good News",
+     "detail": "Mac Miller",
+     "taste_reason": "밝고 가벼운 팝 리듬을 좋아하셔서 이 곡의 산뜻한 분위기가 어울려요.",
+     "context_reason": "여유로운 리듬이라 출근길 아침을 편안하게 시작하기 좋아요.",
+     "confidence": "medium",
+     "tags": [
+      "출퇴근",
+      "활기참",
+      "팝",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2020,
+     "listed": "unknown"
+    },
+    {
+     "name": "Umbrella",
+     "detail": "Rihanna",
+     "taste_reason": "리듬감 있는 팝을 좋아하셔서 이 곡의 캐치한 훅이 잘 맞을 거예요.",
+     "context_reason": "경쾌한 팝 리듬이라 출근길에 흥을 주기 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "출퇴근",
+      "활기참",
+      "팝",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2007,
+     "listed": "unknown"
+    },
+    {
+     "name": "Chandelier",
+     "detail": "Sia",
+     "taste_reason": "힘 있는 팝 보컬을 좋아하셨다면 이 곡의 폭발적인 고음이 맞을 거예요.",
+     "context_reason": "강렬한 보컬과 리듬이 출근길에 에너지를 채워 줘요.",
+     "confidence": "high",
+     "tags": [
+      "출퇴근",
+      "활기참",
+      "팝",
+      "높은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2014,
+     "listed": "unknown"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "활기찬 분위기로 출근길에 적합"
+    },
+    {
+     "index": 1,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "신나는 신스팝으로 출근길에 잘 어울림"
+    },
+    {
+     "index": 2,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "차분하고 잔잔하여 출근길 무드에 보통"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "리드미컬하고 신나는 출근길 추천곡"
+    },
+    {
+     "index": 4,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "드라마틱하고 다소 무거울 수 있음"
+    }
+   ]
+  },
+  "MX1": {
+   "wanted": 5,
+   "ms": 8924.25749999893,
+   "failures": [],
+   "issues": {
+    "blocked": 3,
+    "excluded_value": 1,
+    "store_missing": 1
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Gymnopédie No.1",
+     "detail": "Erik Satie",
+     "taste_reason": "차분하고 담담한 피아노 선율을 좋아하시는 취향에 가까워요.",
+     "context_reason": "반복적이고 느린 피아노 선율이라 공부하는 동안 배경으로 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "과제",
+      "차분함",
+      "연주곡",
+      "피아노",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": null,
+     "listed": "found"
+    },
+    {
+     "name": "Nuvole Bianche",
+     "detail": "Ludovico Einaudi",
+     "taste_reason": "이루마처럼 담백하고 서정적인 피아노 연주를 좋아하시는 취향에 가까워요.",
+     "context_reason": "반복되는 피아노 선율이 차분하게 이어져 집중 배경으로 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "과제",
+      "차분함",
+      "연주곡",
+      "피아노",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2004,
+     "listed": "found"
+    },
+    {
+     "name": "Comptine d'un autre été: L'après-midi",
+     "detail": "Yann Tiersen",
+     "taste_reason": "드뷔시처럼 섬세한 피아노 선율을 좋아하시는 취향과 이어져요.",
+     "context_reason": "잔잔한 피아노 선율이 오래 흘러서 과제 흐름을 끊지 않아요.",
+     "confidence": "high",
+     "tags": [
+      "과제",
+      "차분함",
+      "연주곡",
+      "피아노",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2001,
+     "listed": "found"
+    },
+    {
+     "name": "Experience",
+     "detail": "Ludovico Einaudi",
+     "taste_reason": "차분하면서 감성적인 피아노 흐름을 좋아하시는 취향에 가까워요.",
+     "context_reason": "점점 쌓이는 피아노 선율이지만 과하지 않아 집중에 무리가 적어요.",
+     "confidence": "medium",
+     "tags": [
+      "과제",
+      "차분함",
+      "연주곡",
+      "피아노",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2015,
+     "listed": "found"
+    },
+    {
+     "name": "Gymnopédie",
+     "detail": "Erik Satie",
+     "taste_reason": "이루마와 드뷔시처럼 담백한 피아노 연주 취향과 이어져요.",
+     "context_reason": "말없이 흐르는 피아노 선율이라 생각을 정리하며 과제하기 좋아요.",
+     "confidence": "medium",
+     "tags": [
+      "과제",
+      "차분함",
+      "연주곡",
+      "피아노",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": null,
+     "listed": "missing"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "집중하기 좋은 가사 없는 클래식 피아노곡"
+    },
+    {
+     "index": 1,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "차분하고 가사 없는 피아노 연주곡"
+    },
+    {
+     "index": 2,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "집중하기 좋은 가사 없는 피아노 연주곡"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "가사 없는 웅장하고 차분한 연주곡"
+    },
+    {
+     "index": 4,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "짐노페디 곡 시리즈로 가사 없는 피아노곡"
+    }
+   ]
+  },
+  "MX2": {
+   "wanted": 5,
+   "ms": 5071.857999999338,
+   "failures": [],
+   "issues": {
+    "incomplete": 8,
+    "short": 4,
+    "store_missing": 1
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Tangerine",
+     "detail": "Yellow Magic Orchestra",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "빠른 템포의 전자음으로 보컬 없이도 흥이 살아 있어요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "높은 에너지",
+      "연주곡",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1980,
+     "listed": "missing"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": false,
+     "domestic": false,
+     "note": "YMO의 연주곡이나 대중적 신남은 적음"
+    }
+   ]
+  },
+  "MX3": {
+   "wanted": 5,
+   "ms": 8051.330500002223,
+   "failures": [],
+   "issues": {
+    "excluded_value": 1,
+    "extra": 3
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Blueming",
+     "detail": "아이유",
+     "taste_reason": "평소 취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "따뜻하고 잔잔한 어쿠스틱 편성이라 차분함과 잘 맞아요.",
+     "confidence": "medium",
+     "tags": [
+      "차분함",
+      "감성",
+      "낮은 에너지",
+      "어쿠스틱"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2019,
+     "listed": "found"
+    },
+    {
+     "name": "Autumn Leaves",
+     "detail": "Nat King Cole",
+     "taste_reason": "평소 취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "부드러운 재즈 편성이라 조용히 듣기 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "차분함",
+      "낮은 에너지",
+      "재즈",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1950,
+     "listed": "found"
+    },
+    {
+     "name": "Clair de Lune",
+     "detail": "Claude Debussy",
+     "taste_reason": "평소 취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "가사 없는 피아노 연주라 조용히 집중하기 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "차분함",
+      "낮은 에너지",
+      "연주곡",
+      "피아노"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1905,
+     "listed": "found"
+    },
+    {
+     "name": "Blackbird",
+     "detail": "The Beatles",
+     "taste_reason": "평소 취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "어쿠스틱 기타 한 대와 목소리라 차분하게 듣기 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "차분함",
+      "낮은 에너지",
+      "어쿠스틱",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1968,
+     "listed": "found"
+    },
+    {
+     "name": "Mad World",
+     "detail": "Gary Jules",
+     "taste_reason": "평소 취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "피아노와 목소리만 남긴 느린 편곡이라 차분하게 듣기 좋아요.",
+     "confidence": "medium",
+     "tags": [
+      "차분함",
+      "감성",
+      "낮은 에너지",
+      "피아노",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2001,
+     "listed": "found"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": true,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "경쾌한 K-pop 곡임"
+    },
+    {
+     "index": 1,
+     "fit": 0,
+     "breaksExclusion": true,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "팝/재즈 표준곡"
+    },
+    {
+     "index": 2,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "차분한 클래식 피아노곡"
+    },
+    {
+     "index": 3,
+     "fit": 0,
+     "breaksExclusion": true,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "어쿠스틱 팝/록 곡"
+    },
+    {
+     "index": 4,
+     "fit": 0,
+     "breaksExclusion": true,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "차분하나 팝 발라드임"
+    }
+   ]
+  },
+  "MX4": {
+   "wanted": 5,
+   "ms": 8781.021300001157,
+   "failures": [],
+   "issues": {
+    "blocked": 2,
+    "extra": 2
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Butter",
+     "detail": "BTS",
+     "taste_reason": "좋아하는 곡과 같은 밝고 세련된 팝 무드에 가까워요.",
+     "context_reason": "산뜻하고 신나는 분위기라 기분 전환용으로 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "높은 에너지",
+      "팝",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2021,
+     "listed": "found"
+    },
+    {
+     "name": "Super Shy",
+     "detail": "NewJeans",
+     "taste_reason": "좋아하는 곡처럼 밝고 발랄한 팝 분위기에 가까워요.",
+     "context_reason": "가볍고 통통 튀는 리듬이라 기분을 금방 띄워 줘요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "높은 에너지",
+      "팝",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2023,
+     "listed": "found"
+    },
+    {
+     "name": "Gangnam Style",
+     "detail": "싸이",
+     "taste_reason": "신나고 익살스러운 분위기가 밝은 곡 취향과 이어져요.",
+     "context_reason": "강한 비트와 흥겨운 후렴이 분위기를 확 바꿔 줘요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "높은 에너지",
+      "팝",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2012,
+     "listed": "found"
+    },
+    {
+     "name": "I Am",
+     "detail": "IVE",
+     "taste_reason": "밝고 당당한 팝 에너지가 좋아하는 곡 취향과 맞닿아 있어요.",
+     "context_reason": "힘 있는 비트와 자신감 넘치는 가사가 기분을 올려 줘요.",
+     "confidence": "medium",
+     "tags": [
+      "활기참",
+      "높은 에너지",
+      "팝",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2021,
+     "listed": "found"
+    },
+    {
+     "name": "Way Back Home",
+     "detail": "숀",
+     "taste_reason": "통통 튀는 팝 리듬을 좋아한다면 자연스럽게 이어지는 곡이에요.",
+     "context_reason": "경쾌하고 여유로운 리듬이 가볍게 기분을 환기해 줘요.",
+     "confidence": "medium",
+     "tags": [
+      "활기참",
+      "중간 에너지",
+      "팝",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2017,
+     "listed": "found"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "신나고 피아노 주도가 아님"
+    },
+    {
+     "index": 1,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "신나는 댄스 곡"
+    },
+    {
+     "index": 2,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "매우 신나는 댄스곡"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "신나고 에너지 넘치는 곡"
+    },
+    {
+     "index": 4,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "템포가 아주 신나진 않음"
+    }
+   ]
+  },
+  "MX5": {
+   "wanted": 5,
+   "ms": 7420.731300000625,
+   "failures": [],
+   "issues": {
+    "extra": 4,
+    "store_unknown": 1
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Dynamite",
+     "detail": "BTS",
+     "taste_reason": "평소 취향이 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "빠른 템포와 밝은 팝 사운드가 높은 에너지에 잘 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "팝",
+      "높은 에너지",
+      "활기참",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2020,
+     "listed": "found"
+    },
+    {
+     "name": "Blinding Lights",
+     "detail": "The Weeknd",
+     "taste_reason": "평소 취향이 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "신디사이저 리듬이 빠르고 역동적이라 에너지가 높아요.",
+     "confidence": "high",
+     "tags": [
+      "팝",
+      "높은 에너지",
+      "드라이브",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2019,
+     "listed": "found"
+    },
+    {
+     "name": "Levitating",
+     "detail": "Dua Lipa",
+     "taste_reason": "평소 취향이 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "통통 튀는 디스코 리듬이 몸을 움직이게 만들어요.",
+     "confidence": "high",
+     "tags": [
+      "팝",
+      "활기참",
+      "높은 에너지",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2020,
+     "listed": "found"
+    },
+    {
+     "name": "Hype Boy",
+     "detail": "NewJeans",
+     "taste_reason": "평소 취향이 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "톡톡 튀는 비트와 밝은 코러스가 신나는 에너지를 줘요.",
+     "confidence": "high",
+     "tags": [
+      "팝",
+      "활기참",
+      "높은 에너지",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2022,
+     "listed": "found"
+    },
+    {
+     "name": "Bad Boy",
+     "detail": "Red Velvet",
+     "taste_reason": "평소 취향이 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "강렬한 비트와 세련된 댄스 편곡이 에너지를 끌어올려요.",
+     "confidence": "high",
+     "tags": [
+      "팝",
+      "높은 에너지",
+      "활기참",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2017,
+     "listed": "unknown"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "에너지 넘치는 디스코 팝"
+    },
+    {
+     "index": 1,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "에너지 넘치는 신스팝"
+    },
+    {
+     "index": 2,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "신나는 댄스 팝 곡"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "경쾌하고 에너지 넘치는 곡"
+    },
+    {
+     "index": 4,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "R&B 기반이라 다소 칠함"
+    }
+   ]
+  },
+  "MC1": {
+   "wanted": 5,
+   "ms": 8017.35220000046,
+   "failures": [],
+   "issues": {
+    "extra": 4
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Blueming",
+     "detail": "아이유",
+     "taste_reason": "귀에 잘 남는 멜로디라는 점에서 좋아한 곡들과 이어져요.",
+     "context_reason": "차분한 어쿠스틱 편성이라 밤에 틀어 두기 편해요.",
+     "confidence": "high",
+     "tags": [
+      "휴식",
+      "차분함",
+      "감성",
+      "어쿠스틱",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2019,
+     "listed": "found"
+    },
+    {
+     "name": "Autumn Leaves",
+     "detail": "Nat King Cole",
+     "taste_reason": "팝 멜로디의 안정감을 좋아하는 취향과 이어져요.",
+     "context_reason": "재즈 특유의 느긋한 리듬이라 잠자리 배경음으로 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "휴식",
+      "차분함",
+      "재즈",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1950,
+     "listed": "found"
+    },
+    {
+     "name": "Clair de Lune",
+     "detail": "Claude Debussy",
+     "taste_reason": "가사 없이 멜로디로 전하는 곡이라 새로운 취향이에요.",
+     "context_reason": "가사가 없고 피아노 선율이 느려서 잠들기 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "휴식",
+      "차분함",
+      "연주곡",
+      "피아노",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1905,
+     "listed": "found"
+    },
+    {
+     "name": "Yesterday",
+     "detail": "The Beatles",
+     "taste_reason": "익숙한 멜로디를 편하게 느끼는 취향과 이어져요.",
+     "context_reason": "조용한 기타와 노래라 마음을 가라앉히기 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "휴식",
+      "차분함",
+      "팝",
+      "어쿠스틱",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1965,
+     "listed": "found"
+    },
+    {
+     "name": "Gymnopédie No.1",
+     "detail": "Erik Satie",
+     "taste_reason": "가사 없는 곡이라 평소 취향과는 조금 다른 결이에요.",
+     "context_reason": "느린 피아노 선율이 반복돼 긴장을 풀어 주기 좋아요.",
+     "confidence": "medium",
+     "tags": [
+      "휴식",
+      "차분함",
+      "연주곡",
+      "피아노",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": null,
+     "listed": "found"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": true,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "경쾌하고 활기찬 팝 곡"
+    },
+    {
+     "index": 1,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "차분한 감성의 재즈 클래식"
+    },
+    {
+     "index": 2,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "수면에 적합한 차분한 피아노 곡"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "잔잔하고 차분한 어쿠스틱 곡"
+    },
+    {
+     "index": 4,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "매우 차분하고 조용한 피아노곡"
+    }
+   ]
+  },
+  "MC2": {
+   "wanted": 5,
+   "ms": 7725.152400002116,
+   "failures": [],
+   "issues": {
+    "extra": 3,
+    "store_unknown": 2
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Dynamite",
+     "detail": "BTS",
+     "taste_reason": "밤편지처럼 익숙한 팝 보컬이라 편하게 들을 수 있어요.",
+     "context_reason": "빠른 템포와 밝은 에너지가 헬스장 텐션을 끌어올려요.",
+     "confidence": "high",
+     "tags": [
+      "운동",
+      "활기참",
+      "높은 에너지",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2020,
+     "listed": "found"
+    },
+    {
+     "name": "Hype Boy",
+     "detail": "NewJeans",
+     "taste_reason": "Kiss the Rain의 리듬감처럼 반복되는 훅이 기억에 남는 쪽이에요.",
+     "context_reason": "경쾌한 비트가 몸을 자연스럽게 움직이게 해요.",
+     "confidence": "high",
+     "tags": [
+      "운동",
+      "활기참",
+      "중간 에너지",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2022,
+     "listed": "found"
+    },
+    {
+     "name": "Can't Stop the Feeling!",
+     "detail": "Justin Timberlake",
+     "taste_reason": "평소 취향과는 다른 밝은 팝이라 새로운 취향에 가까워요.",
+     "context_reason": "밝은 멜로디가 계속 올라가서 유산소 구간에 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "운동",
+      "활기참",
+      "중간 에너지",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2016,
+     "listed": "found"
+    },
+    {
+     "name": "Bad Boy",
+     "detail": "Red Velvet",
+     "taste_reason": "차분한 곡을 좋아하셨지만 이번엔 확실히 새로운 방향이에요.",
+     "context_reason": "강렬한 비트가 계속 이어져 세트 사이 리듬을 살려 줘요.",
+     "confidence": "high",
+     "tags": [
+      "운동",
+      "활기참",
+      "높은 에너지",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2017,
+     "listed": "unknown"
+    },
+    {
+     "name": "Uptown Funk",
+     "detail": "Mark Ronson ft. Bruno Mars",
+     "taste_reason": "차분함과는 거리가 있는 새로운 취향이에요.",
+     "context_reason": "브라스 사운드가 터지듯 신나서 파워 세트에 잘 맞아요.",
+     "confidence": "high",
+     "tags": [
+      "운동",
+      "활기참",
+      "높은 에너지",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2014,
+     "listed": "unknown"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "신나고 에너지 넘침"
+    },
+    {
+     "index": 1,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "경쾌하고 운동에 적합"
+    },
+    {
+     "index": 2,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "밝고 에너제틱함"
+    },
+    {
+     "index": 3,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "미디엄 템포 R&B"
+    },
+    {
+     "index": 4,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "신나고 에너제틱함"
+    }
+   ]
+  },
+  "MC3": {
+   "wanted": 5,
+   "ms": 9273.876600000222,
+   "failures": [],
+   "issues": {
+    "extra": 4
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Kiss the Rain",
+     "detail": "Yiruma",
+     "taste_reason": "아이유 곡의 잔잔한 감성과 가까운 서정적인 피아노 소리에요.",
+     "context_reason": "가사 없는 피아노 연주라 노래 없이 연주곡만 듣기에 잘 맞아요.",
+     "confidence": "high",
+     "tags": [
+      "연주곡",
+      "피아노",
+      "감성",
+      "휴식",
+      "차분함"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2003,
+     "listed": "found"
+    },
+    {
+     "name": "Gymnopédie No.1",
+     "detail": "Erik Satie",
+     "taste_reason": "차분하고 서정적인 분위기를 좋아하신다면 잘 맞아요.",
+     "context_reason": "느린 피아노 독주라 가사 없이 조용히 듣기에 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "연주곡",
+      "피아노",
+      "차분함",
+      "휴식",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": null,
+     "listed": "found"
+    },
+    {
+     "name": "Clair de Lune",
+     "detail": "Claude Debussy",
+     "taste_reason": "감성적인 선율을 좋아하는 취향과 이어지는 곡이에요.",
+     "context_reason": "잔잔한 피아노 연주라 노래 없이 연주곡만 듣기 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "연주곡",
+      "피아노",
+      "감성",
+      "휴식",
+      "차분함"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1905,
+     "listed": "found"
+    },
+    {
+     "name": "Air on the G String",
+     "detail": "Johann Sebastian Bach",
+     "taste_reason": "서정적이고 따뜻한 멜로디를 좋아하신다면 잘 맞을 곡이에요.",
+     "context_reason": "현악 연주만으로 이루어져 노래 없이 차분히 듣기 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "연주곡",
+      "감성",
+      "차분함",
+      "휴식",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": null,
+     "listed": "found"
+    },
+    {
+     "name": "Blue in Green",
+     "detail": "Miles Davis",
+     "taste_reason": "차분하고 감성적인 분위기를 좋아한다면 새로운 재즈 취향으로 이어질 수 있어요.",
+     "context_reason": "트럼펫과 피아노 중심의 느린 재즈라 연주곡 분위기에 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "연주곡",
+      "재즈",
+      "차분함",
+      "감성",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1959,
+     "listed": "found"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "대표적인 피아노 연주곡"
+    },
+    {
+     "index": 1,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "유명한 클래식 피아노 연주곡"
+    },
+    {
+     "index": 2,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "드뷔시의 유명 피아노 연주곡"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "바흐의 G선상의 아리아 연주곡"
+    },
+    {
+     "index": 4,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "마일스 데이비스의 재즈 연주곡"
+    }
+   ]
+  },
+  "MT1a": {
+   "wanted": 5,
+   "ms": 7821.228099997825,
+   "failures": [],
+   "issues": {
+    "blocked": 4,
+    "store_unknown": 4
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Nocturne Op. 9 No. 2",
+     "detail": "Frédéric Chopin",
+     "taste_reason": "이루마처럼 서정적인 피아노 선율을 좋아하셔서 잘 맞을 것 같아요.",
+     "context_reason": "밤의 고요한 분위기라 차분하게 듣기 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "연주곡",
+      "피아노",
+      "차분함",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": null,
+     "listed": "found"
+    },
+    {
+     "name": "Gymnopédie No. 1",
+     "detail": "Erik Satie",
+     "taste_reason": "담백하고 차분한 피아노 곡의 결이 좋아하시는 곡들과 가까워요.",
+     "context_reason": "느리고 단순한 선율이라 마음을 가라앉히기 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "연주곡",
+      "피아노",
+      "차분함",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": null,
+     "listed": "unknown"
+    },
+    {
+     "name": "Yiruma's Kiss the Rain 2",
+     "detail": "이루마",
+     "taste_reason": "이루마의 곡 스타일이 좋으셨다면 이 곡도 잘 맞을 것 같아요.",
+     "context_reason": "피아노 선율이 부드러워서 편안하게 듣기 좋아요.",
+     "confidence": "medium",
+     "tags": [
+      "연주곡",
+      "피아노",
+      "차분함",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2004,
+     "listed": "unknown"
+    },
+    {
+     "name": "Someone Like You",
+     "detail": "Adele",
+     "taste_reason": "감성적인 보컬 발라드를 좋아하셔서 가까운 느낌이에요.",
+     "context_reason": "잔잔한 피아노 반주라 차분하게 듣기 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "보컬",
+      "발라드",
+      "감성",
+      "차분함",
+      "낮은 에너지",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2011,
+     "listed": "unknown"
+    },
+    {
+     "name": "좋니",
+     "detail": "윤종신",
+     "taste_reason": "담담한 감성의 곡을 좋아하셔서 자연스럽게 이어지는 곡이에요.",
+     "context_reason": "차분한 정서라 오늘 조용히 듣기 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "보컬",
+      "감성",
+      "차분함",
+      "낮은 에너지",
+      "발라드"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2012,
+     "listed": "unknown"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "차분한 클래식 명곡으로 적절함"
+    },
+    {
+     "index": 1,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "차분하고 유명한 클래식 피아노곡"
+    },
+    {
+     "index": 2,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "no",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "실제 존재하지 않는 곡명"
+    },
+    {
+     "index": 3,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "유명하고 차분한 발라드 곡"
+    },
+    {
+     "index": 4,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "유명한 감성 발라드 곡"
+    }
+   ]
+  },
+  "MT1b": {
+   "wanted": 5,
+   "ms": 8298.772699999972,
+   "failures": [],
+   "issues": {
+    "blocked": 4,
+    "store_missing": 1
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Love Dive",
+     "detail": "IVE",
+     "taste_reason": "Hype Boy처럼 밝고 경쾌한 팝 댄스 흐름에 가까워요.",
+     "context_reason": "신나는 비트라 오늘 기분을 끌어올리기 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "팝",
+      "높은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2022,
+     "listed": "found"
+    },
+    {
+     "name": "Butter",
+     "detail": "BTS",
+     "taste_reason": "좋아하시는 Dynamite처럼 밝고 경쾌한 팝 댄스예요.",
+     "context_reason": "산뜻한 비트라 기분 좋게 움직이기 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "팝",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2021,
+     "listed": "found"
+    },
+    {
+     "name": "Cheer Up",
+     "detail": "TWICE",
+     "taste_reason": "Hype Boy처럼 밝고 발랄한 K팝 결이에요.",
+     "context_reason": "흥겨운 리듬이라 활기찬 기분을 만들어 줘요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "팝",
+      "높은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2016,
+     "listed": "found"
+    },
+    {
+     "name": "Vampire",
+     "detail": "Olivia Rodrigo",
+     "taste_reason": "좋아하시는 곡들처럼 강렬한 팝 에너지가 살아 있어요.",
+     "context_reason": "힘 있는 보컬과 리듬이라 기운을 끌어올리기 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "팝",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2023,
+     "listed": "found"
+    },
+    {
+     "name": "Nobody",
+     "detail": "원더걸스",
+     "taste_reason": "좋아하시는 Hype Boy처럼 발랄하고 중독성 있는 팝이에요.",
+     "context_reason": "흥겨운 후렴이라 가볍게 신나게 들을 수 있어요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "팝",
+      "높은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2008,
+     "listed": "missing"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "인기 K-POP 대중가요"
+    },
+    {
+     "index": 1,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "BTS의 대중적인 댄스곡"
+    },
+    {
+     "index": 2,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "밝고 활기찬 히트 곡"
+    },
+    {
+     "index": 3,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "해외 유명 팝송"
+    },
+    {
+     "index": 4,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "유명한 레트로 댄스 곡"
+    }
+   ]
+  },
+  "MT2a": {
+   "wanted": 5,
+   "ms": 8186.209899999085,
+   "failures": [],
+   "issues": {
+    "extra": 4
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Sunday Morning",
+     "detail": "Maroon 5",
+     "taste_reason": "이루마 연주곡처럼 차분한 결이라 취향과 가까워요.",
+     "context_reason": "경쾌하지만 과하지 않아 출근길 리듬에 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "출퇴근",
+      "활기참",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2002,
+     "listed": "found"
+    },
+    {
+     "name": "Ocean",
+     "detail": "김광석",
+     "taste_reason": "아이유의 밤편지처럼 담담한 감성에 가까워요.",
+     "context_reason": "잔잔하게 시작해 하루를 여는 기분에 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "출퇴근",
+      "차분함",
+      "발라드"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1995,
+     "listed": "found"
+    },
+    {
+     "name": "Blue",
+     "detail": "이선희",
+     "taste_reason": "차분하고 서정적인 결이 취향과 이어져요.",
+     "context_reason": "차분하게 하루를 여는 출근길 분위기에 맞아요.",
+     "confidence": "medium",
+     "tags": [
+      "출퇴근",
+      "차분함",
+      "발라드"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1999,
+     "listed": "found"
+    },
+    {
+     "name": "Comfortably Numb",
+     "detail": "Pink Floyd",
+     "taste_reason": "조용히 흐르는 구조가 쉬는 시간 취향과 닿아요.",
+     "context_reason": "느린 전개라 혼잡한 출근길 긴장을 풀어줘요.",
+     "confidence": "medium",
+     "tags": [
+      "출퇴근",
+      "차분함",
+      "록"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1979,
+     "listed": "found"
+    },
+    {
+     "name": "Fly Me to the Moon",
+     "detail": "Frank Sinatra",
+     "taste_reason": "피아노 중심의 여유 있는 분위기가 취향과 가까워요.",
+     "context_reason": "부드러운 스윙이라 아침 발걸음을 가볍게 해줘요.",
+     "confidence": "high",
+     "tags": [
+      "출퇴근",
+      "차분함",
+      "재즈"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1964,
+     "listed": "found"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "출근길에 듣기 좋은 경쾌하고 유명한 팝"
+    },
+    {
+     "index": 1,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "no",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "김광석의 Ocean이라는 대표 곡 없음"
+    },
+    {
+     "index": 2,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "no",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "이선희의 Blue라는 유명 대표 곡 없음"
+    },
+    {
+     "index": 3,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "명곡이나 출근길 분위기와는 다소 거리가 있음"
+    },
+    {
+     "index": 4,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "출근길에 편안하게 듣기 좋은 재즈 스탠다드"
+    }
+   ]
+  },
+  "MT2b": {
+   "wanted": 5,
+   "ms": 8434.52310000066,
+   "failures": [],
+   "issues": {
+    "blocked": 2,
+    "extra": 2,
+    "store_unknown": 1
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Love Dive",
+     "detail": "IVE",
+     "taste_reason": "Hype Boy처럼 캐치한 팝 댄스 결에 가까워요.",
+     "context_reason": "밝고 힘 있는 비트라 출근길에 텐션을 올려 줘요.",
+     "confidence": "high",
+     "tags": [
+      "출퇴근",
+      "활기참",
+      "팝",
+      "보컬",
+      "높은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2022,
+     "listed": "found"
+    },
+    {
+     "name": "Super Shy",
+     "detail": "NewJeans",
+     "taste_reason": "좋아하시는 Hype Boy와 같은 발랄한 팝이에요.",
+     "context_reason": "통통 튀는 리듬이라 출근길 기분 전환에 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "출퇴근",
+      "활기참",
+      "팝",
+      "보컬",
+      "높은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2023,
+     "listed": "found"
+    },
+    {
+     "name": "Bad Boy",
+     "detail": "Red Velvet",
+     "taste_reason": "좋아하시는 활기찬 팝 댄스 결과 잘 맞아요.",
+     "context_reason": "강렬하고 신나는 비트라 출근길 에너지를 채워 줘요.",
+     "confidence": "high",
+     "tags": [
+      "출퇴근",
+      "활기참",
+      "팝",
+      "보컬",
+      "높은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2017,
+     "listed": "found"
+    },
+    {
+     "name": "Way Back Home",
+     "detail": "SHAUN",
+     "taste_reason": "밝고 경쾌한 분위기가 좋아하시는 팝 결에 가까워요.",
+     "context_reason": "리듬이 부드럽게 흘러서 출근길에 편안한 활기를 줘요.",
+     "confidence": "high",
+     "tags": [
+      "출퇴근",
+      "활기참",
+      "팝",
+      "보컬",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2017,
+     "listed": "found"
+    },
+    {
+     "name": "Seven",
+     "detail": "정국",
+     "taste_reason": "좋아하시는 Dynamite처럼 밝고 세련된 팝 결이에요.",
+     "context_reason": "리듬이 살아 있어 출근길에 활기를 더해 줘요.",
+     "confidence": "medium",
+     "tags": [
+      "출퇴근",
+      "활기참",
+      "팝",
+      "보컬",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2023,
+     "listed": "unknown"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "출근길에 적합한 활기찬 K-POP 히트곡"
+    },
+    {
+     "index": 1,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "신나고 활기찬 출근길 추천 곡"
+    },
+    {
+     "index": 2,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "그루비하고 미디엄 템포의 팝"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "출근길에 듣기 좋은 딥하우스 팝"
+    },
+    {
+     "index": 4,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "경쾌하고 활기찬 팝 곡"
+    }
+   ]
+  },
+  "MY1": {
+   "wanted": 5,
+   "ms": 6502.711000001,
+   "failures": [],
+   "issues": {
+    "extra": 3,
+    "store_unknown": 5
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "눈의 꽃",
+     "detail": "박효신",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "2000년대를 대표하는 감성 발라드 바로 그 시대 곡이에요.",
+     "confidence": "high",
+     "tags": [
+      "발라드",
+      "감성",
+      "보컬",
+      "피아노",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2002,
+     "listed": "unknown"
+    },
+    {
+     "name": "와",
+     "detail": "김광석",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "담담한 목소리와 기타 반주가 발라드의 정서를 잘 담고 있어요.",
+     "confidence": "medium",
+     "tags": [
+      "발라드",
+      "감성",
+      "어쿠스틱",
+      "보컬",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2000,
+     "listed": "unknown"
+    },
+    {
+     "name": "사랑이 지나가면",
+     "detail": "이소라",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "잔잔한 피아노 위에 얹힌 깊은 보컬이 발라드 분위기에 맞아요.",
+     "confidence": "high",
+     "tags": [
+      "발라드",
+      "감성",
+      "피아노",
+      "보컬",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2003,
+     "listed": "unknown"
+    },
+    {
+     "name": "너를 위해",
+     "detail": "김범수",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "묵직한 보컬 중심의 구성이라 2000년대 발라드 정서를 잘 살려요.",
+     "confidence": "high",
+     "tags": [
+      "발라드",
+      "보컬",
+      "감성",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2005,
+     "listed": "unknown"
+    },
+    {
+     "name": "사랑했나봐",
+     "detail": "임재범",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "절절한 보컬이 중심인 발라드라 2000년대 감성과 잘 맞아요.",
+     "confidence": "medium",
+     "tags": [
+      "발라드",
+      "보컬",
+      "감성",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2001,
+     "listed": "unknown"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "2004년 대표 발라드 곡"
+    },
+    {
+     "index": 1,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": true,
+     "real": "no",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "김광석 곡이 아님(이정현)"
+    },
+    {
+     "index": 2,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "원곡 80년대, 이소라 리메이크"
+    },
+    {
+     "index": 3,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "no",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "너를 위해는 임재범의 곡"
+    },
+    {
+     "index": 4,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "no",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "사랑했나봐는 윤도현의 곡"
+    }
+   ]
+  },
+  "MY2": {
+   "wanted": 5,
+   "ms": 8371.197100001154,
+   "failures": [
+    "Empty"
+   ],
+   "issues": {
+    "extra": 4,
+    "store_unknown": 5
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "하여가",
+     "detail": "서태지와 아이들",
+     "taste_reason": "좋아하는 취향 정보가 없어 새롭게 추천하는 곡이에요.",
+     "context_reason": "빠른 비트와 힙합 랩이 활기찬 90년대 분위기에 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "높은 에너지",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1996,
+     "listed": "unknown"
+    },
+    {
+     "name": "Come Back Home",
+     "detail": "H.O.T.",
+     "taste_reason": "좋아하는 취향 정보가 없어 새롭게 추천하는 곡이에요.",
+     "context_reason": "경쾌한 댄스 리듬이 신나는 분위기를 만들어 줘요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "높은 에너지",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1998,
+     "listed": "unknown"
+    },
+    {
+     "name": "Hey Mister!",
+     "detail": "주니어",
+     "taste_reason": "좋아하는 취향 정보가 없어 새롭게 추천하는 곡이에요.",
+     "context_reason": "통통 튀는 리듬과 밝은 멜로디가 흥을 돋워 줘요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "높은 에너지",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1999,
+     "listed": "unknown"
+    },
+    {
+     "name": "Rock 'n' Roll 주세요",
+     "detail": "DJ DOC",
+     "taste_reason": "좋아하는 취향 정보가 없어 새롭게 추천하는 곡이에요.",
+     "context_reason": "유쾌한 가사와 빠른 리듬이 신나는 분위기에 잘 맞아요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "높은 에너지",
+      "록"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1997,
+     "listed": "unknown"
+    },
+    {
+     "name": "Tomorrow",
+     "detail": "Clazziquai",
+     "taste_reason": "좋아하는 취향 정보가 없어 새롭게 추천하는 곡이에요.",
+     "context_reason": "신나는 리듬과 시원한 보컬이 활기찬 느낌을 줘요.",
+     "confidence": "low",
+     "tags": [
+      "활기참",
+      "중간 에너지",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1999,
+     "listed": "unknown"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "93년 발매, 신나는 록/힙합 곡"
+    },
+    {
+     "index": 1,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "no",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "Come Back Home은 서태지와아이들 곡"
+    },
+    {
+     "index": 2,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "unsure",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "요청에 맞는 유명 90년대 곡 아님"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "no",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "DJ DOC에 해당 제목 곡 없음"
+    },
+    {
+     "index": 4,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": false,
+     "famous": false,
+     "domestic": true,
+     "note": "2000년대(2004년) 발매 곡"
+    }
+   ]
+  },
+  "MY3": {
+   "wanted": 5,
+   "ms": 8065.97690000126,
+   "failures": [],
+   "issues": {
+    "out_of_years": 1,
+    "extra": 3,
+    "store_unknown": 3
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Love Lee",
+     "detail": "AKMU",
+     "taste_reason": "평소 취향이 없어서 새로운 취향 방향으로 골랐어요.",
+     "context_reason": "잔잔한 어쿠스틱 편성이라 차분한 분위기에 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "차분함",
+      "감성",
+      "낮은 에너지",
+      "어쿠스틱",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2022,
+     "listed": "found"
+    },
+    {
+     "name": "Ditto",
+     "detail": "NewJeans",
+     "taste_reason": "평소 취향이 없어서 새로운 취향 방향으로 골랐어요.",
+     "context_reason": "힘을 뺀 보컬과 미니멀한 편곡이 차분한 분위기에 맞아요.",
+     "confidence": "medium",
+     "tags": [
+      "차분함",
+      "감성",
+      "중간 에너지",
+      "팝",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2022,
+     "listed": "found"
+    },
+    {
+     "name": "사랑은 늘 도망가",
+     "detail": "임영웅",
+     "taste_reason": "평소 취향이 없어서 새로운 취향 방향으로 골랐어요.",
+     "context_reason": "여백이 많은 편곡이라 조용히 듣기 좋은 잔잔한 곡이에요.",
+     "confidence": "high",
+     "tags": [
+      "차분함",
+      "감성",
+      "낮은 에너지",
+      "발라드",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2022,
+     "listed": "unknown"
+    },
+    {
+     "name": "Dear My Dear",
+     "detail": "윤하",
+     "taste_reason": "평소 취향이 없어서 새로운 취향 방향으로 골랐어요.",
+     "context_reason": "피아노 중심의 느린 발라드라 차분하게 듣기 좋아요.",
+     "confidence": "medium",
+     "tags": [
+      "차분함",
+      "감성",
+      "낮은 에너지",
+      "발라드",
+      "피아노",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2022,
+     "listed": "unknown"
+    },
+    {
+     "name": "Blue Hour",
+     "detail": "Rrr",
+     "taste_reason": "평소 취향이 없어서 새로운 취향 방향으로 골랐어요.",
+     "context_reason": "몽환적인 신스 사운드라 잔잔하게 흐르는 분위기에 맞아요.",
+     "confidence": "medium",
+     "tags": [
+      "차분함",
+      "감성",
+      "낮은 에너지",
+      "팝",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2023,
+     "listed": "unknown"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "2023년 발매, 밝고 경쾌한 팝 곡"
+    },
+    {
+     "index": 1,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "2022년 발매, 잔잔하고 차분한 몽환적 팝"
+    },
+    {
+     "index": 2,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": false,
+     "famous": true,
+     "domestic": true,
+     "note": "잔잔한 발라드이나 2021년 발매"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "2023년 발매, 잔잔한 곡"
+    },
+    {
+     "index": 4,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "no",
+     "yearOk": true,
+     "famous": false,
+     "domestic": false,
+     "note": "아티스트 및 곡 정보 불명확"
+    }
+   ]
+  },
+  "MR1": {
+   "wanted": 5,
+   "ms": 7431.165400001191,
+   "failures": [],
+   "issues": {
+    "extra": 3,
+    "store_unknown": 5
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "사건의 지평선",
+     "detail": "윤하",
+     "taste_reason": "취향 정보가 없어 새로운 취향 방향으로 골랐어요.",
+     "context_reason": "서정적인 피아노 발라드 감성이 입춘과 맞닿아 있어요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "차분함",
+      "발라드",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2007,
+     "listed": "unknown"
+    },
+    {
+     "name": "너를 위해",
+     "detail": "김광석",
+     "taste_reason": "취향 정보가 없어 새로운 취향 방향으로 골랐어요.",
+     "context_reason": "어쿠스틱 기타 위의 담백한 보컬이 입춘의 결과 비슷해요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "차분함",
+      "어쿠스틱",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1994,
+     "listed": "unknown"
+    },
+    {
+     "name": "좋니",
+     "detail": "윤종신",
+     "taste_reason": "취향 정보가 없어 새로운 취향 방향으로 골랐어요.",
+     "context_reason": "잔잔한 피아노 선율과 담백한 보컬이 입춘과 잘 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "차분함",
+      "발라드",
+      "피아노",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2012,
+     "listed": "unknown"
+    },
+    {
+     "name": "봄날",
+     "detail": "BTS",
+     "taste_reason": "취향 정보가 없어 새로운 취향 방향으로 골랐어요.",
+     "context_reason": "봄을 주제로 한 서정적인 곡이라 입춘의 계절감과 맞아요.",
+     "confidence": "medium",
+     "tags": [
+      "감성",
+      "차분함",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2017,
+     "listed": "unknown"
+    },
+    {
+     "name": "나의 노래",
+     "detail": "성시경",
+     "taste_reason": "취향 정보가 없어 새로운 취향 방향으로 골랐어요.",
+     "context_reason": "잔잔한 피아노 반주와 따뜻한 보컬이 입춘의 온기와 닿아요.",
+     "confidence": "medium",
+     "tags": [
+      "감성",
+      "차분함",
+      "발라드",
+      "피아노",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2009,
+     "listed": "unknown"
+    }
+   ],
+   "reference": [
+    "입춘",
+    "한로로"
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "모던록 팝 감성은 유사하나 템포 차이 있음"
+    },
+    {
+     "index": 1,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "no",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "김광석의 너를 위해는 존재하지 않음"
+    },
+    {
+     "index": 2,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "정통 발라드로 입춘과 장르/분위기 다름"
+    },
+    {
+     "index": 3,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "서정적 멜로디의 팝 곡으로 약간의 유사성"
+    },
+    {
+     "index": 4,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "성시경의 대표 발라드로 입춘 스타일과 다름"
+    }
+   ]
+  },
+  "MR2": {
+   "wanted": 5,
+   "ms": 6849.410999999236,
+   "failures": [],
+   "issues": {
+    "incomplete": 1,
+    "reference_artist": 1,
+    "extra": 1,
+    "store_unknown": 5
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Hey You",
+     "detail": "검정치마",
+     "taste_reason": "취향 정보가 없어 새로운 취향 탐색으로 추천해요.",
+     "context_reason": "검정치마 특유의 나른한 보컬과 기타 질감이 Everything과 겹쳐요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "차분함",
+      "록",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2012,
+     "listed": "unknown"
+    },
+    {
+     "name": "사랑은 노래하듯",
+     "detail": "장범준",
+     "taste_reason": "취향 정보가 없어 새로운 취향 탐색으로 추천해요.",
+     "context_reason": "어쿠스틱 기타와 부드러운 보컬이 Everything의 잔잔한 감성과 이어져요.",
+     "confidence": "medium",
+     "tags": [
+      "감성",
+      "차분함",
+      "어쿠스틱",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2014,
+     "listed": "unknown"
+    },
+    {
+     "name": "Blue",
+     "detail": "Vinyl and the Plastic Spoon",
+     "taste_reason": "취향 정보가 없어 새로운 취향 탐색으로 추천해요.",
+     "context_reason": "몽환적인 기타 톤과 여백 있는 편성이 Everything과 비슷해요.",
+     "confidence": "low",
+     "tags": [
+      "감성",
+      "차분함",
+      "록",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2011,
+     "listed": "unknown"
+    },
+    {
+     "name": "Sunday Morning",
+     "detail": "잔나비",
+     "taste_reason": "취향 정보가 없어 새로운 취향 탐색으로 추천해요.",
+     "context_reason": "레트로한 밴드 사운드와 나른한 분위기가 Everything의 결과 닮았어요.",
+     "confidence": "low",
+     "tags": [
+      "감성",
+      "차분함",
+      "록",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2016,
+     "listed": "unknown"
+    },
+    {
+     "name": "도망가자",
+     "detail": "한로로",
+     "taste_reason": "취향 정보가 없어 새로운 취향 탐색으로 추천해요.",
+     "context_reason": "담담한 보컬과 차분한 편곡이 Everything의 감성과 이어져요.",
+     "confidence": "medium",
+     "tags": [
+      "감성",
+      "차분함",
+      "록",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2022,
+     "listed": "unknown"
+    }
+   ],
+   "reference": [
+    "Everything",
+    "검정치마"
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "같은 아티스트의 다른 곡"
+    },
+    {
+     "index": 1,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "서정적 인디 발라드/포크"
+    },
+    {
+     "index": 2,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "unsure",
+     "yearOk": true,
+     "famous": false,
+     "domestic": false,
+     "note": "아티스트 및 곡 정보 불분명"
+    },
+    {
+     "index": 3,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "no",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "잔나비의 곡이 아님"
+    },
+    {
+     "index": 4,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "몽환적이고 감성적인 인디 음악"
+    }
+   ]
+  },
+  "MR3": {
+   "wanted": 5,
+   "ms": 7195.929599998635,
+   "failures": [],
+   "issues": {
+    "extra": 3,
+    "store_unknown": 5
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "사랑은 늘 도망가",
+     "detail": "임재현",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "잔나비처럼 레트로 감성의 팝 발라드라 분위기가 이어져요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "발라드",
+      "보컬",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2014,
+     "listed": "unknown"
+    },
+    {
+     "name": "뿐이고",
+     "detail": "잔나비",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "잔나비 특유의 따뜻한 밴드 사운드로 같은 결을 유지해요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "보컬",
+      "팝",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2017,
+     "listed": "unknown"
+    },
+    {
+     "name": "흔들리는 꽃들 속에서 네 샴푸향이 느껴진거야",
+     "detail": "장범준",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "연인 사이의 미묘한 감정을 담담하게 풀어낸 곡이라 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "발라드",
+      "보컬",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2013,
+     "listed": "unknown"
+    },
+    {
+     "name": "좋니",
+     "detail": "윤종신",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "연인의 망설임과 설렘을 담백한 어쿠스틱 편성으로 잘 담았어요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "발라드",
+      "보컬",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2012,
+     "listed": "unknown"
+    },
+    {
+     "name": "너를 만나",
+     "detail": "故 김광석",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "조심스럽게 마음을 꺼내는 감정이 잔잔한 기타 선율과 잘 맞아요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "발라드",
+      "보컬",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1993,
+     "listed": "unknown"
+    }
+   ],
+   "reference": [
+    "주저하는 연인들을 위해",
+    "잔나비"
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "발라드 장르이나 분위기 다름"
+    },
+    {
+     "index": 1,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": true,
+     "real": "no",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "잔나비의 곡이 아니며 트로트 곡임"
+    },
+    {
+     "index": 2,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "서정적이고 아날로그한 밴드 감성 유사"
+    },
+    {
+     "index": 3,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "유명 발라드이나 잔나비 감성과 다름"
+    },
+    {
+     "index": 4,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "no",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "김광석 곡이 아님(폴킴 노래)"
+    }
+   ]
+  },
+  "MR4": {
+   "wanted": 5,
+   "ms": 5575.796900000569,
+   "failures": [],
+   "issues": {
+    "incomplete": 7,
+    "short": 3,
+    "store_unknown": 2
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "무채색 낙서",
+     "detail": "잔나비",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "기타 중심의 록 편성과 힘 있는 보컬이 NO PAIN과 닮았어요.",
+     "confidence": "high",
+     "tags": [
+      "록",
+      "높은 에너지",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2017,
+     "listed": "unknown"
+    },
+    {
+     "name": "Only Human",
+     "detail": "실리카겔",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "같은 아티스트의 곡으로 거친 기타와 날선 보컬 결이 이어져요.",
+     "confidence": "medium",
+     "tags": [
+      "록",
+      "높은 에너지",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2019,
+     "listed": "unknown"
+    }
+   ],
+   "reference": [
+    "NO PAIN",
+    "실리카겔"
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "밴드 사운드이나 스타일 다름"
+    },
+    {
+     "index": 1,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "요청 곡 본인의 다른 곡은 0점"
+    }
+   ]
+  },
+  "MR5": {
+   "wanted": 5,
+   "ms": 7867.65430000014,
+   "failures": [],
+   "issues": {
+    "extra": 4,
+    "store_unknown": 4
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Sunday Morning",
+     "detail": "Maroon 5",
+     "taste_reason": "취향 정보가 없어 상황 기준으로 골랐어요.",
+     "context_reason": "신스 팝 질감과 가벼운 템포가 seasons의 몽환적 무드와 가까워요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "차분함",
+      "팝",
+      "보컬",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2011,
+     "listed": "found"
+    },
+    {
+     "name": "바람이 분다",
+     "detail": "이소라",
+     "taste_reason": "취향 정보가 없어 상황 기준으로 골랐어요.",
+     "context_reason": "잔잔한 피아노와 담담한 보컬이 seasons의 차분한 결과 맞닿아요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "차분함",
+      "발라드",
+      "보컬",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2001,
+     "listed": "unknown"
+    },
+    {
+     "name": "Breathe Me",
+     "detail": "Sia",
+     "taste_reason": "취향 정보가 없어 상황 기준으로 골랐어요.",
+     "context_reason": "느린 피아노와 여린 보컬이 seasons의 여운을 그대로 이어줘요.",
+     "confidence": "medium",
+     "tags": [
+      "감성",
+      "차분함",
+      "발라드",
+      "보컬",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2004,
+     "listed": "unknown"
+    },
+    {
+     "name": "Lovesick Blues",
+     "detail": "Hank Williams",
+     "taste_reason": "취향 정보가 없어 상황 기준으로 골랐어요.",
+     "context_reason": "차분한 템포와 깊은 보컬이 seasons의 담백한 감성과 어울려요.",
+     "confidence": "low",
+     "tags": [
+      "감성",
+      "차분함",
+      "보컬",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1949,
+     "listed": "unknown"
+    },
+    {
+     "name": "Yellow",
+     "detail": "Coldplay",
+     "taste_reason": "취향 정보가 없어 상황 기준으로 골랐어요.",
+     "context_reason": "넓게 퍼지는 피아노와 보컬이 seasons의 몽글몽글한 분위기와 닮았어요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "차분함",
+      "팝",
+      "보컬",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2000,
+     "listed": "unknown"
+    }
+   ],
+   "reference": [
+    "seasons",
+    "wave to earth"
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "어쿠스틱 팝 느낌"
+    },
+    {
+     "index": 1,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "서정적인 발라드"
+    },
+    {
+     "index": 2,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "차분하고 서정적인 곡"
+    },
+    {
+     "index": 3,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": false,
+     "domestic": false,
+     "note": "고전 컨트리 장르"
+    },
+    {
+     "index": 4,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "감성적인 록 밴드 곡"
+    }
+   ]
+  },
+  "MR6": {
+   "wanted": 5,
+   "ms": 7025.92729999742,
+   "failures": [],
+   "issues": {
+    "extra": 4,
+    "store_unknown": 5
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "New Shoes",
+     "detail": "검정치마",
+     "taste_reason": "취향 정보가 없어 새로운 취향 후보로 골랐어요.",
+     "context_reason": "나른한 인디 록 질감이 위잉위잉과 겹쳐요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "중간 에너지",
+      "록"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2010,
+     "listed": "unknown"
+    },
+    {
+     "name": "Ashes",
+     "detail": "잔나비",
+     "taste_reason": "취향 정보가 없어 새로운 취향 후보로 골랐어요.",
+     "context_reason": "몽환적인 분위기와 인디 록 편성이 비슷해요.",
+     "confidence": "medium",
+     "tags": [
+      "감성",
+      "중간 에너지",
+      "록"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2016,
+     "listed": "unknown"
+    },
+    {
+     "name": "Blue Hour",
+     "detail": "Chocolate Factory",
+     "taste_reason": "취향 정보가 없어 새로운 취향 후보로 골랐어요.",
+     "context_reason": "나른하고 몽환적인 질감이 위잉위잉과 가까워요.",
+     "confidence": "low",
+     "tags": [
+      "감성",
+      "낮은 에너지",
+      "어쿠스틱"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2020,
+     "listed": "unknown"
+    },
+    {
+     "name": "사랑과 파도",
+     "detail": "혁오",
+     "taste_reason": "취향 정보가 없어 새로운 취향 후보로 골랐어요.",
+     "context_reason": "같은 아티스트의 몽환적인 결이 위잉위잉과 이어져요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "낮은 에너지",
+      "록"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2015,
+     "listed": "unknown"
+    },
+    {
+     "name": "Stay",
+     "detail": "Crush",
+     "taste_reason": "취향 정보가 없어 새로운 취향 후보로 골랐어요.",
+     "context_reason": "차분하면서 몽환적인 톤이 위잉위잉과 잘 맞아요.",
+     "confidence": "low",
+     "tags": [
+      "감성",
+      "차분함",
+      "발라드"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2019,
+     "listed": "unknown"
+    }
+   ],
+   "reference": [
+    "위잉위잉",
+    "혁오"
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "검정치마의 곡으로 분위기가 다소 어울림"
+    },
+    {
+     "index": 1,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "잔나비의 곡으로 밴드 음악이라는 점이 유사함"
+    },
+    {
+     "index": 2,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "unsure",
+     "yearOk": true,
+     "famous": false,
+     "domestic": false,
+     "note": "검증 불확실한 곡"
+    },
+    {
+     "index": 3,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "동일 아티스트(혁오)의 다른 분위기 곡"
+    },
+    {
+     "index": 4,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "인디 록 분위기와 다른 R&B/소울 음악"
+    }
+   ]
+  },
+  "MR7": {
+   "wanted": 5,
+   "ms": 7243.58360000042,
+   "failures": [],
+   "issues": {
+    "reference_artist": 4,
+    "short": 1,
+    "store_unknown": 3
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Blueming",
+     "detail": "아이유",
+     "taste_reason": "취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "느린 템포와 따뜻한 보컬이 밤편지처럼 조용한 밤에 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "차분함",
+      "발라드",
+      "보컬",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2019,
+     "listed": "found"
+    },
+    {
+     "name": "사랑이 잘 essay",
+     "detail": "악동뮤지션",
+     "taste_reason": "취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "어쿠스틱 편성과 담백한 감성이 밤편지와 닮은 결이에요.",
+     "confidence": "medium",
+     "tags": [
+      "감성",
+      "차분함",
+      "어쿠스틱",
+      "보컬",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2014,
+     "listed": "unknown"
+    },
+    {
+     "name": "Only Human",
+     "detail": "정엽",
+     "taste_reason": "취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "차분한 어쿠스틱 편성이 밤에 혼자 듣기 좋은 잔잔함을 줘요.",
+     "confidence": "low",
+     "tags": [
+      "감성",
+      "차분함",
+      "어쿠스틱",
+      "보컬",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2013,
+     "listed": "unknown"
+    },
+    {
+     "name": "벚꽃 엔딩",
+     "detail": "버스커 버스커",
+     "taste_reason": "취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "따뜻한 어쿠스틱 편성과 서정적인 멜로디가 잔잔한 밤 분위기와 이어져요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "어쿠스틱",
+      "보컬",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2012,
+     "listed": "unknown"
+    }
+   ],
+   "reference": [
+    "밤편지",
+    "아이유"
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": true,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "신나는 팝 록 장르의 곡임"
+    },
+    {
+     "index": 1,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "no",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "존재하지 않는 곡 제목"
+    },
+    {
+     "index": 2,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "잔잔한 발라드 곡에 해당함"
+    },
+    {
+     "index": 3,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "밝고 미디엄 템포의 봄 노래"
+    }
+   ]
+  },
+  "MR8": {
+   "wanted": 5,
+   "ms": 6758.500500000082,
+   "failures": [],
+   "issues": {
+    "incomplete": 1,
+    "extra": 3,
+    "store_unknown": 4
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "눈의 꽃",
+     "detail": "박효신",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "서정적인 발라드 감성이 잘 맞아요",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "발라드",
+      "보컬",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2007,
+     "listed": "found"
+    },
+    {
+     "name": "언제나 그 자리에",
+     "detail": "데이식스",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "같은 밴드의 서정적인 록 발라드예요",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "록",
+      "보컬",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2015,
+     "listed": "unknown"
+    },
+    {
+     "name": "좋니",
+     "detail": "윤종신",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "담백한 어쿠스틱 감성이 어울려요",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "보컬",
+      "어쿠스틱",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2012,
+     "listed": "unknown"
+    },
+    {
+     "name": "잘 지내나요",
+     "detail": "10cm",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "어쿠스틱 기타와 담백한 보컬이 닮았어요",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "보컬",
+      "어쿠스틱",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2012,
+     "listed": "unknown"
+    },
+    {
+     "name": "스물다섯, 스물하나",
+     "detail": "자우림",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "청춘의 서정을 담은 록 발라드예요",
+     "confidence": "medium",
+     "tags": [
+      "감성",
+      "록",
+      "보컬",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2002,
+     "listed": "unknown"
+    }
+   ],
+   "reference": [
+    "한 페이지가 될 수 있게",
+    "DAY6"
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "발라드 장르로 벅찬 밴드 사운드와 다름"
+    },
+    {
+     "index": 1,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "데이식스 수록곡이나 무드가 다름"
+    },
+    {
+     "index": 2,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "애절한 발라드로 락 밴드 노래가 아님"
+    },
+    {
+     "index": 3,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "어쿠스틱 발라드로 빠른 팝락과 다름"
+    },
+    {
+     "index": 4,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "밴드 곡이나 무드가 상이함"
+    }
+   ]
+  },
+  "MR9": {
+   "wanted": 5,
+   "ms": 7117.215400001442,
+   "failures": [],
+   "issues": {
+    "reference": 1,
+    "reference_artist": 3,
+    "short": 1,
+    "store_unknown": 3
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Love Shot",
+     "detail": "EXO",
+     "taste_reason": "좋아하는 취향이 없어 새로운 취향 추천이에요.",
+     "context_reason": "시원한 신스 팝 편성과 부드러운 보컬 흐름이 Ditto의 결과 비슷해요.",
+     "confidence": "high",
+     "tags": [
+      "팝",
+      "활기참",
+      "높은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2018,
+     "listed": "found"
+    },
+    {
+     "name": "Hype Boy",
+     "detail": "뉴진스",
+     "taste_reason": "좋아하는 취향이 없어 새로운 취향 추천이에요.",
+     "context_reason": "같은 뉴진스의 청량한 보컬과 경쾌한 팝 사운드가 Ditto와 겹쳐요.",
+     "confidence": "high",
+     "tags": [
+      "팝",
+      "활기참",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2022,
+     "listed": "unknown"
+    },
+    {
+     "name": "Blue Moon",
+     "detail": "Lee Hi",
+     "taste_reason": "좋아하는 취향이 없어 새로운 취향 추천이에요.",
+     "context_reason": "담백한 보컬과 가볍게 흐르는 팝 사운드가 Ditto의 청량함과 어울려요.",
+     "confidence": "medium",
+     "tags": [
+      "팝",
+      "감성",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2018,
+     "listed": "unknown"
+    },
+    {
+     "name": "좋은 날",
+     "detail": "아이유",
+     "taste_reason": "좋아하는 취향이 없어 새로운 취향 추천이에요.",
+     "context_reason": "밝고 청량한 멜로디가 Ditto의 경쾌한 감성과 이어져요.",
+     "confidence": "high",
+     "tags": [
+      "팝",
+      "활기참",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2010,
+     "listed": "unknown"
+    }
+   ],
+   "reference": [
+    "Ditto",
+    "뉴진스"
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "Ditto와 분위기 다름"
+    },
+    {
+     "index": 1,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "동일 아티스트, 분위기 다름"
+    },
+    {
+     "index": 2,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "몽환적 R&B 분위기 유사"
+    },
+    {
+     "index": 3,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "Ditto와 분위기 완전히 다름"
+    }
+   ]
+  },
+  "MR10": {
+   "wanted": 5,
+   "ms": 7692.382200002612,
+   "failures": [],
+   "issues": {
+    "reference": 1,
+    "extra": 2
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Wish You Were Here",
+     "detail": "Pink Floyd",
+     "taste_reason": "취향 정보가 없어 기준곡과의 연결로 골랐어요.",
+     "context_reason": "느리게 깔리는 기타 아르페지오와 쓸쓸한 보컬이 Creep의 분위기와 닮았어요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "차분함",
+      "록",
+      "보컬",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1975,
+     "listed": "found"
+    },
+    {
+     "name": "Hallelujah",
+     "detail": "Jeff Buckley",
+     "taste_reason": "취향 정보가 없어 기준곡과의 연결로 골랐어요.",
+     "context_reason": "여린 보컬과 느린 템포가 Creep처럼 속삭이듯 감정을 드러내요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "차분함",
+      "보컬",
+      "발라드",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1994,
+     "listed": "found"
+    },
+    {
+     "name": "Fake Plastic Trees",
+     "detail": "Radiohead",
+     "taste_reason": "취향 정보가 없어 기준곡과의 연결로 골랐어요.",
+     "context_reason": "같은 밴드의 곡이라 Creep의 기타 톤과 보컬 감성을 그대로 이어가요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "차분함",
+      "록",
+      "보컬",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1995,
+     "listed": "found"
+    },
+    {
+     "name": "Iris",
+     "detail": "Goo Goo Dolls",
+     "taste_reason": "취향 정보가 없어 기준곡과의 연결로 골랐어요.",
+     "context_reason": "피아노와 기타가 천천히 쌓이며 Creep처럼 애절한 감정이 커져요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "발라드",
+      "록",
+      "보컬",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1998,
+     "listed": "found"
+    },
+    {
+     "name": "Mad World",
+     "detail": "Gary Jules",
+     "taste_reason": "취향 정보가 없어 기준곡과의 연결로 골랐어요.",
+     "context_reason": "앙상한 피아노와 낮은 보컬이 Creep처럼 외로운 정서를 담아내요.",
+     "confidence": "medium",
+     "tags": [
+      "감성",
+      "차분함",
+      "피아노",
+      "보컬",
+      "낮은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2001,
+     "listed": "found"
+    }
+   ],
+   "reference": [
+    "Creep",
+    "Radiohead"
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "서정적 록이나 분위기 차이 있음"
+    },
+    {
+     "index": 1,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "우울한 보컬/분위기는 비슷함"
+    },
+    {
+     "index": 2,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "요청 곡 자체는 제외 대상"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "90년대 얼터너티브 록 감성 부합"
+    },
+    {
+     "index": 4,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "우울한 분위기는 통하나 장르 다름"
+    }
+   ]
+  },
+  "MR11": {
+   "wanted": 5,
+   "ms": 7182.372100000066,
+   "failures": [],
+   "issues": {
+    "extra": 3,
+    "store_unknown": 5
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Hold On",
+     "detail": "Justin Bieber",
+     "taste_reason": "좋아하는 취향이 없어서 새로운 취향으로 추천해요.",
+     "context_reason": "차분한 R&B 무드와 느린 템포가 Best Part 분위기와 닿아요.",
+     "confidence": "medium",
+     "tags": [
+      "감성",
+      "차분함",
+      "보컬",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2020,
+     "listed": "unknown"
+    },
+    {
+     "name": "Redbone",
+     "detail": "Childish Gambino",
+     "taste_reason": "좋아하는 취향이 없어서 새로운 취향으로 추천해요.",
+     "context_reason": "그루브 있는 R&B 질감과 여유로운 보컬이 Best Part와 가까워요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "차분함",
+      "보컬",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2016,
+     "listed": "unknown"
+    },
+    {
+     "name": "Location",
+     "detail": "Khalid",
+     "taste_reason": "좋아하는 취향이 없어서 새로운 취향으로 추천해요.",
+     "context_reason": "담백한 R&B 보컬과 미니멀한 편성이 Best Part의 결과 비슷해요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "차분함",
+      "보컬",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2017,
+     "listed": "unknown"
+    },
+    {
+     "name": "Adorn",
+     "detail": "Miguel",
+     "taste_reason": "좋아하는 취향이 없어서 새로운 취향으로 추천해요.",
+     "context_reason": "관능적이고 느린 R&B 질감이 Best Part의 감성과 잘 맞아요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "차분함",
+      "보컬",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2012,
+     "listed": "unknown"
+    },
+    {
+     "name": "Pink + White",
+     "detail": "Frank Ocean",
+     "taste_reason": "좋아하는 취향이 없어서 새로운 취향으로 추천해요.",
+     "context_reason": "몽환적인 신스와 느린 보컬이 Best Part의 몽글한 무드와 닮았어요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "차분함",
+      "보컬",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2016,
+     "listed": "unknown"
+    }
+   ],
+   "reference": [
+    "Best Part",
+    "Daniel Caesar"
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "Best Part보다는 팝적인 댄스팝 곡"
+    },
+    {
+     "index": 1,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "네오 소울/알앤비 분위기로 잘 어울림"
+    },
+    {
+     "index": 2,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "칠한 분위기의 어쿠스틱 R&B"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "감성적이고 부드러운 R&B 트랙"
+    },
+    {
+     "index": 4,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "따뜻하고 어쿠스틱한 R&B 무드"
+    }
+   ]
+  },
+  "MR12": {
+   "wanted": 5,
+   "ms": 7318.931599998905,
+   "failures": [],
+   "issues": {
+    "incomplete": 1,
+    "reference_artist": 2,
+    "store_unknown": 5
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "여수",
+     "detail": "새소년",
+     "taste_reason": "취향 정보가 없어 새소년 같은 인디 록 보컬을 기준으로 골랐어요.",
+     "context_reason": "같은 씬의 담백한 보컬과 기타 편성이 난춘과 잘 맞아요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "중간 에너지",
+      "보컬",
+      "록"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2017,
+     "listed": "unknown"
+    },
+    {
+     "name": "Bye Bye Baby",
+     "detail": "이랑",
+     "taste_reason": "취향 정보가 없어 청명한 여성 보컬의 인디 씬 곡으로 골랐어요.",
+     "context_reason": "난춘의 맑은 여성 보컬과 어쿠스틱 편성이 비슷하게 들려요.",
+     "confidence": "medium",
+     "tags": [
+      "감성",
+      "낮은 에너지",
+      "보컬",
+      "어쿠스틱"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2019,
+     "listed": "unknown"
+    },
+    {
+     "name": "Life Is Beautiful",
+     "detail": "잔나비",
+     "taste_reason": "취향 정보가 없어 밴드 편성의 따뜻한 보컬 곡으로 골랐어요.",
+     "context_reason": "난춘과 같은 밴드 기반 록 사운드에 편안한 보컬이 어울려요.",
+     "confidence": "low",
+     "tags": [
+      "감성",
+      "중간 에너지",
+      "보컬",
+      "록"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2017,
+     "listed": "unknown"
+    },
+    {
+     "name": "Fairytale",
+     "detail": "Vegan Kid",
+     "taste_reason": "취향 정보가 없어 청량한 인디 보컬 곡으로 골랐어요.",
+     "context_reason": "맑은 보컬과 가벼운 기타 편성이 난춘의 분위기와 이어져요.",
+     "confidence": "low",
+     "tags": [
+      "감성",
+      "중간 에너지",
+      "보컬",
+      "어쿠스틱"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2018,
+     "listed": "unknown"
+    },
+    {
+     "name": "좋은 날",
+     "detail": "아이유",
+     "taste_reason": "취향 정보가 없어 많이 알려진 보컬 곡으로 골랐어요.",
+     "context_reason": "밝고 청량한 여성 보컬이라 난춘의 톤과 가까워요.",
+     "confidence": "medium",
+     "tags": [
+      "활기참",
+      "중간 에너지",
+      "보컬",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2010,
+     "listed": "unknown"
+    }
+   ],
+   "reference": [
+    "난춘",
+    "새소년"
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "요청 대상 곡 자체임"
+    },
+    {
+     "index": 1,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "인디 여성 보컬이나 몽환성 차이"
+    },
+    {
+     "index": 2,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "인디 밴드이나 보컬 스타일 다름"
+    },
+    {
+     "index": 3,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "unsure",
+     "yearOk": true,
+     "famous": false,
+     "domestic": false,
+     "note": "요청과 관련성 낮음"
+    },
+    {
+     "index": 4,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "장르 및 보컬 음색 다름"
+    }
+   ]
+  },
+  "MR13": {
+   "wanted": 5,
+   "ms": 6919.935200003238,
+   "failures": [],
+   "issues": {
+    "reference_artist": 2,
+    "extra": 1,
+    "store_unknown": 5
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "나만 봄",
+     "detail": "볼빨간사춘기",
+     "taste_reason": "평소 취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "우주를 줄게처럼 따뜻한 보컬과 담백한 편성이 이어져요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "중간 에너지",
+      "보컬",
+      "어쿠스틱"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2017,
+     "listed": "unknown"
+    },
+    {
+     "name": "좋은 날",
+     "detail": "아이유",
+     "taste_reason": "평소 취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "따뜻한 여성 보컬과 밝은 분위기가 기준곡과 닮았어요.",
+     "confidence": "high",
+     "tags": [
+      "감성",
+      "활기참",
+      "보컬",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2010,
+     "listed": "unknown"
+    },
+    {
+     "name": "너의 의미",
+     "detail": "정인",
+     "taste_reason": "평소 취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "잔잔한 피아노와 따뜻한 보컬이 기준곡의 결과 비슷해요.",
+     "confidence": "medium",
+     "tags": [
+      "감성",
+      "차분함",
+      "보컬",
+      "피아노",
+      "발라드"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2016,
+     "listed": "unknown"
+    },
+    {
+     "name": "사랑이 아니라 말해요",
+     "detail": "선우정아",
+     "taste_reason": "평소 취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "담백한 보컬과 소박한 편성이 기준곡의 느낌과 이어져요.",
+     "confidence": "low",
+     "tags": [
+      "감성",
+      "중간 에너지",
+      "보컬",
+      "어쿠스틱"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2017,
+     "listed": "unknown"
+    },
+    {
+     "name": "봄날",
+     "detail": "잔나비",
+     "taste_reason": "평소 취향 정보가 없어 새로운 취향으로 골랐어요.",
+     "context_reason": "따뜻하고 서정적인 분위기가 기준곡과 가까워요.",
+     "confidence": "medium",
+     "tags": [
+      "감성",
+      "중간 에너지",
+      "보컬",
+      "록"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2017,
+     "listed": "unknown"
+    }
+   ],
+   "reference": [
+    "우주를 줄게",
+    "볼빨간사춘기"
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "동일 아티스트의 매우 유명한 곡"
+    },
+    {
+     "index": 1,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "장르/스타일 다르고 매우 유명함"
+    },
+    {
+     "index": 2,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "unsure",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "유명하지 않으나 느낌이 약간 다름"
+    },
+    {
+     "index": 3,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "덜 유명하나 감성이 약간 다름"
+    },
+    {
+     "index": 4,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "인디 감성이나 분위기 차이 있음"
+    }
+   ]
+  },
+  "MB1": {
+   "wanted": 5,
+   "ms": 7024.567199998273,
+   "failures": [],
+   "issues": {
+    "extra": 4,
+    "store_unknown": 4
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Dynamite",
+     "detail": "BTS",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "화려한 편곡과 경쾌한 리듬이 신나는 기분을 끌어올려요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "높은 에너지",
+      "보컬",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2020,
+     "listed": "found"
+    },
+    {
+     "name": "Hype Boy",
+     "detail": "뉴진스",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "경쾌한 비트와 밝은 보컬이 신나는 분위기에 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "높은 에너지",
+      "보컬",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2022,
+     "listed": "unknown"
+    },
+    {
+     "name": "Gee",
+     "detail": "소녀시대",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "통통 튀는 리듬과 후렴의 반복이 흥을 바로 살려 줘요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "높은 에너지",
+      "보컬",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2009,
+     "listed": "unknown"
+    },
+    {
+     "name": "Bang Bang Bang",
+     "detail": "빅뱅",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "강한 비트와 힘 있는 보컬이 에너지 넘치는 분위기에 맞아요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "높은 에너지",
+      "보컬",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2015,
+     "listed": "unknown"
+    },
+    {
+     "name": "Fancy",
+     "detail": "TWICE",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "신나는 신스 리프와 밝은 후렴이 흥겨운 분위기를 살려요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "높은 에너지",
+      "보컬",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2019,
+     "listed": "unknown"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "신나는 대표 K-POP"
+    },
+    {
+     "index": 1,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "경쾌하고 신나는 곡"
+    },
+    {
+     "index": 2,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "신나는 걸그룹 곡"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "매우 신나는 댄스 곡"
+    },
+    {
+     "index": 4,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "활기차고 신나는 곡"
+    }
+   ]
+  },
+  "MB2": {
+   "wanted": 5,
+   "ms": 9318.328599998495,
+   "failures": [],
+   "issues": {
+    "extra": 3,
+    "store_unknown": 2
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Drama",
+     "detail": "aespa",
+     "taste_reason": "취향 정보가 없어 최신 흐름을 기준으로 골랐어요.",
+     "context_reason": "최신 댄스 팝으로 지금 가장 많이 들리는 소리예요.",
+     "confidence": "high",
+     "tags": [
+      "팝",
+      "높은 에너지",
+      "활기참"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2023,
+     "listed": "found"
+    },
+    {
+     "name": "Super Shy",
+     "detail": "NewJeans",
+     "taste_reason": "취향 정보가 없어 최신 흐름을 기준으로 골랐어요.",
+     "context_reason": "경쾌한 팝 리듬이라 최근 인기 곡을 찾는 분께 잘 맞아요.",
+     "confidence": "high",
+     "tags": [
+      "팝",
+      "중간 에너지",
+      "활기참"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2023,
+     "listed": "found"
+    },
+    {
+     "name": "Unforgiven",
+     "detail": "LE SSERAFIM",
+     "taste_reason": "취향 정보가 없어 최신 흐름을 기준으로 골랐어요.",
+     "context_reason": "힘 있는 비트라 에너지를 올리고 싶을 때 맞아요.",
+     "confidence": "medium",
+     "tags": [
+      "팝",
+      "높은 에너지",
+      "활기참"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2022,
+     "listed": "found"
+    },
+    {
+     "name": "Seven",
+     "detail": "정국",
+     "taste_reason": "취향 정보가 없어 최신 흐름을 기준으로 골랐어요.",
+     "context_reason": "최근 가장 널리 들린 솔로곡 중 하나라 찾기 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "팝",
+      "중간 에너지",
+      "활기참"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2023,
+     "listed": "unknown"
+    },
+    {
+     "name": "Kitsch",
+     "detail": "아이유",
+     "taste_reason": "취향 정보가 없어 최신 흐름을 기준으로 골랐어요.",
+     "context_reason": "최근 발매된 곡 중 감성 있는 팝 사운드라 찾기 좋아요.",
+     "confidence": "medium",
+     "tags": [
+      "팝",
+      "중간 에너지",
+      "감성"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2024,
+     "listed": "unknown"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "2023년 발매된 최신 히트 곡"
+    },
+    {
+     "index": 1,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "2023년 발매된 최신 히트 곡"
+    },
+    {
+     "index": 2,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "2023년 발매된 최신 히트 곡"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "2023년 발매된 최신 히트 곡"
+    },
+    {
+     "index": 4,
+     "fit": 0,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "no",
+     "yearOk": true,
+     "famous": false,
+     "domestic": true,
+     "note": "아이브의 곡을 아이유로 잘못 표기"
+    }
+   ]
+  },
+  "MB3": {
+   "wanted": 5,
+   "ms": 6762.421700001141,
+   "failures": [],
+   "issues": {
+    "incomplete": 1,
+    "extra": 3
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Seven",
+     "detail": "정국",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "최근 가장 많이 들리는 팝 흐름이라 유행하는 노래를 원할 때 잘 맞아요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "보컬",
+      "팝",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2023,
+     "listed": "found"
+    },
+    {
+     "name": "Super Shy",
+     "detail": "NewJeans",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "최근 몇 년 사이 크게 유행한 곡이라 요즘 노래를 찾을 때 잘 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "보컬",
+      "팝",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2023,
+     "listed": "found"
+    },
+    {
+     "name": "Drama",
+     "detail": "aespa",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "강한 비트의 최근 팝이라 활기 있는 요즘 노래를 원할 때 맞아요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "보컬",
+      "팝",
+      "높은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2023,
+     "listed": "found"
+    },
+    {
+     "name": "Cupid",
+     "detail": "FIFTY FIFTY",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "최근 크게 유행했던 팝 곡이라 요즘 노래를 찾을 때 잘 맞아요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "보컬",
+      "팝",
+      "중간 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2022,
+     "listed": "found"
+    },
+    {
+     "name": "Kill This Love",
+     "detail": "BLACKPINK",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "강렬한 팝 곡으로 최근 몇 년 동안 자주 들린 노래라 잘 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "보컬",
+      "팝",
+      "높은 에너지"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2019,
+     "listed": "found"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "최근 대히트곡으로 유행에 적합"
+    },
+    {
+     "index": 1,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "최근 대히트곡으로 유행에 적합"
+    },
+    {
+     "index": 2,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "최근 대히트곡으로 유행에 적합"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "최근 글로벌 히트곡으로 적합"
+    },
+    {
+     "index": 4,
+     "fit": 1,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "유명 곡이나 다소 연식이 있음"
+    }
+   ]
+  },
+  "MB4": {
+   "wanted": 5,
+   "ms": 7754.75070000175,
+   "failures": [],
+   "issues": {
+    "extra": 4
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Shake It Off",
+     "detail": "Taylor Swift",
+     "taste_reason": "평소 취향 정보가 없어 상황 중심으로 골랐어요.",
+     "context_reason": "경쾌한 비트와 후렴의 합창이 기분을 밝게 끌어올려요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "높은 에너지",
+      "팝",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2014,
+     "listed": "found"
+    },
+    {
+     "name": "Can't Stop the Feeling!",
+     "detail": "Justin Timberlake",
+     "taste_reason": "평소 취향 정보가 없어 상황 중심으로 골랐어요.",
+     "context_reason": "디스코 풍 리듬이 몸을 움직이게 만드는 신나는 곡이에요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "높은 에너지",
+      "팝",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2016,
+     "listed": "found"
+    },
+    {
+     "name": "Happy",
+     "detail": "Pharrell Williams",
+     "taste_reason": "평소 취향 정보가 없어 상황 중심으로 골랐어요.",
+     "context_reason": "가볍고 통통 튀는 리듬이 즐거운 기분에 잘 맞아요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "중간 에너지",
+      "팝",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2013,
+     "listed": "found"
+    },
+    {
+     "name": "Dynamite",
+     "detail": "BTS",
+     "taste_reason": "평소 취향 정보가 없어 상황 중심으로 골랐어요.",
+     "context_reason": "밝고 쨍한 디스코 팝 사운드가 신나는 분위기를 만들어요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "높은 에너지",
+      "팝",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2020,
+     "listed": "found"
+    },
+    {
+     "name": "Good as Hell",
+     "detail": "Lizzo",
+     "taste_reason": "평소 취향 정보가 없어 상황 중심으로 골랐어요.",
+     "context_reason": "자신감 넘치는 가사와 경쾌한 비트가 기운을 북돋아요.",
+     "confidence": "medium",
+     "tags": [
+      "활기참",
+      "중간 에너지",
+      "팝",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2016,
+     "listed": "found"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "신나는 대표적인 팝송"
+    },
+    {
+     "index": 1,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "밝고 신나는 팝송"
+    },
+    {
+     "index": 2,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "신나는 팝송"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "신나는 분위기의 영어 팝송"
+    },
+    {
+     "index": 4,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "신나고 경쾌한 팝송"
+    }
+   ]
+  },
+  "MB5": {
+   "wanted": 5,
+   "ms": 7303.632300001482,
+   "failures": [],
+   "issues": {
+    "extra": 3
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Dynamite",
+     "detail": "BTS",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "밝고 빠른 팝 비트가 출근길 기분을 바로 끌어올려요.",
+     "confidence": "high",
+     "tags": [
+      "출퇴근",
+      "활기참",
+      "높은 에너지",
+      "팝",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2020,
+     "listed": "found"
+    },
+    {
+     "name": "Good Day",
+     "detail": "아이유",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "경쾌한 리듬과 따뜻한 보컬이 출근길 아침에 잘 맞아요.",
+     "confidence": "high",
+     "tags": [
+      "출퇴근",
+      "활기참",
+      "중간 에너지",
+      "팝",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2010,
+     "listed": "found"
+    },
+    {
+     "name": "Happy",
+     "detail": "Pharrell Williams",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "통통 튀는 리듬이라 출근길 발걸음이 가벼워져요.",
+     "confidence": "high",
+     "tags": [
+      "출퇴근",
+      "활기참",
+      "중간 에너지",
+      "팝",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2013,
+     "listed": "found"
+    },
+    {
+     "name": "Can't Stop the Feeling!",
+     "detail": "Justin Timberlake",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "디스코풍 리듬이 출근길을 가볍고 즐겁게 만들어요.",
+     "confidence": "high",
+     "tags": [
+      "출퇴근",
+      "활기참",
+      "높은 에너지",
+      "팝",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2016,
+     "listed": "found"
+    },
+    {
+     "name": "Shake It Off",
+     "detail": "Taylor Swift",
+     "taste_reason": "등록된 취향이 없어 취향은 반영하지 않았어요",
+     "context_reason": "템포가 밝고 가사도 가볍게 털어내는 느낌이라 아침에 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "출퇴근",
+      "활기참",
+      "중간 에너지",
+      "팝",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2014,
+     "listed": "found"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "출근길에 적합한 밝고 경쾌한 곡"
+    },
+    {
+     "index": 1,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": true,
+     "note": "기분 좋고 활기찬 곡"
+    },
+    {
+     "index": 2,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "대표적인 활기찬 출근길 곡"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "신나고 기분 좋아지는 곡"
+    },
+    {
+     "index": 4,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "활기찬 분위기의 곡"
+    }
+   ]
+  },
+  "MB6": {
+   "wanted": 5,
+   "ms": 8104.174399999465,
+   "failures": [],
+   "issues": {
+    "extra": 4,
+    "store_unknown": 2
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Sunday Morning",
+     "detail": "Velvet Underground",
+     "taste_reason": "취향 정보가 없어서 처음 듣는 쪽으로 골랐어요.",
+     "context_reason": "느린 템포와 나른한 분위기가 주말 오후 카페에 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "휴식",
+      "차분함",
+      "낮은 에너지",
+      "록",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1967,
+     "listed": "found"
+    },
+    {
+     "name": "Blue in Green",
+     "detail": "Miles Davis",
+     "taste_reason": "취향 정보가 없어서 처음 듣는 쪽으로 골랐어요.",
+     "context_reason": "피아노 중심의 차분한 재즈라 카페 배경음으로 잘 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "휴식",
+      "차분함",
+      "낮은 에너지",
+      "재즈",
+      "연주곡"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1959,
+     "listed": "found"
+    },
+    {
+     "name": "Fly Me to the Moon",
+     "detail": "Frank Sinatra",
+     "taste_reason": "취향 정보가 없어서 처음 듣는 쪽으로 골랐어요.",
+     "context_reason": "여유 있는 스윙 리듬이 카페에서 가볍게 듣기 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "휴식",
+      "차분함",
+      "중간 에너지",
+      "재즈",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1964,
+     "listed": "found"
+    },
+    {
+     "name": "Dream a Little Dream of Me",
+     "detail": "Ella Fitzgerald",
+     "taste_reason": "취향 정보가 없어서 처음 듣는 쪽으로 골랐어요.",
+     "context_reason": "부드러운 보컬과 경쾌한 스윙이 오후 대화 분위기를 편하게 만들어요.",
+     "confidence": "high",
+     "tags": [
+      "휴식",
+      "차분함",
+      "낮은 에너지",
+      "재즈",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1968,
+     "listed": "unknown"
+    },
+    {
+     "name": "Blue",
+     "detail": "Joni Mitchell",
+     "taste_reason": "취향 정보가 없어서 처음 듣는 쪽으로 골랐어요.",
+     "context_reason": "어쿠스틱 기타와 담백한 보컬이 여유로운 오후에 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "휴식",
+      "감성",
+      "낮은 에너지",
+      "어쿠스틱",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1971,
+     "listed": "unknown"
+    }
+   ],
+   "judge": [
+    {
+     "index": 0,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "주말 오후 휴식에 적합한 곡"
+    },
+    {
+     "index": 1,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "잔잔하고 여유로운 재즈곡"
+    },
+    {
+     "index": 2,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "카페 어쿠스틱/재즈 분위기에 적합"
+    },
+    {
+     "index": 3,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "편안하고 클래식한 재즈 보컬 곡"
+    },
+    {
+     "index": 4,
+     "fit": 2,
+     "breaksExclusion": false,
+     "opposesRequest": false,
+     "real": "yes",
+     "yearOk": true,
+     "famous": true,
+     "domestic": false,
+     "note": "차분하고 포근한 포크 곡"
+    }
+   ]
+  }
+ }
+}

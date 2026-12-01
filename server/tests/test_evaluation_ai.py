@@ -5,7 +5,7 @@ import pytest
 
 from app.catalog import load_seed
 from app.dish_facts import table_hits as lexicon_hits
-from app.evaluation_ai import (REVIEW_DIR, RUNS_DIR, answer_ai, build_review_page, check_songs, draw_review_sample, human_agreement, ingredient_shifts, item_labels,
+from app.evaluation_ai import (REVIEW_DIR, RUNS_DIR, answer_ai, balance, build_review_page, check_songs, draw_review_sample, human_agreement, ingredient_shifts, item_labels,
                                judge_run, load_ai_cases, load_human, load_run, pick_flags, regressions, render_report, request_for, review_page_data, review_units,
                                reviewed_dishes, run_cases, song_store, store_lookup, summarize, taste_overlap)
 
@@ -51,7 +51,7 @@ def judged(fit=2, **change):
 
 
 def test_case_set_covers_every_kind_in_both_categories():
-    assert len(BY_ID) == len(DATA["cases"]) == 75
+    assert len(BY_ID) == len(DATA["cases"]) == 81
     similar = [c for c in DATA["cases"] if c["kind"] == "similar"]
     assert len(similar) == 13 and all(c["category"] == "music" and c["seed"]["name"] and c["seed"]["artist"] for c in similar)
     for category in ("food", "music"):
@@ -354,3 +354,17 @@ def test_the_committed_review_page_is_built_from_the_committed_sample(tmp_path):
     built = build_review_page((REVIEW_DIR / "template.html").read_text(encoding="utf-8"), review_page_data(DATA, runs, sample, item_labels()))
     assert built == (REVIEW_DIR / "review.html").read_text(encoding="utf-8")
     assert load_human(tmp_path / "none.json") == {"meta": {}, "verdicts": {}}
+
+
+def test_balance_counts_korean_and_recent_picks_by_what_was_asked():
+    data = {"cases": [{"id": "A", "category": "music"}, {"id": "B", "category": "music", "abroad": True}, {"id": "C", "category": "music", "recent": True},
+                      {"id": "Y", "category": "music", "years": {"from": 1990}}]}
+    pick = lambda year, store=None: {"release_year": year, **({"store": {"year": store}} if store else {})}
+    run = {"meta": {"date": "2026-12-01"}, "cases": {
+        "A": {"picks": [pick(1988), pick(2019, 2023)], "judge": [{"domestic": True}, {"domestic": False}]},
+        "B": {"picks": [pick(2010)], "judge": [{"domestic": False}]},
+        "C": {"picks": [pick(2024), pick(2015)], "judge": [{"domestic": True}, {"domestic": True}]},
+        "Y": {"picks": [pick(1995)], "judge": [{"domestic": True}]}}}
+    b = balance(data, run)
+    assert b["plain"] == {"picks": 2, "domestic": 0.5, "median": 2005.5, "recent": 0.5}  # the store's 2023, not the model's 2019
+    assert b["abroad"]["domestic"] == 0 and b["recent"]["recent"] == 0.5
