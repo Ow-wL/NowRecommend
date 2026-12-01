@@ -403,7 +403,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1988,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 1996
+     }
     },
     {
      "name": "사랑에 빠지고 싶다",
@@ -423,7 +427,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2011,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2017
+     }
     },
     {
      "name": "어른",
@@ -443,7 +451,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2018,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2018
+     }
     },
     {
      "name": "숨",
@@ -463,7 +475,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2016,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2016
+     }
     },
     {
      "name": "빗속에서",
@@ -483,7 +499,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1985,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 1985
+     }
     }
    ],
    "judge": [
@@ -570,7 +590,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1959,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 1959
+     }
     },
     {
      "name": "Autumn Leaves",
@@ -589,7 +613,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1958,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 1958
+     }
     },
     {
      "name": "Fly Me to the Moon",
@@ -607,7 +635,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1963,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 1997
+     }
     },
     {
      "name": "My Favorite Things",
@@ -625,7 +657,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1961,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 1961
+     }
     },
     {
      "name": "So What",
@@ -643,7 +679,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1959,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 1959
+     }
     }
    ],
    "judge": [
@@ -732,7 +772,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2021,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2021
+     }
     },
     {
      "name": "제주도 푸른 밤",
@@ -752,7 +796,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2004,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "나의 사춘기에게",
@@ -772,7 +819,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2017,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2017
+     }
     },
     {
      "name": "바람이 분다",
@@ -792,7 +843,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2004,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2004
+     }
     },
     {
      "name": "그때 그 아인",
@@ -812,7 +867,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2020,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2020
+     }
     }
    ],
    "judge": [
@@ -900,7 +959,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2004,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2004
+     }
     },
     {
      "name": "사랑에 빠지고 싶다",
@@ -919,7 +982,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2011,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2017
+     }
     },
     {
      "name": "먼지가 되어",
@@ -937,7 +1004,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1996,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 1996
+     }
     },
     {
      "name": "너의 의미",
@@ -956,7 +1027,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2014,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2014
+     }
     },
     {
      "name": "제비꽃",
@@ -975,7 +1050,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1979,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 1983
+     }
     }
    ],
    "judge": [
@@ -1063,7 +1142,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2023,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2023
+     }
     },
     {
      "name": "주저하는 연인들을 위해",
@@ -1082,7 +1165,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2019,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2019
+     }
     },
     {
      "name": "사건의 지평선",
@@ -1101,7 +1188,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2022,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2022
+     }
     },
     {
      "name": "Love Lee",
@@ -1120,7 +1211,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2023,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2023
+     }
     },
     {
      "name": "Dynamite",
@@ -1139,7 +1234,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2020,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2025
+     }
     }
    ],
    "judge": [
@@ -1227,7 +1326,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1988,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 1996
+     }
     },
     {
      "name": "사랑에 빠지고 싶다",
@@ -1247,7 +1350,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2007,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2017
+     }
     },
     {
      "name": "숨",
@@ -1267,7 +1374,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2016,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2016
+     }
     },
     {
      "name": "너의 의미",
@@ -1286,7 +1397,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1984,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 1984
+     }
     },
     {
      "name": "빗속에서",
@@ -1306,7 +1421,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1985,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 1985
+     }
     }
    ],
    "judge": [
@@ -1394,7 +1513,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2020,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2025
+     }
     },
     {
      "name": "Jump",
@@ -1413,7 +1536,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1984,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 1983
+     }
     },
     {
      "name": "Blinding Lights",
@@ -1432,7 +1559,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2019,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2019
+     }
     },
     {
      "name": "Uptown Funk",
@@ -1451,7 +1582,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2014,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2014
+     }
     },
     {
      "name": "주저하는 연인들을 위해",
@@ -1470,7 +1605,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2019,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2019
+     }
     }
    ],
    "judge": [
@@ -1557,7 +1696,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2022,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2022
+     }
     },
     {
      "name": "사건의 지평선",
@@ -1575,7 +1718,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2022,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2022
+     }
     },
     {
      "name": "주저하는 연인들을 위해",
@@ -1593,7 +1740,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2019,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2019
+     }
     },
     {
      "name": "에피소드",
@@ -1611,7 +1762,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2023,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2023
+     }
     },
     {
      "name": "모든 날, 모든 순간",
@@ -1629,7 +1784,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2018,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2018
+     }
     }
    ],
    "judge": [
@@ -1717,7 +1876,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2018,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2018
+     }
     },
     {
      "name": "지나간다",
@@ -1735,7 +1898,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2010,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2010
+     }
     },
     {
      "name": "눈물이 나",
@@ -1753,7 +1920,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2003,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "사랑에 연습이 있었다면",
@@ -1771,7 +1941,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2018,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2018
+     }
     },
     {
      "name": "안녕",
@@ -1789,7 +1963,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2019,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2019
+     }
     }
    ],
    "judge": [
@@ -1878,7 +2056,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2008,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2008
+     }
     },
     {
      "name": "가장 보통의 존재",
@@ -1898,7 +2080,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2008,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2008
+     }
     },
     {
      "name": "우울한 편지",
@@ -1918,7 +2104,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1987,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 1987
+     }
     },
     {
      "name": "혜화동 (또는 가로등 불빛 아래서)",
@@ -1938,7 +2128,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1988,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 1996
+     }
     },
     {
      "name": "사계",
@@ -1958,7 +2152,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2019,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2019
+     }
     }
    ],
    "judge": [
@@ -2046,7 +2244,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1996,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 1996
+     }
     },
     {
      "name": "사랑에 빠지고 싶다",
@@ -2064,7 +2266,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2011,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2017
+     }
     },
     {
      "name": "좋아",
@@ -2083,7 +2289,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2011,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2017
+     }
     },
     {
      "name": "너의 의미",
@@ -2101,7 +2311,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2014,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2014
+     }
     },
     {
      "name": "혜화동 (또는 하와이)",
@@ -2120,7 +2334,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1988,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 1996
+     }
     }
    ],
    "judge": [
@@ -2206,7 +2424,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2022,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2022
+     }
     },
     {
      "name": "너의 의미",
@@ -2224,7 +2446,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2014,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2014
+     }
     },
     {
      "name": "Ditto",
@@ -2242,7 +2468,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2022,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2022
+     }
     },
     {
      "name": "혜화동 (혹은 그 전동)",
@@ -2260,7 +2490,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2015,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2015
+     }
     },
     {
      "name": "스물다섯, 스물하나",
@@ -2278,7 +2512,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2013,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2013
+     }
     }
    ],
    "judge": [
@@ -2364,7 +2602,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2023,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2023
+     }
     },
     {
      "name": "Butter",
@@ -2382,7 +2624,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2021,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2021
+     }
     },
     {
      "name": "Attention",
@@ -2400,7 +2646,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2022,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2022
+     }
     },
     {
      "name": "Permission to Dance",
@@ -2418,7 +2668,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2021,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2025
+     }
     },
     {
      "name": "ETA",
@@ -2436,7 +2690,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2023,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2023
+     }
     }
    ],
    "judge": [
@@ -2525,7 +2783,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2004,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2005
+     }
     },
     {
      "name": "Reminiscent",
@@ -2545,7 +2807,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2003,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2011
+     }
     },
     {
      "name": "Letter",
@@ -2565,7 +2831,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2001,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "Afternoon",
@@ -2585,7 +2854,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2001,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "Lovers",
@@ -2605,7 +2877,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2018,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     }
    ],
    "judge": [
@@ -2693,7 +2968,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2009,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2009
+     }
     },
     {
      "name": "One More Time",
@@ -2712,7 +2991,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2000,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2000
+     }
     },
     {
      "name": "Strobe",
@@ -2731,7 +3014,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2009,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2009
+     }
     },
     {
      "name": "The Girl from Ipanema",
@@ -2751,7 +3038,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1964,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 1964
+     }
     },
     {
      "name": "Take Five",
@@ -2771,7 +3062,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1959,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 1959
+     }
     }
    ],
    "judge": [
@@ -2858,7 +3153,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2001,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2001
+     }
     },
     {
      "name": "사계",
@@ -2876,7 +3175,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1991,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "Sunday Morning",
@@ -2893,7 +3195,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2020,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "제비꽃",
@@ -2911,7 +3216,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1985,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 1983
+     }
     },
     {
      "name": "처음 그 느낌처럼",
@@ -2928,7 +3237,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1994,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 1993
+     }
     }
    ],
    "judge": [
@@ -3013,7 +3326,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2022,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2022
+     }
     },
     {
      "name": "Butter",
@@ -3030,7 +3347,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2021,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2021
+     }
     },
     {
      "name": "Permission to Dance",
@@ -3047,7 +3368,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2021,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2025
+     }
     },
     {
      "name": "ETA",
@@ -3064,7 +3389,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2023,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2023
+     }
     },
     {
      "name": "Attention",
@@ -3081,7 +3410,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2022,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2022
+     }
     }
    ],
    "judge": [
@@ -3169,7 +3502,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2020,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2025
+     }
     },
     {
      "name": "Bad Guy",
@@ -3188,7 +3525,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2019,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2019
+     }
     },
     {
      "name": "Blinding Lights",
@@ -3208,7 +3549,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2019,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2019
+     }
     },
     {
      "name": "Levitating",
@@ -3228,7 +3573,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2020,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2020
+     }
     },
     {
      "name": "Sugar",
@@ -3247,7 +3596,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2014,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2014
+     }
     }
    ],
    "judge": [
@@ -3335,7 +3688,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2018,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2018
+     }
     },
     {
      "name": "아이와 나의 바다",
@@ -3354,7 +3711,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2021,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2021
+     }
     },
     {
      "name": "나의 사춘기에게",
@@ -3373,7 +3734,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2017,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2017
+     }
     },
     {
      "name": "제주도의 푸른 밤",
@@ -3392,7 +3757,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2011,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2004
+     }
     },
     {
      "name": "빗속에서",
@@ -3411,7 +3780,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1985,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 1985
+     }
     }
    ],
    "judge": [
@@ -3499,7 +3872,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2014,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2014
+     }
     },
     {
      "name": "Butter",
@@ -3518,7 +3895,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2021,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2021
+     }
     },
     {
      "name": "Stronger",
@@ -3537,7 +3918,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2007,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2007
+     }
     },
     {
      "name": "Cant Stop",
@@ -3556,7 +3941,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2002,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2002
+     }
     },
     {
      "name": "Uptown Funk",
@@ -3575,7 +3964,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2014,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2014
+     }
     }
    ],
    "judge": [
@@ -3664,7 +4057,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2001,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2001
+     }
     },
     {
      "name": "Letter From The Sky",
@@ -3684,7 +4081,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2007,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "Passing By",
@@ -3703,7 +4103,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2015,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "Spring Time",
@@ -3722,7 +4125,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2006,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "Warm Rain",
@@ -3741,7 +4147,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2013,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     }
    ],
    "judge": [
@@ -3828,7 +4237,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2021,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2021
+     }
     },
     {
      "name": "너의 의미",
@@ -3846,7 +4259,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2014,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2014
+     }
     },
     {
      "name": "사계",
@@ -3864,7 +4281,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2019,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2019
+     }
     },
     {
      "name": "기다리다",
@@ -3882,7 +4303,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2006,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2006
+     }
     },
     {
      "name": "회전목마",
@@ -3900,7 +4325,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2005,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     }
    ],
    "judge": [
@@ -3986,7 +4414,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2023,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2023
+     }
     },
     {
      "name": "Butter",
@@ -4004,7 +4436,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2021,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2021
+     }
     },
     {
      "name": "Love Lee",
@@ -4021,7 +4457,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2023,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2023
+     }
     },
     {
      "name": "아이와 나의 바다",
@@ -4038,7 +4478,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2021,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2021
+     }
     },
     {
      "name": "오르트 구름",
@@ -4055,7 +4499,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2021,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2021
+     }
     }
    ],
    "judge": [
@@ -4142,7 +4590,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2022,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2022
+     }
     },
     {
      "name": "Super Shy",
@@ -4160,7 +4612,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2023,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2023
+     }
     },
     {
      "name": "Love Lee",
@@ -4178,7 +4634,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2023,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2023
+     }
     },
     {
      "name": "Dynamite",
@@ -4196,7 +4656,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2020,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2025
+     }
     },
     {
      "name": "건물 사이에 피어난 장미",
@@ -4214,7 +4678,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2023,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2023
+     }
     }
    ],
    "judge": [
@@ -4300,7 +4768,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2023,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2023
+     }
     },
     {
      "name": "Butter",
@@ -4319,7 +4791,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2021,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2021
+     }
     },
     {
      "name": "STAY",
@@ -4338,7 +4814,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2021,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2021
+     }
     },
     {
      "name": "ditto",
@@ -4357,7 +4837,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2022,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2022
+     }
     },
     {
      "name": "Attention",
@@ -4375,7 +4859,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2022,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2022
+     }
     }
    ],
    "judge": [
@@ -4464,7 +4952,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2004,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2004
+     }
     },
     {
      "name": "보고싶다",
@@ -4483,7 +4975,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2002,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2002
+     }
     },
     {
      "name": "내사람",
@@ -4501,7 +4997,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2006,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2006
+     }
     },
     {
      "name": "가시",
@@ -4520,7 +5020,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2005,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2005
+     }
     },
     {
      "name": "소주 한 잔",
@@ -4538,7 +5042,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2003,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2010
+     }
     }
    ],
    "judge": [
@@ -4626,7 +5134,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1993,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 1993
+     }
     },
     {
      "name": "머피의 법칙",
@@ -4644,7 +5156,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1995,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "슬픈 활용",
@@ -4661,7 +5176,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1996,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "버스 안에서",
@@ -4679,7 +5197,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1997,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "환상속의 그대",
@@ -4696,7 +5217,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1992,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 1992
+     }
     }
    ],
    "judge": [
@@ -4786,7 +5311,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2022,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2022
+     }
     },
     {
      "name": "사건의 지평선",
@@ -4805,7 +5334,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2022,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2022
+     }
     },
     {
      "name": "건물 사이에 피어난 장미",
@@ -4824,7 +5357,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2023,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2023
+     }
     },
     {
      "name": "Hype Boy",
@@ -4843,7 +5380,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2022,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2022
+     }
     }
    ],
    "judge": [
@@ -4920,7 +5461,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2010,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "나는 너의",
@@ -4939,7 +5483,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2019,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "역광",
@@ -4957,7 +5504,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2021,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "웅이",
@@ -4975,7 +5525,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2021,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "꿈",
@@ -4993,7 +5546,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2014,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     }
    ],
    "reference": [
@@ -5084,7 +5640,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2014,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "사계",
@@ -5102,7 +5661,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2021,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "우리의 밤은 당신의 낮보다 아름답다",
@@ -5121,7 +5683,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2020,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "주저하는 연인들을 위해",
@@ -5139,7 +5704,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2019,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2019
+     }
     },
     {
      "name": "Antifreeze",
@@ -5157,7 +5726,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2019,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2021
+     }
     }
    ],
    "reference": [
@@ -5248,7 +5821,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2004,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2004
+     }
     },
     {
      "name": "가을 우체국 앞에서",
@@ -5266,7 +5843,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1994,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "사랑에 빠지고 싶다",
@@ -5284,7 +5864,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2011,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2017
+     }
     },
     {
      "name": "먼지가 되어",
@@ -5302,7 +5886,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1991,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 1996
+     }
     },
     {
      "name": "혜화동 (또는 로터리)",
@@ -5320,7 +5908,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1988,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 1996
+     }
     }
    ],
    "reference": [
@@ -5410,7 +6002,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2019,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2019
+     }
     },
     {
      "name": "비틀비틀",
@@ -5427,7 +6023,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2017,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "위험한 연출",
@@ -5444,7 +6043,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2010,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "역광",
@@ -5461,7 +6063,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2020,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "꿈을 꾼 후에",
@@ -5478,7 +6083,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2014,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     }
    ],
    "reference": [
@@ -5571,7 +6179,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2019,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2017
+     }
     },
     {
      "name": "외로움증폭장치",
@@ -5591,7 +6203,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2010,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "Square (2017)",
@@ -5611,7 +6226,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2019,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2019
+     }
     },
     {
      "name": "그건 아마 우리의 잘못은 아닐 거야",
@@ -5631,7 +6250,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2019,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "Love You With All My Heart",
@@ -5650,7 +6272,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2024,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2024
+     }
     }
    ],
    "reference": [
@@ -5742,7 +6368,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2018,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2018
+     }
     },
     {
      "name": "바다",
@@ -5761,7 +6391,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2017,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "Love Is All",
@@ -5781,7 +6414,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2019,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "야간비행",
@@ -5800,7 +6436,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2014,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "꿈에",
@@ -5819,7 +6458,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2011,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     }
    ],
    "reference": [
@@ -5911,7 +6553,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2004,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2004
+     }
     },
     {
      "name": "너의 의미",
@@ -5930,7 +6576,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2014,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2014
+     }
     },
     {
      "name": "숨",
@@ -5950,7 +6600,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2016,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2016
+     }
     },
     {
      "name": "내 사람",
@@ -5970,7 +6624,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2011,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2014
+     }
     },
     {
      "name": "거꾸로 강물을 거슬러 오르는 저 힘찬 연어들처럼",
@@ -5990,7 +6648,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1998,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     }
    ],
    "reference": [
@@ -6082,7 +6743,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2022,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2022
+     }
     },
     {
      "name": "모든 날, 모든 순간",
@@ -6101,7 +6766,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2018,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2018
+     }
     },
     {
      "name": "주저하는 연인들을 위해",
@@ -6120,7 +6789,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2019,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2019
+     }
     },
     {
      "name": "신호등",
@@ -6139,7 +6812,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2021,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2021
+     }
     },
     {
      "name": "사랑은 늘 도망가",
@@ -6158,7 +6835,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2021,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2021
+     }
     }
    ],
    "reference": [
@@ -6252,7 +6933,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2014,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2014
+     }
     },
     {
      "name": "하이큐브",
@@ -6272,7 +6957,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2022,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "어느새",
@@ -6291,7 +6979,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2014,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "우리의 밤은 당신의 낮보다 아름답다",
@@ -6310,7 +7001,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2020,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "Someday",
@@ -6330,7 +7024,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2021,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     }
    ],
    "reference": [
@@ -6419,7 +7116,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1991,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 1991
+     }
     },
     {
      "name": "Where Is My Mind?",
@@ -6436,7 +7137,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1988,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 1988
+     }
     },
     {
      "name": "Black Hole Sun",
@@ -6453,7 +7158,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1994,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 1994
+     }
     },
     {
      "name": "Loser",
@@ -6470,7 +7179,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1993,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 1993
+     }
     },
     {
      "name": "Buddy Holly",
@@ -6487,7 +7200,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1994,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 1994
+     }
     }
    ],
    "reference": [
@@ -6579,7 +7296,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2016,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2016
+     }
     },
     {
      "name": "Beyond",
@@ -6599,7 +7320,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2018,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2018
+     }
     },
     {
      "name": "For You",
@@ -6619,7 +7344,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2019,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2020
+     }
     },
     {
      "name": "Thinking Out Loud",
@@ -6639,7 +7368,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2014,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2014
+     }
     },
     {
      "name": "Stay With Me",
@@ -6658,7 +7391,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2014,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2014
+     }
     }
    ],
    "reference": [
@@ -6749,7 +7486,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2022,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2022
+     }
     },
     {
      "name": "진흙속에서 피어난",
@@ -6767,7 +7508,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2018,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "우리의 밤은 당신의 낮보다 아름답다",
@@ -6785,7 +7529,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2001,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "너의 의미",
@@ -6803,7 +7550,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 1984,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 1984
+     }
     },
     {
      "name": "꿈에",
@@ -6821,7 +7572,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2002,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2022
+     }
     }
    ],
    "reference": [
@@ -6913,7 +7668,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2017,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "좋아해",
@@ -6932,7 +7690,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2016,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "Pocket Lungs",
@@ -6951,7 +7712,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2019,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "구름",
@@ -6970,7 +7734,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2015,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "너의 바다",
@@ -6989,7 +7756,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2020,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     }
    ],
    "reference": [
@@ -7080,7 +7850,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2011,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "빨간 맛",
@@ -7099,7 +7872,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2017,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2017
+     }
     },
     {
      "name": "Jump",
@@ -7118,7 +7895,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2014,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2014
+     }
     },
     {
      "name": "아주 NICE",
@@ -7137,7 +7918,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2016,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2016
+     }
     },
     {
      "name": "붐붐",
@@ -7155,7 +7940,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2018,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     }
    ],
    "judge": [
@@ -7242,7 +8030,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2022,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2022
+     }
     },
     {
      "name": "I AM",
@@ -7260,7 +8052,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2023,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2023
+     }
     },
     {
      "name": "Spicy",
@@ -7280,7 +8076,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2023,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2023
+     }
     },
     {
      "name": "Nxde",
@@ -7299,7 +8099,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2022,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2022
+     }
     },
     {
      "name": "Ditto",
@@ -7318,7 +8122,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2022,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2022
+     }
     }
    ],
    "judge": [
@@ -7405,7 +8213,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2023,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2023
+     }
     },
     {
      "name": "I AM",
@@ -7423,7 +8235,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2023,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2023
+     }
     },
     {
      "name": "TOMBOY",
@@ -7441,7 +8257,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2022,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2022
+     }
     },
     {
      "name": "Dangerously",
@@ -7459,7 +8279,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2016,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2016
+     }
     },
     {
      "name": "Seven",
@@ -7477,7 +8301,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2023,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2023
+     }
     }
    ],
    "judge": [
@@ -7564,7 +8392,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2020,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2025
+     }
     },
     {
      "name": "Levitating",
@@ -7582,7 +8414,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2020,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2020
+     }
     },
     {
      "name": "Blinding Lights",
@@ -7600,7 +8436,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2019,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2019
+     }
     },
     {
      "name": "Watermelon Sugar",
@@ -7618,7 +8458,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2019,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2019
+     }
     },
     {
      "name": "Good 4 U",
@@ -7636,7 +8480,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2021,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2021
+     }
     }
    ],
    "judge": [
@@ -7722,7 +8570,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2023,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2023
+     }
     },
     {
      "name": "Dynamite",
@@ -7740,7 +8592,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2020,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2025
+     }
     },
     {
      "name": "주저하는 연인들을 위해",
@@ -7757,7 +8613,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2019,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2019
+     }
     },
     {
      "name": "성수동",
@@ -7774,7 +8634,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2016,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "건물 사이에 피어난 장미",
@@ -7791,7 +8654,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2023,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2023
+     }
     }
    ],
    "judge": [
@@ -7878,7 +8745,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2014,
-     "listed": "found"
+     "listed": "found",
+     "store": {
+      "status": "found",
+      "year": 2014
+     }
     },
     {
      "name": "Coffee",
@@ -7896,7 +8767,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2012,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2011
+     }
     },
     {
      "name": "좋은 날",
@@ -7914,7 +8789,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2014,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "Paris",
@@ -7932,7 +8810,10 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2013,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "missing"
+     }
     },
     {
      "name": "우주를 건너",
@@ -7950,7 +8831,11 @@
      "base_dish": "",
      "broad": false,
      "release_year": 2015,
-     "listed": "unknown"
+     "listed": "unknown",
+     "store": {
+      "status": "found",
+      "year": 2015
+     }
     }
    ],
    "judge": [

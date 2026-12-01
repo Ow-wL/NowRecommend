@@ -22,14 +22,55 @@ from datetime import date
 from pathlib import Path
 
 from ..config import get_settings
-from ..evaluation_ai import (REVIEW_DIR, RUNS_DIR, answer_ai, answer_catalog, build_review_page, check_songs, draw_review_sample, human_agreement, item_labels, judge_run,
+from ..evaluation_ai import (REVIEW_DIR, RUNS_DIR, _selected as selected_cases, answer_ai, answer_catalog, build_review_page, check_songs, draw_review_sample, human_agreement, item_labels, judge_run,
                              load_ai_cases, load_human, load_run, regressions, render_agreement, render_report, review_page_data, reviewed_dishes, run_cases, save_run)
 from ..llm.client import GeminiJsonModel
 from ..llm.claude import ClaudeJsonModel
-from ..llm.provider import model_named, shared_model
+
 from ..song_store import song_store
 
+# Kept on gemini-3.6-flash (2026-12-02): claude-haiku-5-5 costs about a tenth, but against the 62 human verdicts
+# (eval/review) its agreement fell from kappa 0.45 to 0.12 (0.24 with thinking on), music worst. --judge-model takes either.
 DEFAULT_JUDGE = "gemini-3.6-flash"
+
+# Per 1M tokens (input, output), and the tokens one call takes, measured on the music set in 2026-12 ("model usage" lines).
+# Only for the estimate printed before a run; an unknown model has no price and always asks for --yes.
+PRICES = {"gemini-3.5-flash-lite": (0.30, 2.50), "gemini-3.6-flash": (0.75, 3.75), "claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.0, 10.0)}
+CALL_TOKENS = {"run": (1400, 1300), "run-claude": (4200, 1500), "judge": (1600, 900), "judge-claude": (2400, 700)}
+
+
+def estimate(model: str, step: str, calls: int) -> float | None:
+    if model not in PRICES:
+        return None
+    tokens_in, tokens_out = CALL_TOKENS[f"{step}-claude" if model.startswith("claude") else step]
+    price_in, price_out = PRICES[model]
+    return calls * (tokens_in * price_in + tokens_out * price_out) / 1e6
+
+
+def confirm_cost(model: str, step: str, calls: int, args) -> None:
+    """Says what a step will cost before it calls anything (2026-12-02: evaluation runs used up the prepaid Gemini credit
+    that production shares). Past --max-usd, or for a model with no price here, it stops unless --yes."""
+    usd = estimate(model, step, calls)
+    print(f"{step}: {model}, about {calls} calls, " + (f"about ${usd:.2f}" if usd is not None else "price unknown"))
+    if (usd is None or usd > args.max_usd) and not args.yes:
+        raise SystemExit(f"stopped: over --max-usd {args.max_usd} (or unknown price). Run again with --yes to go ahead.")
+
+
+def gemini_key(settings, args) -> str:
+    """Evaluation calls go on a key of their own (EVAL_GEMINI_API_KEY), so they cannot spend production's credit.
+    --main-key uses GEMINI_API_KEY anyway, on purpose."""
+    key = settings.eval_gemini_api_key or (settings.gemini_api_key if args.main_key else None)
+    if not key:
+        raise SystemExit("EVAL_GEMINI_API_KEY is not set (a key of its own for evaluations). --main-key uses GEMINI_API_KEY, which production shares.")
+    return key
+
+
+def model_for(name: str, settings, args, timeout_ms: int = 90000):
+    if name.startswith("claude"):
+        if not settings.anthropic_api_key:
+            raise SystemExit("ANTHROPIC_API_KEY is not set")
+        return ClaudeJsonModel(settings.anthropic_api_key, name, timeout_ms=timeout_ms)
+    return GeminiJsonModel(gemini_key(settings, args), name, timeout_ms=timeout_ms)
 
 
 def _review_inputs() -> tuple[dict, dict]:
@@ -54,6 +95,9 @@ def main() -> None:
     parser.add_argument("--pace", type=float, help="seconds between calls")
     parser.add_argument("--judge-model", default=DEFAULT_JUDGE)
     parser.add_argument("--model", help="run: another generation model than LLM_MODEL (a gemini-* name, or claude-* with ANTHROPIC_API_KEY)")
+    parser.add_argument("--main-key", action="store_true", help="use GEMINI_API_KEY (production's) when EVAL_GEMINI_API_KEY is not set")
+    parser.add_argument("--max-usd", type=float, default=0.5, help="run/judge: stop before starting when the estimate is above this")
+    parser.add_argument("--yes", action="store_true", help="run/judge: go ahead past --max-usd")
     parser.add_argument("--out", help="write the report to this file")
     parser.add_argument("--against", help="baseline run for check")
     parser.add_argument("--redraw", action="store_true", help="review: draw a new sample even if one exists")
@@ -68,15 +112,10 @@ def main() -> None:
     if args.step == "run":
         pace = 6.0 if args.pace is None else args.pace
         if args.engine == "ai":
-            if args.model and args.model.startswith("claude"):
-                if not settings.anthropic_api_key:
-                    raise SystemExit("ANTHROPIC_API_KEY is not set")
-                model = ClaudeJsonModel(settings.anthropic_api_key, args.model, timeout_ms=90000)
-            else:
-                model = model_named(args.model) if args.model else shared_model()
-            if model is None:
-                raise SystemExit("GEMINI_API_KEY is not set")
+            model = model_for(args.model or settings.llm_model, settings, args, timeout_ms=max(settings.rerank_timeout_ms, 30000))
             run = load_run(path, {"engine": "ai", "model": model.model, "date": date.today().isoformat()})
+            todo = [c for c in selected_cases(data, args.only) if c["id"] not in run["cases"]][:args.limit]
+            confirm_cost(model.model, "run", len(todo) * 3 // 2, args)  # a retry or two on top
             labels, dishes = item_labels(), reviewed_dishes()
             store = song_store()  # as production: SONG_STORE_CHECK=false measures the model alone
             run["meta"].setdefault("songStore", store is not None)
@@ -89,11 +128,14 @@ def main() -> None:
             with get_sessionmaker()() as session:
                 run_cases(data, run, path, lambda case: answer_catalog(data, case, session, get_query_embedder()), args.limit, args.only, pace)
     elif args.step == "judge":
-        if not settings.gemini_api_key:
-            raise SystemExit("GEMINI_API_KEY is not set")
         run = load_run(path)
+        if run["meta"].get("judge") not in (None, args.judge_model) and any("judge" in r for r in run["cases"].values()):
+            raise SystemExit(f"{name} was judged by {run['meta']['judge']}; judge it with the same model, or copy the run first")
+        judge = model_for(args.judge_model, settings, args)
+        todo = [r for r in run["cases"].values() if r["picks"] and "judge" not in r][:args.limit]
+        confirm_cost(args.judge_model, "judge", len(todo), args)
         run["meta"]["judge"] = args.judge_model
-        done, failed = judge_run(data, run, path, GeminiJsonModel(settings.gemini_api_key, args.judge_model, timeout_ms=90000), item_labels(), args.limit, 13.0 if args.pace is None else args.pace)
+        done, failed = judge_run(data, run, path, judge, item_labels(), args.limit, (1.0 if args.judge_model.startswith("claude") else 13.0) if args.pace is None else args.pace)
         print(f"judged {done}, failed {failed}")
     elif args.step == "songs":
         run = load_run(path)
