@@ -148,6 +148,7 @@ API의 CORS 허용 주소가 `127.0.0.1:5173`·`localhost:5173`이라, 포트를
 | | `AUTH_SECRET` | 계정 기능. 없으면 계정 경로가 503이고 게스트 전용 |
 | | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM`, `PUBLIC_APP_URL` | 확인·재설정 메일과 메일 속 링크 주소 |
 | | `EMAIL_VERIFICATION` | 가입 이메일 확인(코드 기본 false, 운영 true) |
+| | `ANTHROPIC_API_KEY`, `LAB_CLAUDE_MODEL` | 관리 콘솔 실험실에서만 Claude와 비교(기본 `claude-haiku-5-5`). 없으면 실험실은 Gemini만. 추천에는 쓰지 않음 |
 | | `YOUTUBE_API_KEY` | YouTube 플레이어용 영상 검색. 없으면 플레이어를 내지 않음 |
 | | `AI_DAILY_LIMIT`, `AI_DAILY_PER_MEMBER`, `AI_DAILY_PER_GUEST` | 하루 AI 한도(기본 3000 · 100 · 40, 0은 끔) |
 | | `CORS_ORIGINS`, `TRUST_PROXY`, `ADMIN_OWNER_ID`, `API_DOCS` | 허용 출처, 프록시 뒤 IP 읽기, 관리자 지정 권한 계정, `/docs` 켜기 |
