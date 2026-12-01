@@ -36,7 +36,9 @@ function page({ url, path, title, description, body, kind = '' }: { url: string;
 <meta property="og:url" content="${url}${path}" />
 <meta property="og:image" content="${url}${path.includes('type') ? 'og-type.png' : 'og.png'}" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="../favicon.ico" sizes="48x48" />
+<link rel="icon" href="../icon-192.png" type="image/png" sizes="192x192" />
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any" />
 <style>${STYLE}</style>
 </head>
 <body>

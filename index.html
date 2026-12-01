@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f2f2f7" />
     <meta name="description" content="오늘 뭐 먹지? 지금 상황을 한 문장으로 적으면 AI가 메뉴 3개와 음악 5곡을 이유와 함께 골라 드려요. 3분 음식·음악 취향 유형 테스트와 친구 궁합도. 가입 없이 바로." />
-    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+    <!-- The PNG and /favicon.ico are for search results, which want 48 pixels or a multiple (2026-12-01); tabs use the SVG. -->
+    <link rel="icon" href="%BASE_URL%favicon.ico" sizes="48x48" />
+    <link rel="icon" href="%BASE_URL%icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" sizes="any" />
     <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
     <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
     <meta name="naver-site-verification" content="4e16d673d11ab3ec7110457d05e0c9696cb71282" />
@@ -28,6 +31,8 @@
     <meta name="twitter:card" content="summary_large_image" />
     <title>지금 추천 — 오늘 뭐 먹지? 한 문장이면 메뉴·음악 추천</title>
     <link rel="canonical" href="__PUBLIC_URL__" />
+    <!-- The site's name for a search result, which showed the address instead (2026-12-01). -->
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"지금 추천","alternateName":["지금추천","NowRec","nowrec.kr"],"url":"__PUBLIC_URL__"}</script>
   </head>
   <body>
     <!-- Words for a search engine that does not run the app (2026-11-30); the app replaces them as it starts. -->
