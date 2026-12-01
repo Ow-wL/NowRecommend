@@ -25,7 +25,8 @@ from ..config import get_settings
 from ..evaluation_ai import (REVIEW_DIR, RUNS_DIR, answer_ai, answer_catalog, build_review_page, check_songs, draw_review_sample, human_agreement, item_labels, judge_run,
                              load_ai_cases, load_human, load_run, regressions, render_agreement, render_report, review_page_data, reviewed_dishes, run_cases, save_run)
 from ..llm.client import GeminiJsonModel
-from ..llm.provider import shared_model
+from ..llm.claude import ClaudeJsonModel
+from ..llm.provider import model_named, shared_model
 from ..song_store import song_store
 
 DEFAULT_JUDGE = "gemini-3.6-flash"
@@ -52,6 +53,7 @@ def main() -> None:
     parser.add_argument("--only", default="", help="a category, a kind, or an id prefix")
     parser.add_argument("--pace", type=float, help="seconds between calls")
     parser.add_argument("--judge-model", default=DEFAULT_JUDGE)
+    parser.add_argument("--model", help="run: another generation model than LLM_MODEL (a gemini-* name, or claude-* with ANTHROPIC_API_KEY)")
     parser.add_argument("--out", help="write the report to this file")
     parser.add_argument("--against", help="baseline run for check")
     parser.add_argument("--redraw", action="store_true", help="review: draw a new sample even if one exists")
@@ -66,7 +68,12 @@ def main() -> None:
     if args.step == "run":
         pace = 6.0 if args.pace is None else args.pace
         if args.engine == "ai":
-            model = shared_model()
+            if args.model and args.model.startswith("claude"):
+                if not settings.anthropic_api_key:
+                    raise SystemExit("ANTHROPIC_API_KEY is not set")
+                model = ClaudeJsonModel(settings.anthropic_api_key, args.model, timeout_ms=90000)
+            else:
+                model = model_named(args.model) if args.model else shared_model()
             if model is None:
                 raise SystemExit("GEMINI_API_KEY is not set")
             run = load_run(path, {"engine": "ai", "model": model.model, "date": date.today().isoformat()})
