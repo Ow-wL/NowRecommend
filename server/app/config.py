@@ -18,6 +18,10 @@ class Settings(BaseSettings):
     embedding_model: str = "gemini-embedding-2"
     embedding_dim: int = 768  # must equal the vector(768) column
     llm_model: str = "gemini-3.6-flash"
+    # The admin lab (routes/lab.py, 2026-12-01) asks Claude the same request as Gemini, to compare. Only the lab uses it;
+    # without a key the lab shows Gemini alone. Recommendations themselves never go to Claude.
+    anthropic_api_key: str | None = None
+    lab_claude_model: str = "claude-haiku-5-5"
     rerank_enabled: bool = True
     # How POST /api/recommend answers music (2026-11-02, after the lab comparison): "ai" = the model names songs from its
     # own knowledge (llm/free.py), falling back to the catalog pipeline when it fails; "catalog" = the pipeline only.

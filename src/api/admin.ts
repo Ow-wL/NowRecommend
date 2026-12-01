@@ -92,3 +92,12 @@ export const ACTION_LABEL: Record<string, string> = {
   feedback_delete: '의견 삭제', report_resolved: '신고 처리 완료', report_dismissed: '신고 반려', report_open: '신고 다시 열기', report_drop_image: '참고 사진 빼기',
   grant_admin: '관리자 지정', revoke_admin: '관리자 권한 회수',
 };
+
+// The lab (server/app/routes/lab.py, 2026-12-01): one sentence to Gemini and Claude at once. Both models may take a while,
+// so it waits longer than the other routes.
+export type LabPick = { name: string; detail: string; tasteReason: string; contextReason: string; confidence: string; releaseYear: number | null; listed: string | null; ingredients: string[] };
+export type LabAnswer = { provider: 'gemini' | 'claude'; model: string | null; ms: number | null; picks: LabPick[]; dropped: string | null; error: string | null };
+export type LabResult = { conditions: { tags: string[]; excluded: string[] }; parsedBy: string | null; answers: LabAnswer[] };
+const validLab = (v: any): v is LabResult => obj(v) && obj(v.conditions) && Array.isArray(v.answers) && v.answers.every((a: any) => obj(a) && Array.isArray(a.picks));
+export const labCompare = (token: string, ask: { category: 'food' | 'music'; text: string }, { base = API_BASE_URL, fetchImpl }: Options = {}) =>
+  apiJson('/api/admin/lab/compare', validLab, { base, fetchImpl, method: 'POST', body: ask, headers: authHeaders(token), timeoutMs: 60000 });
