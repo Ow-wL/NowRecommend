@@ -144,6 +144,7 @@ API의 CORS 허용 주소가 `127.0.0.1:5173`·`localhost:5173`이라, 포트를
 | | `VITE_APPLE_PREVIEWS`, `VITE_APPLE_EMBED`, `VITE_YOUTUBE_EMBED` | `off`면 미리듣기·Apple Music 플레이어·YouTube 플레이어를 끔 |
 | 서버 | `DATABASE_URL` | 기본은 로컬 `127.0.0.1:5433` |
 | | `GEMINI_API_KEY` | 생성·해석·임베딩. 없으면 AI 없이 동작 |
+| | `EVAL_GEMINI_API_KEY` | 품질 평가(`eval_ai`) 전용 키. 운영 키의 선불 잔액을 평가가 쓰지 않게 함 |
 | | `LLM_MODEL`, `MUSIC_ENGINE`, `FOOD_ENGINE` | 모델(코드 기본 `gemini-3.6-flash`, 운영 `gemini-3.5-flash-lite`), 엔진 `ai`·`catalog` |
 | | `AUTH_SECRET` | 계정 기능. 없으면 계정 경로가 503이고 게스트 전용 |
 | | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM`, `PUBLIC_APP_URL` | 확인·재설정 메일과 메일 속 링크 주소 |
@@ -183,7 +184,7 @@ cd server; .venv\Scripts\python -m pytest     # 서버 (Python 3.12+, DB 테스�
 | 내장 카탈로그와 서버 시드가 같은지 | `src/data.ts`와 `server/data/seed_items.json`이 어긋나면 `npm test` 실패 |
 | 실제 서버·Gemini를 부르지 않는지 | 브라우저 테스트는 가짜 API 주소로 요청을 가로채고, 서버 테스트는 가짜 임베더·모델 |
 | DB 스키마가 모델과 맞는지 | CI에서 pgvector 컨테이너에 `alembic upgrade head`와 `alembic check` |
-| AI 추천 품질이 나빠지지 않았는지 | `python -m app.cli.eval_ai check NAME --against ai-r1` (48개 상황, Gemini 비용 발생) |
+| AI 추천 품질이 나빠지지 않았는지 | `python -m app.cli.eval_ai check NAME --against ai-r1` (48개 상황, 평가 전용 키로 Gemini 비용 발생, 시작 전 예상 비용 표시) |
 
 `frontend-ci.yml`은 모든 브랜치와 PR에서 돌고, `main`의 필수 검사입니다(2026-11-17부터 브랜치 보호). CI는 Playwright의 Chromium을, 개발 PC는 Edge를 씁니다. `server-ci.yml`은 `server/`·`shared/`가 바뀔 때 돕니다.
 
