@@ -57,7 +57,7 @@ for(const width of [320,360,390])test(`music actions stay on one line each at ${
   await page.locator('.result-grid .more-toggle').first().click();await expect(page.locator('.more-menu')).toBeVisible();const menu=await page.locator('.more-menu').boundingBox();expect(menu!.x).toBeGreaterThanOrEqual(0);expect(menu!.x+menu!.width).toBeLessThanOrEqual(width);
 });
 test('the taste type test gives a code by questions, and asks for recommendations in its words',async({page})=>{
-  await page.goto('/#/type');await page.getByRole('button',{name:'테스트 시작'}).click();
+  await page.goto('/#/type/food');await page.getByRole('button',{name:'테스트 시작'}).click();
   for(let i=0;i<24;i++){await expect(page.locator('.type-question small')).toHaveText(`${i+1} / 24`);const text=(await page.locator('.type-question h2').textContent())!.trim();const s=STATEMENTS.food.find(x=>x.text===text)!;await page.getByRole('button',{name:s.key==='a'?'매우 그렇다':'전혀 아니다'}).click();}
   await expect(page.locator('.type-result h2')).toContainText('혼밥 국밥 장인');await expect(page.locator('.type-result h2')).toBeFocused();
   await page.reload();await expect(page.locator('.type-result h2')).toContainText('혼밥 국밥 장인');

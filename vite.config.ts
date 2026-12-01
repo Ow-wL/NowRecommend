@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
-import { landingPages, sitemap } from './src/landing';
+import { landingHtml, landingPages, sitemap } from './src/landing';
 
 /** What a built site needs beyond the bundle (2026-11-17). None of it runs on the dev server.
  *  - Where the site lives (VITE_PUBLIC_URL) goes into the link-preview tags, so moving hosts is a build setting.
@@ -48,7 +48,9 @@ function site(env: Record<string, string>): Plugin {
       if (existsSync(typePage)) writeFileSync(typePage, readFileSync(typePage, 'utf8').replaceAll('__PUBLIC_URL__', publicUrl));
       // Pages a search engine can read, the sitemap, and where robots.txt points to it (src/landing.ts, 2026-11-30).
       if (!building) return;
-      for (const p of landingPages(publicUrl)) { mkdirSync(join(outDir, p.path), { recursive: true }); writeFileSync(join(outDir, p.path, 'index.html'), p.html); }
+      // They are the app's own page under another title (2026-12-01), so they are made from the page just built.
+      const home = readFileSync(join(outDir, 'index.html'), 'utf8');
+      for (const p of landingPages()) { mkdirSync(join(outDir, p.path), { recursive: true }); writeFileSync(join(outDir, p.path, 'index.html'), landingHtml(home, publicUrl, p)); }
       writeFileSync(join(outDir, 'sitemap.xml'), sitemap(publicUrl));
       const robots = join(outDir, 'robots.txt');
       if (existsSync(robots)) writeFileSync(robots, `${readFileSync(robots, 'utf8').trimEnd()}

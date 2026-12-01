@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, ChevronDown, Download, Image as ImageIcon, RefreshCw, Send, Sparkles } from 'lucide-react';
 import { TypeArt } from './TypeArt';
 import { TypeAtlas } from './TypeAtlas';
+import { DoorMark } from './DoorMark';
 import { downloadFile, shareTypeCard, shareTypeLink, typeCardDataUrl, typeCardFile } from '../typeCard';
 import { categoryLabel, type Category, type Item } from '../data';
 import { AXES, axisLeans, codeFromItems, codeFromScores, compareTypes, MIN_ITEMS_FOR_TYPE, parseShared, percentsOf, poles, relatedTypes, SCALE, scoresFromAnswers, sides, statements, togetherItems, typeName, typeProfile, type Answer, type SharedType, type SharedTypes, type TasteTypeResult } from '../tasteType';
@@ -45,14 +46,16 @@ function FriendPanel({ category, shared, friend, mine, items, onStart, onClose }
 
 // The taste type test: 24 statements on a 5-point scale, or read from the registered taste. The result page reads like a
 // personality profile (src/typeContent.ts): what the type is like, its strengths, where to watch out, how to use the app.
-export function TasteType({ results, likedItems, items, onSave, onRecommend, onBack, onEditTaste, backLabel = '', owner = '', onNotice }: {
+// Since 2026-12-01 the page opens on picking a field (two doors, like the home screen); `kind` is the field whose test is
+// open, and the address says which (#/type/food).
+export function TasteType({ kind, onKind, results, likedItems, items, onSave, onRecommend, onBack, onEditTaste, backLabel = '', owner = '', onNotice }: {
+  kind?: Category; onKind: (kind: Category | undefined) => void;
   results: Partial<Record<Category, TasteTypeResult>>; likedItems: Record<Category, Item[]>; items: Item[];
   onSave: (category: Category, result: TasteTypeResult) => void; onRecommend: (category: Category, result: TasteTypeResult) => void; /** A link back, when the page is opened from somewhere (none: it is a menu page). */ onBack?: () => void; onEditTaste: (category: Category) => void;
   backLabel?: string; /** The person's name on the card and in the link, when they set one. */ owner?: string; onNotice?: (message: string) => void;
 }) {
   const [shared, setShared] = useState<SharedTypes | null>(() => parseShared(window.location.search));
-  // ?c=music opens on music (the music type page links here, src/landing.ts).
-  const [category, setCategory] = useState<Category>(() => (shared && !shared.types.food && shared.types.music) || (!shared && new URLSearchParams(window.location.search).get('c') === 'music') ? 'music' : 'food');
+  const category: Category = kind ?? 'food', setCategory = (next: Category) => onKind(next);
   // Answers in progress, one test per field: switching 음식/음악 halfway keeps both (review 2026-11-26).
   const [progress, setProgress] = useState<Record<Category, Answer[] | null>>({ food: null, music: null });
   const answers = progress[category];
@@ -81,11 +84,28 @@ export function TasteType({ results, likedItems, items, onSave, onRecommend, onB
   const how = !result ? '' : result.source === 'taste' ? '등록한 취향의 특징으로 정했어요. 테스트를 하면 성향 비율과 축별 설명까지 볼 수 있어요.'
     : result.scores ? `문장 ${questions.length}개에 답한 결과예요.` : '예전 질문으로 정한 결과예요. 문장이 새로 바뀌었으니 다시 하면 더 자세히 볼 수 있어요.';
 
-  return <>
-    <div className="flow-head">
+  if (!kind) return <>
+    <div className="flow-head type-pick-head">
       {onBack && <button className="back-link" onClick={onBack}><ArrowLeft size={16} /> {backLabel}</button>}
       <h1>취향 유형 테스트</h1>
-      <p>음식과 음악 취향을 MBTI처럼 네 글자로 나눠 봐요. 재미로 보는 유형이에요.</p>
+      <p>음식과 음악 취향을 MBTI처럼 네 글자로 나눠 봐요. 어느 쪽부터 해 볼까요?</p>
+    </div>
+    <section className="doors type-doors" aria-label="테스트 분야">{(['food', 'music'] as Category[]).map(c => { const mine = results[c]; return <button className={`door ${c}`} key={c} onClick={() => onKind(c)}>
+      <span className="door-copy">
+        <strong>{categoryLabel[c]} 유형</strong>
+        <small>{mine ? `내 유형 ${mine.code} · ${typeName(c, mine.code)}` : '24문장 · 3분 · 16가지 유형'}</small>
+        <span className="door-go">{mine ? '내 결과 보기' : '테스트 하기'} <ArrowRight size={17} /></span>
+      </span>
+      <DoorMark kind={c} />
+    </button>; })}</section>
+    <p className="type-pick-note">가입 없이 바로 할 수 있어요. 결과는 친구에게 링크로 보내 궁합을 볼 수 있고, 그 유형에 맞는 추천으로 이어져요.</p>
+  </>;
+
+  return <>
+    <div className="flow-head">
+      <button className="back-link" onClick={() => onKind(undefined)}><ArrowLeft size={16} /> 취향 유형</button>
+      <h1>{categoryLabel[category]} 취향 유형 테스트</h1>
+      <p>{categoryLabel[category]} 취향을 MBTI처럼 네 글자로 나눠 봐요. 재미로 보는 유형이에요.</p>
       <div className="filter-tabs lab-category" role="group" aria-label="테스트 분야">{(['food', 'music'] as Category[]).map(c => <button key={c} aria-pressed={category === c} className={category === c ? 'active' : ''} onClick={() => setCategory(c)}>{categoryLabel[c]}</button>)}</div>
     </div>
     <div className={`flow-body cat-${category}`}>

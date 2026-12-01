@@ -1,4 +1,5 @@
 import './polyfills';  // first: adds what an older browser lacks before any other module runs
+import './arrive';     // then the address: a search page or a friend's link names the screen to open (before the app reads it)
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
