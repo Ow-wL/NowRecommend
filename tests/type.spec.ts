@@ -18,7 +18,7 @@ const captureClipboard = (page: Page) => page.addInitScript(() => {
 });
 
 test('a result says who you are, how far you lean and who you get along with', async ({ page }) => {
-  await page.goto('/#/type');
+  await page.goto('/#/type/food');
   await page.getByRole('button', { name: '테스트 시작' }).click();
   await answerAll(page);
   await expect(page.locator('.type-result h2')).toContainText('혼밥 국밥 장인');
@@ -35,7 +35,7 @@ test('a result says who you are, how far you lean and who you get along with', a
 
 test('a friend opens the link, sees the type, takes the test and gets the match', async ({ page, browser }) => {
   await captureClipboard(page);
-  await page.goto('/#/type');
+  await page.goto('/#/type/food');
   await page.getByRole('button', { name: '테스트 시작' }).click();
   await answerAll(page);
   await page.getByRole('button', { name: /친구에게 보내고/ }).click();
@@ -46,7 +46,7 @@ test('a friend opens the link, sees the type, takes the test and gets the match'
 
   const friend = await (await browser.newContext()).newPage();
   await friend.goto(url);
-  await expect(friend).toHaveURL(/\/\?t=f-SHTA-99999999#\/type$/);  // type/ passes the link on to the app, which drops from=share once counted
+  await expect(friend).toHaveURL(/\/\?t=f-SHTA-99999999#\/type\/food$/);  // type/ passes the link on to the app, which drops from=share once counted
   await expect(friend.locator('.type-friend h2')).toContainText('혼밥 국밥 장인');
   await expect(friend.locator('.type-match')).toHaveCount(0);
   await friend.getByRole('button', { name: /나도 테스트하고 궁합 보기/ }).click();
@@ -70,7 +70,28 @@ test('a name in a link shows as text, and a broken link is ignored', async ({ pa
   await page.goto('/?t=f-NOPE#/type');
   await page.reload();
   await expect(page.locator('.type-friend')).toHaveCount(0);
+  await expect(page.locator('.type-doors .door')).toHaveCount(2);  // names no field, so the screen where one picks
+});
+
+test('the type page opens on picking food or music, and each has an address', async ({ page }) => {
+  // 2026-12-01: "#/type" showed the food test at once; now it is two doors like the home screen.
+  await page.addInitScript(() => localStorage.setItem('nowrecommend-prototype-v1', JSON.stringify({ version: 2, name: '검증', profiles: { food: { selected: [], tags: [], disliked: [] }, music: { selected: [], tags: [], disliked: [] } }, favorites: [], history: [], tasteTypes: { food: { code: 'SHTA', date: '2026-11-30T00:00:00.000Z', source: 'quiz', scores: [6, 6, 6, 6] } } })));
+  await page.goto('/#/type');
+  await expect(page.getByRole('heading', { level: 1, name: '취향 유형 테스트' })).toBeVisible();
+  await expect(page.locator('.type-doors .door.food')).toContainText('내 유형 SHTA · 혼밥 국밥 장인');
+  await expect(page.locator('.type-doors .door.music')).toContainText('24문장 · 3분');
+  await page.locator('.type-doors .door.music').click();
+  await expect(page).toHaveURL(/#\/type\/music$/);
+  await expect(page.getByRole('heading', { level: 1, name: '음악 취향 유형 테스트' })).toBeVisible();
   await expect(page.getByRole('button', { name: '테스트 시작' })).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(/#\/type$/);
+  await page.locator('.type-doors .door.food').click();
+  await expect(page.locator('.type-result h2')).toContainText('혼밥 국밥 장인');
+  await page.getByRole('button', { name: '취향 유형', exact: true }).first().click();  // the link back above the title
+  await expect(page.locator('.type-doors .door')).toHaveCount(2);
+  await page.goto('/?c=music#/type');  // the address older pages linked to
+  await expect(page).toHaveURL(/\?c=music#\/type\/music$/);
 });
 
 test('a link with only music opens on music', async ({ page }) => {
@@ -81,7 +102,7 @@ test('a link with only music opens on music', async ({ page }) => {
 
 test('a saved result from the old eight questions still shows and invites a retake', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('nowrecommend-prototype-v1', JSON.stringify({ version: 2, name: '검증', profiles: { food: { selected: [], tags: [], disliked: [] }, music: { selected: [], tags: [], disliked: [] } }, favorites: [], history: [], tasteTypes: { food: { code: 'MLTA', date: '2026-11-03T00:00:00.000Z', source: 'quiz' } } })));
-  await page.goto('/#/type');
+  await page.goto('/#/type/food');
   await expect(page.locator('.type-result h2')).toContainText('맑은 국물 명상가');
   await expect(page.locator('.type-leans')).toHaveCount(0);
   await expect(page.locator('.type-result')).toContainText('문장이 새로 바뀌었으니');
@@ -98,7 +119,7 @@ for (const width of [320, 390]) test(`the result and a friend's panel fit a ${wi
 
 test('switching food and music halfway keeps each test where it was, and focus follows the question', async ({ page }) => {
   // Review 2026-11-26: the switch threw the answers away, and starting left keyboard focus on the page body.
-  await page.goto('/#/type');
+  await page.goto('/#/type/food');
   await page.getByRole('button', { name: '테스트 시작' }).focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('.type-question h2')).toBeFocused();

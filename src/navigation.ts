@@ -1,10 +1,12 @@
 import type { Category } from './data';
 export type Page = 'home' | 'recommend' | 'onboard' | 'favorites' | 'history' | 'taste' | 'login' | 'complete' | 'type' | 'admin' | 'pair' | 'terms' | 'privacy';
 export type Step = 'input' | 'results';
-export type View = { page: Page; category: Category; step: Step };
-export const defaultView: View = { page: 'home', category: 'food', step: 'input' };
+/** `kind`: on the type page, the field whose test is open (#/type/food); none is the screen where one picks (#/type, 2026-12-01). */
+export type View = { page: Page; category: Category; step: Step; kind?: Category };
+export const defaultView: View = { page: 'home', category: 'food', step: 'input', kind: undefined };
 export function viewReducer(state: View, patch: Partial<View>): View { return { ...state, ...patch }; }
 export function routeFor(view: View): string {
+  if (view.page === 'type') return view.kind ? `#/type/${view.kind}` : '#/type';
   return ['recommend','onboard'].includes(view.page) ? `#/${view.page}/${view.category}/${view.step}` : `#/${view.page}`;
 }
 /** The token of a password reset link (`#/reset/<token>`, mailed by the server), or '' for any other address. */
@@ -15,6 +17,8 @@ export function parseRoute(hash: string): View {
   if (hash.startsWith('#/reset/') || hash.startsWith('#/verify/')) return { ...defaultView, page: 'login' };  // the login page shows the new-password form, or the confirmation
   const match = hash.match(/^#\/(recommend|onboard)\/(food|music)(?:\/(input|confirm|results))?$/);
   if (match) return { page: match[1] as Page, category: match[2] as Category, step: match[3] === 'results' ? 'results' : 'input' };
+  const kind = hash.match(/^#\/type\/(food|music)$/)?.[1] as Category | undefined;
+  if (kind) return { ...defaultView, page: 'type', kind };
   if (/^#\/admin\/[a-z]+$/.test(hash)) return { ...defaultView, page: 'admin' };  // a section of the admin console (2026-11-26)
   const page = hash.slice(2);
   return ['home','favorites','history','taste','login','complete','type','admin','pair','terms','privacy'].includes(page) ? { ...defaultView, page: page as Page } : defaultView;
@@ -23,7 +27,7 @@ export type Direction = 'forward' | 'back';
 /** How deep a screen sits: home, then the menu-level screens, then what opens from them, then the completion. */
 const depth = (v: View): number => v.page === 'home' ? 0 : v.page === 'complete' ? 3 : ['onboard', 'type', 'admin'].includes(v.page) || (v.page === 'recommend' && v.step === 'results') ? 2 : 1;
 /** Left-to-right order of screens at one depth: the menu order, food before music. */
-const lateral = (v: View): number => ['home', 'recommend', 'pair', 'onboard', 'favorites', 'history', 'taste', 'admin', 'login', 'type', 'terms', 'privacy'].indexOf(v.page) * 2 + (['recommend', 'onboard'].includes(v.page) && v.category === 'music' ? 1 : 0);
+const lateral = (v: View): number => ['home', 'recommend', 'pair', 'onboard', 'favorites', 'history', 'taste', 'admin', 'login', 'type', 'terms', 'privacy'].indexOf(v.page) * 2 + (['recommend', 'onboard'].includes(v.page) && v.category === 'music' || v.page === 'type' && v.kind ? 1 : 0);
 /** Which way a move reads: deeper or to the right in the menu is forward, back up or to the left is back. */
 export function navigationDirection(from: View, to: View): Direction {
   const a = depth(from), b = depth(to);

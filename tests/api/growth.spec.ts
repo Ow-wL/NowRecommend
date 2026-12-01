@@ -47,7 +47,7 @@ test('a type result offers sending it to a friend before anything else', async (
   await server(page);
   await page.addInitScript(() => localStorage.setItem('nowrecommend-prototype-v1', JSON.stringify({ version: 2, name: '검증', profiles: { food: { selected: [], tags: [], disliked: [] }, music: { selected: [], tags: [], disliked: [] } }, favorites: [], history: [],
     tasteTypes: { food: { code: 'MLTA', date: '2026-11-29T00:00:00.000Z', source: 'quiz', counts: [3, 3, 3, 3] } } })));
-  await page.goto('/#/type');
+  await page.goto('/#/type/food');
   const result = page.locator('.type-result');
   await expect(result.locator('.type-share-top').getByRole('button', { name: '친구에게 보내고 궁합 보기' })).toBeVisible();
   const [share, glance] = [await result.locator('.type-share-top').boundingBox(), await result.locator('.type-glance').boundingBox()];

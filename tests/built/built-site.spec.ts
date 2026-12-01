@@ -70,7 +70,7 @@ test('a release ships its icons, its own address in link previews and a cache na
   expect((await request.get('/og-type.png')).status()).toBe(200);
   const friend = await page.context().newPage();
   await friend.goto('/type/?t=f-SHTA#/type');
-  await expect(friend).toHaveURL(/\/\?t=f-SHTA#\/type$/);
+  await expect(friend).toHaveURL(/\/\?t=f-SHTA#\/type\/food$/);
   await friend.close();
   // Pages a search engine can read, in the sitemap that robots.txt names (2026-11-30, src/landing.ts).
   const robots = await (await request.get('/robots.txt')).text();
@@ -83,8 +83,19 @@ test('a release ships its icons, its own address in link previews and a cache na
     expect(landing.status()).toBe(200);
     const html = await landing.text();
     expect(html).toMatch(/<link rel="canonical" href="https:\/\/[^"]+\/(food-type|music-type|menu)\/" \/>/);
-    expect(html).not.toMatch(/<script|noindex|__PUBLIC_URL__/);
+    expect(html).not.toMatch(/noindex|__PUBLIC_URL__/);
+    expect(html).toContain('http-equiv="Content-Security-Policy"');  // the app's own page (2026-12-01), under this page's title
   }
+  // A search result for one of them opens the app on the screen it is about, not a page of its own.
+  const landed = await page.context().newPage();
+  await landed.goto('/music-type/');
+  await expect(landed).toHaveURL(/\/#\/type\/music$/);
+  await expect(landed.getByRole('heading', { level: 1, name: '음악 취향 유형 테스트' })).toBeVisible();
+  await expect(landed).toHaveTitle(/^음악 취향 유형 테스트/);
+  await landed.goto('/menu/');
+  await expect(landed).toHaveURL(/\/#\/home$/);
+  await expect(landed.locator('#home-sentence')).toBeVisible();
+  await landed.close();
   // The home page has words before the app starts, for a search engine that does not run it.
   expect(await (await request.get('/')).text()).toContain('<h1>오늘 뭐 먹지? 한 문장이면 끝.</h1>');
   const worker = await (await request.get('/sw.js')).text();

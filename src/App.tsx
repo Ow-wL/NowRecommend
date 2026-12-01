@@ -123,10 +123,12 @@ export default function App() {
   const [view, dispatchView] = useReducer(viewReducer, { ...initial.view, ...parseRoute(window.location.hash), step: /#\/(recommend|onboard)\//.test(window.location.hash) ? parseRoute(window.location.hash).step : initial.view.step, category: /#\/(recommend|onboard)\//.test(window.location.hash) ? parseRoute(window.location.hash).category : initial.session.category });
   const { page, category, step } = view;
   // One key per screen: a new key remounts the content so its entrance plays, in the direction the move reads as (navigation.ts).
-  const viewKey = ['recommend', 'onboard'].includes(page) ? `${page}/${category}/${step}` : page;
+  // The type page: picking a field is one screen and the tests another, but food and music share a key, so a test left
+  // halfway is still there after a look at the other field.
+  const viewKey = ['recommend', 'onboard'].includes(page) ? `${page}/${category}/${step}` : page === 'type' ? `type/${view.kind ? 'test' : 'pick'}` : page;
   const motion = useRef<{ key: string; view: View; direction: 'forward' | 'back' }>({ key: viewKey, view, direction: 'forward' });
   if (motion.current.key !== viewKey) motion.current = { key: viewKey, view, direction: navigationDirection(motion.current.view, view) };
-  const setPage = (page: Page) => dispatchView({ page });
+  const setPage = (page: Page) => dispatchView({ page, kind: undefined });  // the type page opens on picking a field
   const setCategory = (category: Category) => dispatchView({ category });
   const setStep = (step: Step) => dispatchView({ step });
   const [session, setSession] = useState<Session>(initial.session);
@@ -907,7 +909,7 @@ export default function App() {
       </div>; })()}
 
       {(page === 'terms' || page === 'privacy') && <Legal kind={page} onBack={() => navigate('home')} onOther={() => navigate(page === 'terms' ? 'privacy' : 'terms')} />}
-      {page === 'type' && <TasteType items={items} results={store.tasteTypes || {}} likedItems={{ food: store.profiles.food.selected.flatMap(id => { const i = resolveItem(items, id); return i ? [i] : []; }), music: store.profiles.music.selected.flatMap(id => { const i = resolveItem(items, id); return i ? [i] : []; }) }}
+      {page === 'type' && <TasteType kind={view.kind} onKind={kind => dispatchView({ kind })} items={items} results={store.tasteTypes || {}} likedItems={{ food: store.profiles.food.selected.flatMap(id => { const i = resolveItem(items, id); return i ? [i] : []; }), music: store.profiles.music.selected.flatMap(id => { const i = resolveItem(items, id); return i ? [i] : []; }) }}
         onSave={(c, result) => { if (result.source === 'quiz' && apiEnabled()) sendStat(`type:${c}`); if (apiEnabled()) noteReached(sendStat); setStore(s => ({ ...s, tasteTypes: { ...s.tasteTypes, [c]: result } })); }} owner={store.name === '취향 탐험가' ? '' : store.name} onNotice={notify} onEditTaste={editTaste}
         onRecommend={(c, result) => { const base = { ...newSession(c), ...requestForType(c, result.code, undefined, percentsOf(result)) }; start(c, base.raw, true); setSession(base); setStep('input'); }} />}
       {page === 'favorites' && <Favorites ids={store.favorites} card={itemCard} onRecommend={recommendSaved} onStart={start}/>}

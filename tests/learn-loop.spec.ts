@@ -26,9 +26,8 @@ test('the results and the completion page show how a choice shapes the next reco
 });
 
 for (const category of ['food', 'music'] as const) test(`a ${category} type result opens with a drawing and a short summary, the long reading folded`, async ({ page }) => {
-  await page.goto('/#/type');
+  await page.goto(`/#/type/${category}`);
   await page.getByRole('navigation', { name: '주요 메뉴' }).getByRole('button', { name: '취향 유형' }).waitFor();
-  if (category === 'music') await page.getByRole('button', { name: '음악', exact: true }).last().click();
   await page.getByRole('button', { name: '테스트 시작' }).click();
   for (let i = 0; i < 24; i++) {
     const text = (await page.locator('.type-question h2').textContent())!.trim();
