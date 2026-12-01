@@ -5,10 +5,10 @@ import { kindLabel, type ReportKind } from '../../api/reports';
 import { Drawer, Facts, Notice, Pager, Panel, Pill, Segmented, errorText, kst, kstDay, num, useLoad } from './common';
 
 // 콘텐츠 (admin console, 2026-11-26): the menus and songs in the database, and taking one out of recommendations.
-const STATUS: [ItemStatusFilter, string][] = [['reviewed', '공개'], ['draft', 'AI 후보'], ['hidden', '숨김'], ['rejected', '내림'], ['all', '전체']];
+const STATUS: [ItemStatusFilter, string][] = [['reviewed', '공개'], ['draft', 'AI 추천 기록'], ['hidden', '숨김'], ['rejected', '내림'], ['all', '전체']];
 const CATEGORY: [('all' | 'food' | 'music'), string][] = [['all', '전체'], ['food', '음식'], ['music', '음악']];
 const SOURCE: Record<string, string> = { seed: '기본 목록', ai_draft: 'AI가 고름', user_request: '요청' };
-const STATUS_PILL = (status: string, hidden: boolean) => hidden ? <Pill tone="rose">숨김</Pill> : status === 'reviewed' ? <Pill tone="mint">공개</Pill> : status === 'draft' ? <Pill tone="sun">AI 후보</Pill> : <Pill tone="ink">내림</Pill>;
+const STATUS_PILL = (status: string, hidden: boolean) => hidden ? <Pill tone="rose">숨김</Pill> : status === 'reviewed' ? <Pill tone="mint">공개</Pill> : status === 'draft' ? <Pill tone="sun">AI 추천 기록</Pill> : <Pill tone="ink">내림</Pill>;
 
 export function AdminContent({ token, stamp }: { token?: string; stamp: number }) {
   const [draft, setDraft] = useState(''), [q, setQ] = useState(''), [category, setCategory] = useState<'all' | 'food' | 'music'>('all');
@@ -18,7 +18,7 @@ export function AdminContent({ token, stamp }: { token?: string; stamp: number }
   const submit = (e: FormEvent) => { e.preventDefault(); setPage(1); setQ(draft.trim()); };
   const counts = data?.counts;
   return <>
-    <Panel title="메뉴와 곡" sub="추천에 쓰는 항목이에요. 문제가 있는 항목은 숨겨 새 추천에서 뺄 수 있어요."
+    <Panel title="메뉴와 곡" sub="공개는 사람이 검수한 목록(AI를 쓸 수 없을 때의 추천과 취향 고르기에 씀), AI 추천 기록은 AI가 스스로 골라 추천한 메뉴·곡이 자동으로 남은 것(다음 추천의 후보로 쓰지 않음)이에요. 문제가 있는 항목은 숨겨 새 추천에서 뺄 수 있어요."
       actions={<form className="ac-search" onSubmit={submit} role="search"><Search size={16} aria-hidden="true" /><label className="sr-only" htmlFor="item-q">이름이나 가수로 찾기</label>
         <input id="item-q" type="search" placeholder="이름·가수·ID로 찾기" value={draft} onChange={e => setDraft(e.target.value)} autoComplete="off" /><button type="submit" className="button secondary compact">찾기</button></form>}>
       <div className="ac-toolbar">
