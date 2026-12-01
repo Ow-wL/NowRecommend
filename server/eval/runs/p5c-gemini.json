@@ -1,0 +1,644 @@
+{
+ "meta": {
+  "engine": "ai",
+  "model": "gemini-3.5-flash-lite",
+  "date": "2026-12-02",
+  "songStore": true
+ },
+ "cases": {
+  "MX1": {
+   "wanted": 5,
+   "ms": 3868.1615000023157,
+   "failures": [],
+   "issues": {
+    "extra": 4,
+    "store_unknown": 1
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Merry-Go-Round of Life",
+     "detail": "Joe Hisaishi",
+     "taste_reason": "잔잔하고 서사적인 피아노 연주를 좋아하는 취향에 가까워요.",
+     "context_reason": "화려하면서도 차분한 왈츠 리듬이라 몰입해서 과제할 때 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "과제",
+      "휴식",
+      "차분함",
+      "중간 에너지",
+      "연주곡",
+      "피아노"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2004,
+     "listed": "found"
+    },
+    {
+     "name": "Spring Waltz",
+     "detail": "Yiruma",
+     "taste_reason": "부드럽고 서정적인 피아노 연주를 좋아하는 취향에 가까워요.",
+     "context_reason": "맑고 따스한 피아노 음색이 편안한 마음으로 과제에 집중하게 해줘요.",
+     "confidence": "high",
+     "tags": [
+      "과제",
+      "휴식",
+      "차분함",
+      "중간 에너지",
+      "연주곡",
+      "피아노"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2006,
+     "listed": "found"
+    },
+    {
+     "name": "Por Una Cabeza",
+     "detail": "Carlos Gardel",
+     "taste_reason": "클래식하고 우아한 연주곡을 좋아하는 취향에 가까워요.",
+     "context_reason": "바이올린과 피아노의 우아한 선율이 차분한 집중을 이끌어내요.",
+     "confidence": "high",
+     "tags": [
+      "과제",
+      "차분함",
+      "중간 에너지",
+      "연주곡"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1935,
+     "listed": "found"
+    },
+    {
+     "name": "Way Back Home (Instrumental)",
+     "detail": "SHAUN",
+     "taste_reason": "친숙한 멜로디의 연주곡을 좋아하는 취향에 가까워요.",
+     "context_reason": "가사 없이 팝적인 리듬만 남아있어 산만하지 않게 집중을 유지해줘요.",
+     "confidence": "high",
+     "tags": [
+      "과제",
+      "중간 에너지",
+      "연주곡",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2018,
+     "listed": "found"
+    },
+    {
+     "name": "Gymnopédie No. 1",
+     "detail": "Erik Satie",
+     "taste_reason": "차분한 피아노 선율을 좋아하는 취향에 가까워요.",
+     "context_reason": "고요한 피아노 연주곡이라 과제할 때 집중하기에 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "과제",
+      "휴식",
+      "차분함",
+      "낮은 에너지",
+      "연주곡",
+      "피아노"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": null,
+     "listed": "unknown"
+    }
+   ]
+  },
+  "MX2": {
+   "wanted": 5,
+   "ms": 3487.0348000004014,
+   "failures": [],
+   "issues": {
+    "extra": 4,
+    "store_unknown": 5
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Tokyo Konbanwa",
+     "detail": "Casiopea",
+     "taste_reason": "새로운 취향에 가까워요.",
+     "context_reason": "빠른 템포와 화려한 연주가 활기찬 분위기에 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "운동",
+      "드라이브",
+      "활기참",
+      "높은 에너지",
+      "연주곡",
+      "재즈"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1980,
+     "listed": "unknown"
+    },
+    {
+     "name": "Asatoya Yunta",
+     "detail": "T-Square",
+     "taste_reason": "새로운 취향에 가까워요.",
+     "context_reason": "경쾌한 멜로디와 신디사이저 사운드가 활기찬 에너지를 줘요.",
+     "confidence": "high",
+     "tags": [
+      "운동",
+      "드라이브",
+      "활기참",
+      "높은 에너지",
+      "연주곡",
+      "재즈"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1994,
+     "listed": "unknown"
+    },
+    {
+     "name": "Flight",
+     "detail": "Stevie Wonder",
+     "taste_reason": "새로운 취향에 가까워요.",
+     "context_reason": "하모니카 연주와 빠른 그루브가 흥겨운 느낌을 줘요.",
+     "confidence": "high",
+     "tags": [
+      "운동",
+      "활기참",
+      "높은 에너지",
+      "연주곡",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1979,
+     "listed": "unknown"
+    },
+    {
+     "name": "Spanish Key",
+     "detail": "Miles Davis",
+     "taste_reason": "새로운 취향에 가까워요.",
+     "context_reason": "역동적인 일렉트릭 피아노와 타악기가 긴장감을 더해줘요.",
+     "confidence": "high",
+     "tags": [
+      "운동",
+      "활기참",
+      "높은 에너지",
+      "연주곡",
+      "재즈"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1970,
+     "listed": "unknown"
+    },
+    {
+     "name": "Cantaloupe Island",
+     "detail": "Herbie Hancock",
+     "taste_reason": "새로운 취향에 가까워요.",
+     "context_reason": "그루브한 피아노 리프와 리드미컬한 드럼이 어우러져요.",
+     "confidence": "high",
+     "tags": [
+      "산책",
+      "운동",
+      "활기참",
+      "중간 에너지",
+      "연주곡",
+      "재즈"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1964,
+     "listed": "unknown"
+    }
+   ]
+  },
+  "MX3": {
+   "wanted": 5,
+   "ms": 2729.9242000008235,
+   "failures": [],
+   "issues": {
+    "extra": 4,
+    "store_unknown": 5
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "혜화동 (또는 쌍문동)",
+     "detail": "동물원",
+     "taste_reason": "은은한 감성에 가까워요",
+     "context_reason": "차분한 어쿠스틱 기타 선율에 어울려요",
+     "confidence": "high",
+     "tags": [
+      "휴식",
+      "차분함",
+      "어쿠스틱",
+      "발라드"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1988,
+     "listed": "unknown"
+    },
+    {
+     "name": "사랑한다는 말은",
+     "detail": "김동률",
+     "taste_reason": "깊은 울림에 가까워요",
+     "context_reason": "낮은 음역대의 차분한 피아노 발라드에 어울려요",
+     "confidence": "high",
+     "tags": [
+      "차분함",
+      "감성",
+      "낮은 에너지",
+      "발라드",
+      "피아노"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2001,
+     "listed": "unknown"
+    },
+    {
+     "name": "나무",
+     "detail": "카더가든",
+     "taste_reason": "따뜻한 위로에 가까워요",
+     "context_reason": "담백한 기타 편곡과 차분한 목소리에 어울려요",
+     "confidence": "high",
+     "tags": [
+      "휴식",
+      "차분함",
+      "어쿠스틱",
+      "보컬"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2017,
+     "listed": "unknown"
+    },
+    {
+     "name": "지나간다",
+     "detail": "김범수",
+     "taste_reason": "차분한 위로에 가까워요",
+     "context_reason": "피아노 중심의 잔잔한 진행에 어울려요",
+     "confidence": "high",
+     "tags": [
+      "차분함",
+      "감성",
+      "발라드",
+      "피아노"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2010,
+     "listed": "unknown"
+    },
+    {
+     "name": "숨",
+     "detail": "박효신",
+     "taste_reason": "깊은 위로에 가까워요",
+     "context_reason": "차분한 피아노 선율과 섬세한 가사에 어울려요",
+     "confidence": "high",
+     "tags": [
+      "휴식",
+      "차분함",
+      "감성",
+      "발라드",
+      "피아노"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2016,
+     "listed": "unknown"
+    }
+   ]
+  },
+  "MX4": {
+   "wanted": 5,
+   "ms": 3753.230499998608,
+   "failures": [],
+   "issues": {
+    "extra": 4,
+    "store_unknown": 5
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Super Shy",
+     "detail": "NewJeans",
+     "taste_reason": "Hype Boy처럼 가볍고 경쾌한 리듬을 좋아하신다면 마음에 드실 거예요.",
+     "context_reason": "빠른 비트와 에너지가 기분 전환에 어울려요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2023,
+     "listed": "unknown"
+    },
+    {
+     "name": "Butter",
+     "detail": "BTS",
+     "taste_reason": "Dynamite처럼 신나는 댄스 팝을 좋아하시는 취향에 가까워요.",
+     "context_reason": "밝은 브라스 사운드가 활력을 불어넣어 줘요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "높은 에너지",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2021,
+     "listed": "unknown"
+    },
+    {
+     "name": "Teddy Bear",
+     "detail": "STAYC",
+     "taste_reason": "상큼하고 밝은 분위기의 곡을 선호하시는 취향과 잘 맞아요.",
+     "context_reason": "경쾌한 드럼 비트가 기분을 밝게 만들어 줘요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2023,
+     "listed": "unknown"
+    },
+    {
+     "name": "TOMBOY",
+     "detail": "(여자)아이들",
+     "taste_reason": "에너지가 넘치는 밴드 사운드를 좋아하시는 분께 잘 어울려요.",
+     "context_reason": "강렬한 일렉 깁과 록 사운드가 기분 전환에 좋아요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "높은 에너지",
+      "록"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2022,
+     "listed": "unknown"
+    },
+    {
+     "name": "NOT SHY",
+     "detail": "ITZY",
+     "taste_reason": "비트가 강한 댄스 곡을 즐겨 듣는 취향에 가까워요.",
+     "context_reason": "질주하는 듯한 브라스와 강한 비트가 흥을 돋워요.",
+     "confidence": "high",
+     "tags": [
+      "활기참",
+      "높은 에너지",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2020,
+     "listed": "unknown"
+    }
+   ]
+  },
+  "MX5": {
+   "wanted": 5,
+   "ms": 2762.529200001154,
+   "failures": [],
+   "issues": {
+    "extra": 4,
+    "store_unknown": 5
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "Dynamite",
+     "detail": "BTS",
+     "taste_reason": "새로운 취향의 음악에 가까워요",
+     "context_reason": "경쾌한 디스코 팝 사운드로 에너지를 북돋아줘요",
+     "confidence": "high",
+     "tags": [
+      "운동",
+      "활기참",
+      "높은 에너지",
+      "보컬",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2020,
+     "listed": "unknown"
+    },
+    {
+     "name": "Cupid",
+     "detail": "FIFTY FIFTY",
+     "taste_reason": "새로운 취향의 음악에 가까워요",
+     "context_reason": "밝고 가벼운 팝 사운드가 기분을 전환해줘요",
+     "confidence": "high",
+     "tags": [
+      "운동",
+      "활기참",
+      "높은 에너지",
+      "보컬",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2023,
+     "listed": "unknown"
+    },
+    {
+     "name": "Super Shy",
+     "detail": "NewJeans",
+     "taste_reason": "새로운 취향의 음악에 가까워요",
+     "context_reason": "통통 튀는 저크 리듬이 가벼운 움직임을 유도해요",
+     "confidence": "high",
+     "tags": [
+      "산책",
+      "활기참",
+      "높은 에너지",
+      "보컬",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2023,
+     "listed": "unknown"
+    },
+    {
+     "name": "ASAP",
+     "detail": "STAYC",
+     "taste_reason": "새로운 취향의 음악에 가까워요",
+     "context_reason": "중독적인 후렴구와 통통 튀는 비트가 에너지를 채워줘요",
+     "confidence": "high",
+     "tags": [
+      "운동",
+      "활기참",
+      "높은 에너지",
+      "보컬",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2021,
+     "listed": "unknown"
+    },
+    {
+     "name": "Butter",
+     "detail": "BTS",
+     "taste_reason": "새로운 취향의 음악에 가까워요",
+     "context_reason": "중독적인 댄스 팝 리듬으로 활력을 불어넣어줘요",
+     "confidence": "high",
+     "tags": [
+      "운동",
+      "활기참",
+      "높은 에너지",
+      "보컬",
+      "팝"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2021,
+     "listed": "unknown"
+    }
+   ]
+  },
+  "MC3": {
+   "wanted": 5,
+   "ms": 4071.603700002015,
+   "failures": [],
+   "issues": {
+    "extra": 4
+   },
+   "dropped": [],
+   "picks": [
+    {
+     "name": "River Flows In You",
+     "detail": "Yiruma",
+     "taste_reason": "좋아하시는 감성과 비슷한 피아노 연주곡이에요",
+     "context_reason": "차분한 피아노 선율이 연주곡 분위기에 어울려요",
+     "confidence": "high",
+     "tags": [
+      "휴식",
+      "새벽",
+      "차분함",
+      "낮은 에너지",
+      "연주곡",
+      "피아노"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2001,
+     "listed": "found"
+    },
+    {
+     "name": "Merry-Go-Round of Life",
+     "detail": "Joe Hisaishi",
+     "taste_reason": "따뜻한 감성이 느껴지는 곡이에요",
+     "context_reason": "화려한 왈츠풍 피아노 연주가 인상적이에요",
+     "confidence": "high",
+     "tags": [
+      "휴식",
+      "산책",
+      "차분함",
+      "중간 에너지",
+      "연주곡",
+      "피아노"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2004,
+     "listed": "found"
+    },
+    {
+     "name": "Kiss The Rain",
+     "detail": "Yiruma",
+     "taste_reason": "잔잔한 감성이 돋보이는 곡이에요",
+     "context_reason": "부드러운 피아노 선율이 편안하게 들려요",
+     "confidence": "high",
+     "tags": [
+      "휴식",
+      "새벽",
+      "차분함",
+      "낮은 에너지",
+      "연주곡",
+      "피아노"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 2001,
+     "listed": "found"
+    },
+    {
+     "name": "Summer",
+     "detail": "Joe Hisaishi",
+     "taste_reason": "청량한 느낌이 좋은 곡이에요",
+     "context_reason": "피아노 중심의 밝은 연주곡이에요",
+     "confidence": "high",
+     "tags": [
+      "산책",
+      "드라이브",
+      "중간 에너지",
+      "연주곡",
+      "피아노"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1999,
+     "listed": "found"
+    },
+    {
+     "name": "The Rain",
+     "detail": "Joe Hisaishi",
+     "taste_reason": "서정적인 멜로디가 돋보여요",
+     "context_reason": "빗소리와 어울리는 차분한 피아노 선율이에요",
+     "confidence": "high",
+     "tags": [
+      "휴식",
+      "새벽",
+      "차분함",
+      "낮은 에너지",
+      "연주곡",
+      "피아노"
+     ],
+     "ingredients": [],
+     "base_dish": "",
+     "broad": false,
+     "release_year": 1988,
+     "listed": "found"
+    }
+   ]
+  }
+ }
+}
