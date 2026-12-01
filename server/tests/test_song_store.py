@@ -118,3 +118,24 @@ def test_the_search_leaves_out_the_titles_bracketed_parts():
     fake = FakeStore({"새소년 난춘": [hit(1, "Nan Chun", "SE SO NEON")]}, {1: hit(1, "난춘", "새소년")})
     assert SongStore(fake).check([("난춘 (亂春)", "새소년")]) == [FOUND]
     assert [c[1]["term"] for c in fake.calls if c[0] == "search"] == ["새소년 난춘"]
+
+
+def test_a_listed_song_loses_the_bracket_the_store_does_not_have():
+    # 2026-12-02: the model wrote "혜화동 (또는 로터리)" for 동물원's "혜화동"; the search drops brackets, so it read as listed
+    # and the invented part went out. A bracket the store has too stays (박보람's real title).
+    from app.llm.free import FreePick
+    from app.song_store import shown_title
+
+    fake = FakeStore({"동물원 혜화동": [hit(1, "혜화동", "동물원")], "박보람 혜화동": [hit(2, "혜화동 (혹은 쌍문동)", "박보람")]})
+    picks = [FreePick("혜화동 (또는 로터리)", "동물원", "", "", "high"), FreePick("혜화동 (혹은 쌍문동)", "박보람", "", "", "high"),
+             FreePick("모르는 곡 (부제)", "누군가", "", "", "high")]
+    ranked = SongStore(fake).rank(picks)
+    # The name stays the model's (it is the song's id, so seen and excluded songs still match); `shown` is what goes out.
+    assert [(p.name, p.shown, p.listed) for p in ranked] == [("혜화동 (또는 로터리)", "혜화동", FOUND), ("혜화동 (혹은 쌍문동)", None, FOUND),
+                                                             ("모르는 곡 (부제)", None, MISSING)]
+    # The exact title wins over a plain one that comes first in the store's answer.
+    both = FakeStore({"박보람 혜화동": [hit(3, "혜화동", "박보람"), hit(2, "혜화동 (혹은 쌍문동)", "박보람")]})
+    again = SongStore(both).rank([FreePick("혜화동 (혹은 쌍문동)", "박보람", "", "", "high")])
+    assert again[0].shown is None and again[0].listed == FOUND
+    assert shown_title("Letter (Remastered)", "Letter") == "Letter" and shown_title("Spring Day", "Spring Day (feat. X)") == "Spring Day"
+    assert shown_title("(괄호만)", "다른 곡") == "(괄호만)"  # never an empty title

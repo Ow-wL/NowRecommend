@@ -142,6 +142,7 @@ class FreePick:
     broad: bool = False
     release_year: int | None = None
     listed: str | None = None  # music: what Apple's store said (song_store.py), None when not asked
+    shown: str | None = None  # music: the title the store confirmed, shown instead of `name`; `name` stays the song's identity
 
     @property
     def label(self) -> str:
