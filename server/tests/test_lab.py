@@ -94,6 +94,9 @@ def test_claude_schema_closes_every_object():
     assert schema["properties"]["reference"]["additionalProperties"] is False
     assert schema["properties"]["picks"]["items"]["additionalProperties"] is False
     assert "additionalProperties" not in response_schema(["잔잔함"])  # the engine's own schema is left as it was
+    # Every pick field says it must be filled: without it Claude sometimes stopped after one empty pick (2026-12-01).
+    assert "count" in schema["properties"]["picks"]["description"]
+    assert all("description" in f for f in schema["properties"]["picks"]["items"]["properties"].values() if f.get("type") == "string" and "enum" not in f)
 
 
 class FakeMessages:
@@ -113,7 +116,7 @@ def test_claude_model_sends_the_payload_as_data_with_structured_output():
     assert model.generate_json("시스템", {"situation": "비"}, {"type": "object", "properties": {}}) == {"picks": []}
     sent = messages.kwargs
     assert sent["system"] == "시스템" and json.loads(sent["messages"][0]["content"]) == {"situation": "비"}
-    assert sent["output_config"]["effort"] == "low"
+    assert sent["output_config"]["effort"] == "high" and sent["thinking"] == {"type": "disabled"}
     assert sent["output_config"]["format"]["schema"]["additionalProperties"] is False
 
 
@@ -128,3 +131,14 @@ def test_claude_model_refuses_a_cut_or_refused_answer(stop):
 def test_claude_schema_for_food_closes_every_object_too():
     schema = strict_schema(response_schema(["따뜻한"], ["밀"]))
     assert schema["additionalProperties"] is False and schema["properties"]["picks"]["items"]["additionalProperties"] is False
+
+
+def test_claude_fills_an_empty_taste_reason_only_when_there_is_no_taste():
+    from app.retrieval.reasons import NO_TASTE_REASON
+    answer = '{"picks": [{"name": "밤편지", "tasteReason": ""}]}'
+    response = SimpleNamespace(stop_reason="end_turn", usage=None, content=[SimpleNamespace(type="text", text=answer)])
+    model = ClaudeJsonModel("k", "m", client=SimpleNamespace(messages=FakeMessages(response)))
+    empty = {"taste": {"liked": [], "likedTags": [], "likedText": [], "disliked": []}}
+    assert model.generate_json("s", empty, {"type": "object"})["picks"][0]["tasteReason"] == NO_TASTE_REASON
+    liked = {"taste": {"liked": ["봄날 - 방탄소년단"], "likedTags": [], "likedText": [], "disliked": []}}
+    assert model.generate_json("s", liked, {"type": "object"})["picks"][0]["tasteReason"] == ""  # left to the checks
