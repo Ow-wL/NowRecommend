@@ -384,4 +384,4 @@ F3~F9 및 라이트·시스템·사용자 강조색 설정, 추천 서버·DB·A
 - **갱신:** 저절로 바뀌지 않습니다. `https://data.metabrainz.org/pub/musicbrainz/data/fullexport/`의 최신 `mbdump.tar.bz2`(약 8GB)를 받아 체크섬을 확인하고, `python -m app.cli.new_songs tables`가 알려 주는 표만 풀어 `python -m app.cli.new_songs extract 폴더 --dump 날짜`를 실행한 뒤 커밋·배포합니다. 시드 작업이 `new_songs` 표에 넣습니다. 운영자가 정한 상태와 특징은 덮어쓰지 않습니다.
 - **쓰임(`server/app/new_songs.py`):** 다른 조건이 없는 "최신 노래"는 모델 없이 답합니다. 운영자가 들은 곡이 먼저이고, 그다음은 이전 발매가 3건 이상인 가수의 120일 안 곡 중 Apple에 있는 것입니다. 분위기나 제외 조건이 있으면 운영자가 듣고 특징을 붙인 곡만 쓰고 모자라면 AI가 채웁니다. "요즘 유행"(인기 자료가 없음), 해외 곡, 장르, 특정 가수, 고정한 곡이 있는 요청은 AI가 답합니다.
 - **관리:** 관리 콘솔 `#/admin/songs`에서 들어 보고 특징을 붙이거나 뺍니다. 조치 기록에 남습니다.
-- **배포 순서:** 새 이미지로 시드 작업(0015 + 신곡 적재, 로그의 `new songs: N added` 확인) → API → 화면. 되돌릴 때는 `0015`를 downgrade한 뒤 이전 이미지로 돌립니다. downgrade해도 `new_songs` 표와 운영자의 판단은 남습니다.
+- **배포 순서:** DB 백업 → API(컨테이너가 시작할 때 0015를 적용) → 새 이미지로 시드 작업(신곡 적재, 로그의 `new songs: N added` 확인) → 화면. 시드를 먼저 돌리면 0015를 모르는 이전 API가 그 사이에 새로 뜨지 못합니다. 되돌릴 때는 `0015`를 downgrade한 뒤 이전 이미지로 돌립니다. downgrade해도 `new_songs` 표와 운영자의 판단은 남습니다.
