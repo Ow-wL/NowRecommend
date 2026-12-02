@@ -4,7 +4,7 @@ from datetime import date, timedelta
 import pytest
 
 from app import ai_engine
-from app.cli.new_songs import TABLES, extract, load
+from app.cli.new_songs import TABLES, abroad, extract, load
 from app.models import AdminAudit, Item, NewSong, RecommendationLog, User
 from app.new_songs import find_new, nothing_else, today_kst, wants_new
 from app.routes.reports import require_admin, require_admin_write
@@ -197,3 +197,8 @@ def test_the_extractor_keeps_one_song_per_new_korean_release(tmp_path):
         (tmp_path / name).write_text("".join("\t".join(line) + "\n" for line in lines), encoding="utf-8", newline="\n")
     found = extract(tmp_path, date(2026, 1, 1))
     assert [(s["title"], s["artist"], s["released"]) for s in found] == [("새 EP", "가수1", "2026-10-03"), ("새 싱글", "가수1", "2026-10-02")]
+
+
+def test_titles_in_japanese_or_chinese_are_left_out():
+    assert all(abroad(t) for t in ("メリキス", "歩幅", "四月的漂流 (April Drift)", "Cappuccino (中文版)", "Catalepsy (カナシバリ)"))
+    assert not any(abroad(t) for t in ("ON(百)", "PARADE (生)", "이야기(迷中眞)", "물음표", "ADDICTED"))
