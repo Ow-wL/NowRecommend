@@ -169,6 +169,13 @@ def test_loading_again_keeps_what_an_admin_chose(songs):
     assert titles == {"1": ("신곡1", "ready"), "2": ("고친 제목", "new"), "9": ("새 곡", "new"), "4": ("신곡4", "skip")}  # the old unheard one is gone, and the one the file no longer has
 
 
+def test_a_song_with_a_new_id_stays_and_a_broken_file_removes_nothing(songs):
+    row = lambda n, title: {"id": f"mb-{n}", "title": title, "artist": "가수", "released": TODAY.isoformat(), "kind": "Single", "established": True}  # noqa: E731
+    load(songs, [row(n, f"곡{n}") for n in range(6)])
+    assert load(songs, [row(n, f"곡{n}") for n in range(5)] + [row(99, "곡5")]) == (1, 0)
+    assert load(songs, [row(0, "곡0")]) == (0, 0) and songs.query(NewSong).count() == 6
+
+
 def test_the_extractor_keeps_one_song_per_new_korean_release(tmp_path):
     tables = {t: [] for t in TABLES}
     tables["iso_3166_1"] = [["1", "KR"], ["2", "JP"]]

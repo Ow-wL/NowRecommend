@@ -30,7 +30,7 @@ TABLES = ("area", "artist", "artist_credit", "artist_credit_name", "iso_3166_1",
           "release_group_primary_type", "release_group_secondary_type_join", "release_status", "release_unknown_country", "track")
 OUT = Path(__file__).resolve().parents[2] / "data" / "new_songs.json"
 ESTABLISHED = 3  # release groups before this one: an artist people may know, or at least one who keeps going
-VERSION = re.compile(r"\b(live|remix|mix|acoustic|karaoke|instrumental|inst|ver|version|sped|slowed|demo|edit|cover|mr)\b|라이브|리믹스|버전|반주", re.I)
+VERSION = re.compile(r"\b(live|remix|mix|acoustic|karaoke|instrumental|inst|ver|version|sped|slowed|demo|edit|cover|mr|skit|intro|outro|interlude)\b|라이브|리믹스|버전|반주", re.I)
 HANGUL = re.compile(r"[가-힣]")
 KANA, HANJA = re.compile(r"[぀-ヿ]"), re.compile(r"[一-鿿]")
 
@@ -133,12 +133,12 @@ def extract(folder: Path, since: date) -> list[dict]:
         song = (named or (listed if types[g[4]] == "Single" else []))[:1]
         if song and not VERSION.search(g[2]):
             lead[group] = song[0]
-    earliest = earliest_of(folder, {t[2] for t in lead.values()}, official)
+    earliest, partly = earliest_of(folder, {t[2] for t in lead.values()}, official)
 
     out: dict[tuple[str, str], dict] = {}
     for group, song in lead.items():
         g, when = groups[group], min(first[group], earliest.get(song[2], first[group]))
-        if when < since:
+        if when < since or partly.get(song[2], when) < when:  # the second: out before that day, and nobody wrote which day
             continue
         title, artist, who = song[3].strip(), credit[song[4]].strip(), members[song[4]][0]
         row = {"id": f"mb-{g[1]}", "title": title, "artist": artist, "released": when.isoformat(), "kind": types[g[4]],
@@ -150,9 +150,9 @@ def extract(folder: Path, since: date) -> list[dict]:
     return sorted(out.values(), key=lambda s: (s["released"], s["id"]), reverse=True)
 
 
-def earliest_of(folder: Path, recordings: set[str], official: str) -> dict[str, date]:
-    """The first day each recording was out on any official release. A date known only in part counts as its last possible
-    day, so a year alone never makes a new song old."""
+def earliest_of(folder: Path, recordings: set[str], official: str) -> tuple[dict[str, date], dict[str, date]]:
+    """The first day each recording was out on any official release, and apart from it the last possible day of the dates known
+    only in part ("2026-08"): never shown as a day, and a year alone never makes a new song old."""
     on: dict[str, set[str]] = defaultdict(set)  # medium → recordings
     for t in rows(folder, "track"):
         if t[2] in recordings:
@@ -163,19 +163,29 @@ def earliest_of(folder: Path, recordings: set[str], official: str) -> dict[str, 
             releases[m[1]] |= on[m[0]]
     kept = {r[0] for r in rows(folder, "release") if r[0] in releases and r[5] == official}
     out: dict[str, date] = {}
+    partly: dict[str, date] = {}
     for table, at in (("release_country", 2), ("release_unknown_country", 1)):
         for r in rows(folder, table):
-            if r[0] in kept and (when := day(*r[at:at + 3]) or latest(*r[at:at + 3])):
+            if r[0] in kept and (when := (exact := day(*r[at:at + 3])) or latest(*r[at:at + 3])):
+                dates = out if exact else partly
                 for recording in releases[r[0]]:
-                    out[recording] = min(out.get(recording, when), when)
-    return out
+                    dates[recording] = min(dates.get(recording, when), when)
+    return out, partly
 
 
 def load(session, songs: list[dict]) -> tuple[int, int]:
     from ..models import NewSong
     from ..new_songs import READY_DAYS, today_kst
 
+    # What nobody picked up and is too old to be recommended unheard goes, and so does what a newer dump no longer calls new (a
+    # corrected date); what an admin decided about stays. A file with less than half of the songs is taken for a broken one:
+    # nothing is missing from it, then. First of all, so that a song with a new id is not held off by its old row.
     old = today_kst() - timedelta(days=READY_DAYS)
+    unheard = session.query(NewSong).filter(NewSong.state == "new", NewSong.source == "musicbrainz")
+    if 2 * len(songs) >= unheard.count():
+        unheard.filter(NewSong.id.not_in([s["id"] for s in songs])).delete(synchronize_session=False)
+    session.query(NewSong).filter(NewSong.state == "new", NewSong.released < old).delete(synchronize_session=False)
+    session.expire_all()
     existing = {s.id: s for s in session.query(NewSong).all()}
     taken = {(s.title.lower(), s.artist.lower()) for s in existing.values()}
     added = changed = 0
@@ -199,11 +209,6 @@ def load(session, songs: list[dict]) -> tuple[int, int]:
             for key, value in values.items():
                 setattr(row, key, value)
             changed += 1
-    # What nobody picked up and is too old to be recommended unheard goes, and so does what a newer dump no longer calls new (a
-    # corrected date); what an admin decided about stays.
-    session.query(NewSong).filter(NewSong.state == "new", NewSong.released < old).delete(synchronize_session=False)
-    if songs:
-        session.query(NewSong).filter(NewSong.state == "new", NewSong.source == "musicbrainz", NewSong.id.not_in([s["id"] for s in songs])).delete(synchronize_session=False)
     session.commit()
     return added, changed
 
