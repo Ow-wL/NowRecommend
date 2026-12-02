@@ -1,0 +1,74 @@
+"""Does a music request ask for songs like a named song or artist? (2026-12-03)
+
+Those requests go to a larger model (SIMILAR_MODEL). On the 13 evaluation cases gemini-3.6-flash had a fitting song in every
+answer, flash-lite in 6 (server/eval/runs/sim2-*-oj.json, blind judging), for about 8 seconds instead of 3. The wait is why
+the test is strict: "카페 같은 분위기" or "여름 느낌 노래" name no song, and must stay with the fast model.
+"""
+import logging
+import re
+import time
+from collections.abc import Iterable
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from .cli.media import ALIASES
+from .models import Item
+
+log = logging.getLogger(__name__)
+
+ARTISTS_TTL = 600.0
+_artists: tuple[float, frozenset[str]] | None = None
+
+ALIKE = re.compile(r"비슷(?:한|하게|해)|닮은")  # says it outright, once there is something for it to be like
+LIKE = re.compile(r"같은|느낌|처럼|스타일|분위기|풍의|감성의")  # only next to a name
+# What "비슷한" often refers to when no song is named: "비슷한 분위기로", "아까랑 비슷한 거".
+NO_NAME = re.compile(r"^(?:아까|방금|이거|그거|이것|그것|지난번|저번|전이?)?(?:이?랑|하고|와|과)?$")
+LATIN = re.compile(r"[A-Za-z][A-Za-z'’.&-]*(?:\s+[A-Za-z][A-Za-z'’.&-]*)*")
+LATIN_WORDS = {"kpop", "k-pop", "jpop", "j-pop", "pop", "rnb", "r&b", "lofi", "lo-fi", "edm", "ost", "bgm", "jazz", "rock", "hiphop", "hip-hop", "indie", "ballad", "cafe", "dj", "city",
+               "soul", "funk", "house", "techno", "disco", "blues", "folk", "metal", "punk", "music", "song", "playlist", "vibe", "mood", "new", "age", "trap", "hip", "hop"}
+# Artists whose names are ordinary words: "노을 같은 분위기" and "여자친구랑 듣기 좋은 느낌" name nobody.
+ORDINARY = {"노을", "바다", "치즈", "태양", "여자친구", "거미", "소란", "거북이", "하늘", "새벽", "비밀", "여름", "가을", "겨울"}
+
+
+def known_artists(session: Session) -> frozenset[str]:
+    """Artists of the songs the service knows, read again at most every ten minutes. One-letter names ("비", "넬") would match
+    ordinary words, so they are left out."""
+    global _artists
+    if _artists and time.monotonic() - _artists[0] < ARTISTS_TTL:
+        return _artists[1]
+    names = session.scalars(select(Item.artist).where(Item.category == "music", Item.artist.is_not(None)).distinct()).all()
+    _artists = (time.monotonic(), frozenset(n.strip().casefold() for n in [*names, *ALIASES] if n and len(n.strip()) >= 2 and n.strip() not in ORDINARY))
+    return _artists[1]
+
+
+def names_artist(text: str, artists: Iterable[str]) -> bool:
+    """A known artist at the start of a word ("아이유의 밤편지"), so a name inside a longer word does not count."""
+    folded = text.casefold()
+    return any(re.search(rf"(?<![0-9a-z가-힣]){re.escape(a)}(?![a-z0-9])", folded) for a in artists if a in folded)
+
+
+def wants_similar(text: str, artists: Iterable[str] = ()) -> bool:
+    if match := ALIKE.search(text):
+        before = re.sub(r"\s+", "", text[:match.start()])
+        if not NO_NAME.match(before):
+            return True
+    if not LIKE.search(text):
+        return False
+    latin = [w for phrase in LATIN.findall(text) for w in phrase.split() if len(w) >= 3 and w.casefold() not in LATIN_WORDS]
+    return bool(latin) or names_artist(text, artists)
+
+
+def similar_request(session: Session, text: str) -> bool:
+    """`wants_similar` with the service's artists, which are read only for a sentence they could settle. A failed read means
+    the fast model, never a failed request (GPT review)."""
+    if wants_similar(text):
+        return True
+    if not LIKE.search(text):
+        return False
+    try:
+        return wants_similar(text, known_artists(session))
+    except Exception:  # noqa: BLE001 - choosing a model must not cost the answer
+        session.rollback()
+        log.exception("artists could not be read; using the everyday model")
+        return False
