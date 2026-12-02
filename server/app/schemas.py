@@ -74,6 +74,10 @@ class RecommendRequest(BaseModel):
             raise ValueError(f"알 수 없는 조건: {sorted(unknown)}")
         return self
 
+    # How long this browser waits for the answer (2026-12-03). Builds before that day wait 15 s and send nothing, so the
+    # slower model is never used for them.
+    waitMs: Annotated[int, Field(ge=0, le=120000)] = 0
+
     @property
     def result_count(self) -> int:
         return self.count or (3 if self.category == "food" else 5)

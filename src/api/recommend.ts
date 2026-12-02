@@ -58,10 +58,11 @@ export function qualityOf(meta: RecommendMeta): NonNullable<Session['quality']> 
 }
 
 export function fetchRecommendations(session: Session, profile: Profile, options: { count?: number; engine?: Engine; base?: string; fetchImpl?: typeof fetch; timeoutMs?: number } = {}) {
-  // Longer than the server's 10s rerank deadline plus the query embedding, so a slow model degrades to retrieval_only first.
-  const { count, engine, base = API_BASE_URL, fetchImpl, timeoutMs = 15000 } = options;
+  // Longer than the server's own waits: 12s for the model that answers "X 같은 노래" (SIMILAR_TIMEOUT_MS), then up to 10s for
+  // the everyday one when that fails, then the list. Most answers take 3 to 9 seconds. `waitMs` tells the server it may take that long.
+  const { count, engine, base = API_BASE_URL, fetchImpl, timeoutMs = 32000 } = options;
   let body: ReturnType<typeof recommendBody>;
   try { body = recommendBody(session, profile, count, engine); } catch (error) { return Promise.reject(error); }  // HealthConsentNeeded: nothing is sent
-  return apiJson('/api/recommend', validRemoteBatch, { base, fetchImpl, timeoutMs, method: 'POST', headers: sessionHeaders(), body })
+  return apiJson('/api/recommend', validRemoteBatch, { base, fetchImpl, timeoutMs, method: 'POST', headers: sessionHeaders(), body: { ...body, waitMs: timeoutMs } })
     .then(batch => ({ ...batch, results: batch.results.map(r => ({ ...r, item: normalizeItem(r.item) })) }));
 }

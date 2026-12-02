@@ -146,6 +146,7 @@ API의 CORS 허용 주소가 `127.0.0.1:5173`·`localhost:5173`이라, 포트를
 | | `GEMINI_API_KEY` | 생성·해석·임베딩. 없으면 AI 없이 동작 |
 | | `EVAL_GEMINI_API_KEY` | 품질 평가(`eval_ai`) 전용 키. 운영 키의 선불 잔액을 평가가 쓰지 않게 함 |
 | | `LLM_MODEL`, `MUSIC_ENGINE`, `FOOD_ENGINE` | 모델(코드 기본 `gemini-3.6-flash`, 운영 `gemini-3.5-flash-lite`), 엔진 `ai`·`catalog` |
+| | `SIMILAR_MODEL`, `SIMILAR_TIMEOUT_MS` | "아이유 같은 노래"처럼 곡·가수를 댄 음악 요청에 쓰는 모델(기본 `gemini-3.6-flash`, 빈 값이면 `LLM_MODEL`)과 기다리는 시간. 실패하면 `LLM_MODEL`이 답함 |
 | | `AUTH_SECRET` | 계정 기능. 없으면 계정 경로가 503이고 게스트 전용 |
 | | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM`, `PUBLIC_APP_URL` | 확인·재설정 메일과 메일 속 링크 주소 |
 | | `EMAIL_VERIFICATION` | 가입 이메일 확인(코드 기본 false, 운영 true) |

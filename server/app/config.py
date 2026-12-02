@@ -24,6 +24,10 @@ class Settings(BaseSettings):
     # Evaluations (app/cli/eval_ai.py) call Gemini on a key of their own, so they cannot spend production's prepaid credit (2026-12-02).
     eval_gemini_api_key: str | None = None
     lab_claude_model: str = "claude-haiku-5-5"
+    # Music requests like a named song or artist go to this model, and to LLM_MODEL when it fails (similar.py, 2026-12-03).
+    # Empty: every request uses LLM_MODEL. It takes 8-10 s, so it waits longer than the others before giving up.
+    similar_model: str = "gemini-3.6-flash"
+    similar_timeout_ms: int = Field(12000, ge=10000)
     rerank_enabled: bool = True
     # How POST /api/recommend answers music (2026-11-02, after the lab comparison): "ai" = the model names songs from its
     # own knowledge (llm/free.py), falling back to the catalog pipeline when it fails; "catalog" = the pipeline only.
