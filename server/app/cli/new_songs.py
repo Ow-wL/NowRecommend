@@ -14,7 +14,8 @@ Only the core tables are used. Tags, genres and ratings are in other dumps under
 What counts: an official single, EP or album first released since --since, credited to one artist from South Korea (or a place in
 it, or with a Hangul name and no area), with a date down to the day. One song stands for a release: the single's first track, or
 the track an EP or album is named after. An EP or album without one is left out, because the data does not say which of its
-songs is the lead. The song's date is the earliest of every release its recording is on: an old recording on a new album is not new.
+songs is the lead. A title in Japanese or Chinese is left out too. The song's date is the earliest of every release its
+recording is on: an old recording on a new album is not new.
 """
 import argparse
 import json
@@ -31,6 +32,7 @@ OUT = Path(__file__).resolve().parents[2] / "data" / "new_songs.json"
 ESTABLISHED = 3  # release groups before this one: an artist people may know, or at least one who keeps going
 VERSION = re.compile(r"\b(live|remix|mix|acoustic|karaoke|instrumental|inst|ver|version|sped|slowed|demo|edit|cover|mr)\b|라이브|리믹스|버전|반주", re.I)
 HANGUL = re.compile(r"[가-힣]")
+KANA, HANJA = re.compile(r"[぀-ヿ]"), re.compile(r"[一-鿿]")
 
 
 def rows(folder: Path, table: str) -> Iterator[list[str]]:
@@ -43,6 +45,11 @@ def rows(folder: Path, table: str) -> Iterator[list[str]]:
 
 def bare(text: str) -> str:
     return re.sub(r"[\W_]+", "", re.sub(r"\s*[\(\[].*?[\)\]]", "", text).casefold())
+
+
+def abroad(title: str) -> bool:
+    """A Japanese or Chinese song by a Korean artist, as its title tells: not what "한국 최신곡" asks for. "ON(百)" is a Korean one."""
+    return bool(KANA.search(title) or "版" in title or (HANJA.search(re.sub(r"[\(\[].*?[\)\]]", "", title)) and not HANGUL.search(title)))
 
 
 def latest(y: str, m: str, d: str) -> date | None:
@@ -121,7 +128,7 @@ def extract(folder: Path, since: date) -> list[dict]:
     lead: dict[str, tuple] = {}
     for group, release in chosen.items():
         g = groups[group]
-        listed = [t for t in sorted(tracks[release]) if not VERSION.search(t[3]) and t[4] in credit]
+        listed = [t for t in sorted(tracks[release]) if not VERSION.search(t[3]) and not abroad(t[3]) and t[4] in credit]
         named = [t for t in listed if bare(t[3]) and bare(t[3]) == bare(g[2])]
         song = (named or (listed if types[g[4]] == "Single" else []))[:1]
         if song and not VERSION.search(g[2]):
@@ -166,7 +173,9 @@ def earliest_of(folder: Path, recordings: set[str], official: str) -> dict[str, 
 
 def load(session, songs: list[dict]) -> tuple[int, int]:
     from ..models import NewSong
+    from ..new_songs import READY_DAYS, today_kst
 
+    old = today_kst() - timedelta(days=READY_DAYS)
     existing = {s.id: s for s in session.query(NewSong).all()}
     taken = {(s.title.lower(), s.artist.lower()) for s in existing.values()}
     added = changed = 0
@@ -174,7 +183,7 @@ def load(session, songs: list[dict]) -> tuple[int, int]:
         values = {"title": song["title"], "artist": song["artist"], "released": date.fromisoformat(song["released"]), "established": song["established"]}
         row = existing.get(song["id"])
         if row is None:
-            if (song["title"].lower(), song["artist"].lower()) in taken:  # an admin typed it in already, or another release of it is there
+            if values["released"] < old or (song["title"].lower(), song["artist"].lower()) in taken:  # too old to load, typed in by an admin, or there as another release
                 continue
             session.add(NewSong(id=song["id"], source="musicbrainz", **values))
             taken.add((song["title"].lower(), song["artist"].lower()))
@@ -192,8 +201,6 @@ def load(session, songs: list[dict]) -> tuple[int, int]:
             changed += 1
     # What nobody picked up and is too old to be recommended unheard goes, and so does what a newer dump no longer calls new (a
     # corrected date); what an admin decided about stays.
-    from ..new_songs import READY_DAYS, today_kst
-    old = today_kst() - timedelta(days=READY_DAYS)
     session.query(NewSong).filter(NewSong.state == "new", NewSong.released < old).delete(synchronize_session=False)
     if songs:
         session.query(NewSong).filter(NewSong.state == "new", NewSong.source == "musicbrainz", NewSong.id.not_in([s["id"] for s in songs])).delete(synchronize_session=False)
