@@ -57,7 +57,7 @@ def get_pipeline_config() -> PipelineConfig:
     return PipelineConfig(log_raw_text=get_settings().log_raw_text)
 
 
-# The larger model's 12 s, the everyday one's 10 s when that fails, then the list with its 5 s embedding, and some room.
+# The larger model's 12 s, then the everyday one's 10 s when that fails; the rest is room for the store and the database.
 SLOW_WAIT_MS = 30000
 
 
@@ -75,7 +75,7 @@ def recommend_route(request: RecommendRequest, http: Request, session: Session =
         if (ai_model is not None and similar_model is not None and request.category == "music" and request.waitMs >= SLOW_WAIT_MS
                 and similar_request(session, request.raw)):
             ai_model = FallbackModel(gate.model(similar_model), ai_model)  # one gate: the caller's day is charged once either way
-            rerank_model = None  # after two models failed, the list answers at once instead of waiting for a third call
+            rerank_model = embed_query = None  # after two models failed, the list answers at once: no third call, no 5 s embedding
         answer = recommend_ai(session, request, ai_model, config, embed_query=embed_query, rerank_model=rerank_model)
     else:
         answer = recommend(session, request, embed_query, config, rerank_model=rerank_model)
