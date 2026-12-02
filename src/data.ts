@@ -2,7 +2,7 @@ import vocab from '../shared/vocab.json' with { type: 'json' };
 export type Category = 'food' | 'music';
 export const CATALOG_META = { version: '2026-10-26-sample-2', status: 'sample-unverified', source: '기존 프로토타입 카탈로그', reviewed: false } as const;
 // No price: there is no seller data, so the app never shows, filters or ranks by price (2026-10-27).
-export type Item = { releaseYear?: number; parentId?: string; id: string; category: Category; name: string; subtitle: string; description: string; tags: string[]; ingredients: string[]; emoji: string; color: string };
+export type Item = { /** a new song from open data (server/app/new_songs.py): its release day */ released?: string; releaseYear?: number; parentId?: string; id: string; category: Category; name: string; subtitle: string; description: string; tags: string[]; ingredients: string[]; emoji: string; color: string };
 // A food card's second line: the checkable traits (taste, temperature, form), never a price.
 const TRAITS = ['매콤함', '담백함', '고소함', '상큼함', '따뜻함', '차가움', '국물', '채소'];
 export const traitSummary = (tags: string[]) => TRAITS.filter(t => tags.includes(t)).slice(0, 3).join(' · ') || tags.find(t => vocab.food.extraTags.includes(t)) || '음식';

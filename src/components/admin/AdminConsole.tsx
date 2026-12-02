@@ -1,5 +1,5 @@
 import { useEffect, useState, type ComponentType } from 'react';
-import { Activity, ArrowLeft, BarChart3, ClipboardList, FlaskConical, Globe, Inbox, LayoutDashboard, Library, RefreshCw, Sparkles, Users } from 'lucide-react';
+import { Activity, ArrowLeft, BarChart3, ClipboardList, FlaskConical, Globe, Music, Inbox, LayoutDashboard, Library, RefreshCw, Sparkles, Users } from 'lucide-react';
 import { fetchOverview } from '../../api/admin';
 import { AdminFeedback } from '../AdminFeedback';
 import { AdminReports } from '../AdminReports';
@@ -10,6 +10,7 @@ import { AdminAudit } from './AdminAudit';
 import { AdminContent } from './AdminContent';
 import { AdminLab } from './AdminLab';
 import { AdminMembers } from './AdminMembers';
+import { AdminNewSongs } from './AdminNewSongs';
 import { AdminOverview } from './AdminOverview';
 import { AdminSystem } from './AdminSystem';
 import { Segmented } from './common';
@@ -18,13 +19,14 @@ import '../../styles/admin.css';
 // The admin console (#/admin/<section>, 2026-11-26): a screen of its own, apart from the app's menus, with a menu on the
 // left (across the top on a narrow screen) and a bar with the section's name, its period and a refresh. What an admin
 // may read is decided by the server on every request; this only lays it out.
-export type Section = 'overview' | 'stats' | 'members' | 'inbox' | 'ai' | 'access' | 'content' | 'lab' | 'system' | 'audit';
+export type Section = 'overview' | 'stats' | 'members' | 'inbox' | 'ai' | 'access' | 'content' | 'songs' | 'lab' | 'system' | 'audit';
 const SECTIONS: { id: Section; label: string; icon: ComponentType<{ size?: number }>; about: string; group: string }[] = [
   { id: 'overview', label: '개요', icon: LayoutDashboard, about: '지난 기간과 비교한 지표, 하루 추이, 처리할 일', group: '한눈에' },
   { id: 'stats', label: '이용 통계', icon: BarChart3, about: '기능별 이용 횟수와 날짜별 표', group: '한눈에' },
   { id: 'inbox', label: '문의함', icon: Inbox, about: '오류 신고와 의견을 확인하고 처리해요', group: '운영' },
   { id: 'members', label: '회원', icon: Users, about: '회원을 찾고 상태를 보고 조치해요', group: '운영' },
   { id: 'content', label: '콘텐츠', icon: Library, about: '메뉴와 곡을 찾고, 문제 있는 항목을 숨겨요', group: '운영' },
+  { id: 'songs', label: '신곡', icon: Music, about: '새로 나온 곡을 들어 보고 특징을 붙여요', group: '운영' },
   { id: 'ai', label: '추천·AI', icon: Sparkles, about: '추천이 어떻게 나갔는지, AI 사용과 응답 시간', group: '서비스' },
   { id: 'lab', label: '실험실', icon: FlaskConical, about: '같은 문장을 Gemini와 Claude에 보내 답을 비교해요', group: '서비스' },
   { id: 'access', label: '접속 기록', icon: Globe, about: '30일 동안의 접속 IP와 시각', group: '서비스' },
@@ -90,6 +92,7 @@ export function AdminConsole({ token, email, onExit }: { token?: string; email?:
         {section === 'content' && <AdminContent token={token} stamp={stamp} />}
         {section === 'ai' && <AdminAi token={token} stamp={stamp} />}
         {section === 'access' && <section className="ac-card ac-panel" key={stamp}><AdminAccess token={token} /></section>}
+        {section === 'songs' && <AdminNewSongs token={token} stamp={stamp} />}
         {section === 'lab' && <AdminLab token={token} />}
         {section === 'system' && <AdminSystem token={token} stamp={stamp} />}
         {section === 'audit' && <AdminAudit token={token} stamp={stamp} />}

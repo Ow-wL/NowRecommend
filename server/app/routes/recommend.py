@@ -6,7 +6,7 @@ import uuid
 from fastapi import APIRouter, Depends, Request
 from sqlalchemy.orm import Session
 
-from ..ai_engine import engine_for, recommend_ai
+from ..ai_engine import engine_for, recommend_ai, recommend_new
 from ..budget import BudgetedEmbedder, Gate, allowance_for, take_total
 from ..config import Settings, get_settings
 from ..db import get_session
@@ -14,6 +14,7 @@ from ..embeddings import GeminiEmbedder, QueryEmbedder
 from ..llm.client import JsonModel
 from ..llm.provider import FallbackModel, model_named, shared_model
 from ..ratelimit import client_address
+from ..models import RecommendationLog
 from ..recommend import PipelineConfig, recommend
 from ..schemas import RecommendRequest
 from ..similar import similar_request
@@ -61,6 +62,22 @@ def get_pipeline_config() -> PipelineConfig:
 SLOW_WAIT_MS = 30000
 
 
+def rest_of(request: RecommendRequest, fresh: dict) -> RecommendRequest:
+    """What the AI is still asked for once the listened new songs are in."""
+    ids = [r["item"]["id"] for r in fresh["results"]]
+    return request.model_copy(update={"count": request.result_count - len(ids), "seenIds": [*request.seenIds, *ids]})
+
+
+def add_to_new(session: Session, fresh: dict, rest: dict, wanted: int) -> dict:
+    ids = {r["item"]["id"] for r in fresh["results"]}
+    results = [*fresh["results"], *(r for r in rest["results"] if r["item"]["id"] not in ids)][:wanted]
+    if (log := session.get(RecommendationLog, uuid.UUID(rest["meta"]["requestId"]))) is not None:  # one line for the whole answer
+        log.result_ids = [r["item"]["id"] for r in results]
+        session.commit()
+    return {**rest, "results": results, "meta": {**rest["meta"], "fresh": len(ids), "eligibleCount": len(results),
+                                                 "newCount": rest["meta"]["newCount"] + len(ids)}}
+
+
 @router.post("/api/recommend")
 def recommend_route(request: RecommendRequest, http: Request, session: Session = Depends(get_session),
                     embed_query=Depends(get_query_embedder), rerank_model=Depends(get_rerank_model),
@@ -71,7 +88,10 @@ def recommend_route(request: RecommendRequest, http: Request, session: Session =
     # fails. `limit` then tells the browser it was a limit, not a fault.
     gate = Gate(allowance_for(http, user_id, session, settings))
     ai_model, rerank_model, embed_query = gate.model(ai_model), gate.model(rerank_model), gate.embedder(embed_query)
-    if engine_for(request) == "ai":
+    if engine_for(request) == "ai" and (fresh := recommend_new(session, request, config)) is not None:
+        answer = fresh if fresh.pop("complete") else add_to_new(
+            session, fresh, recommend_ai(session, rest_of(request, fresh), ai_model, config, embed_query=embed_query, rerank_model=rerank_model), request.result_count)
+    elif engine_for(request) == "ai":
         if (ai_model is not None and similar_model is not None and request.category == "music" and request.waitMs >= SLOW_WAIT_MS
                 and similar_request(session, request.raw)):
             ai_model = FallbackModel(gate.model(similar_model), ai_model)  # one gate: the caller's day is charged once either way
