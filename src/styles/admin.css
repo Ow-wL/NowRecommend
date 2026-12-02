@@ -242,3 +242,17 @@
 .ac-lab-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
 .ac-lab-dropped { margin-top: 14px; font-size: 12.5px; word-break: break-all; }
 .ac-lab-note { margin: 0; font-size: 12.5px; }
+
+/* 신곡 (2026-12-03): one song per row, its traits as buttons. */
+.ac-newsongs { list-style: none; margin: 0; padding: 0; }
+.ac-newsong { display: grid; gap: 10px; padding: 16px 0; border-bottom: 1px solid var(--border-subtle); }
+.ac-newsong-head { display: flex; flex-wrap: wrap; gap: 8px 14px; justify-content: space-between; align-items: center; }
+.ac-newsong-head b { display: block; overflow-wrap: anywhere; }
+.ac-newsong-head small { color: var(--text-muted); }
+.ac-newsong-side, .ac-newsong-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ac-newsong-error { color: var(--danger, #b3372b); font-size: 13px; }
+.ac-traits { display: flex; flex-wrap: wrap; gap: 6px; }
+.ac-traits button { min-height: 34px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: 13px; }
+.ac-traits button.on { background: var(--accent-fill); color: var(--text-on-accent); border-color: transparent; font-weight: 650; }
+.ac-newsong-add { display: grid; gap: 12px; }
+.ac-newsong-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }

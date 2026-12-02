@@ -4,4 +4,5 @@
 set -e
 python -m app.cli.migrate
 python -m app.cli.seed
+python -m app.cli.new_songs load
 python -m app.cli.embed

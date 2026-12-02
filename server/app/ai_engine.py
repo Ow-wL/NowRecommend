@@ -22,6 +22,7 @@ from .config import get_settings
 from .llm.client import JsonModel
 from .llm.free import FreePick, FreeValidation, build_payload, pick_key, recommend_free, split_label, validate_free
 from .models import Item, RecommendationLog
+from .new_songs import find_new, meta_for, results_for, skipped_keys, wants_new
 from .parsing.rules import situation_text
 from .recommend import PipelineConfig, recommend
 from .retrieval.reasons import NO_TASTE_REASON
@@ -129,6 +130,7 @@ def ask_model(session: Session, request: RecommendRequest, model: JsonModel) -> 
     # Items an admin hid (admin console, 2026-11-26) are asked to be avoided too, and dropped below if named anyway.
     hidden = session.scalars(select(Item).where(Item.category == category, Item.hidden_at.is_not(None))).all()
     hidden_labels = {item_label(r).lower() for r in hidden}
+    skipped = skipped_keys(session) if category == "music" else set()
     avoid = list(dict.fromkeys([*labels_for(session, [*request.seenIds, *request.excludedIds], category), *(item_label(r) for r in pinned_rows),
                                 *(item_label(r) for r in hidden[:60])]))
     dishes = {r.name: {*r.tags, *r.ingredients} for r in reviewed_items(session) if r.category == "food"} if category == "food" else None
@@ -143,7 +145,7 @@ def ask_model(session: Session, request: RecommendRequest, model: JsonModel) -> 
     while queue and len(unique) < wanted:
         for row, pick in zip(persist_picks(session, category, queue), queue, strict=True):
             # By the row or by its name: a row rebuilt after a failed save carries no hidden_at.
-            hidden_pick = getattr(row, "hidden_at", None) is not None or item_label(row).lower() in hidden_labels
+            hidden_pick = getattr(row, "hidden_at", None) is not None or item_label(row).lower() in hidden_labels or pick_key(row.name, row.artist or "") in skipped
             if row.id in blocked or row.id in seen_ids or hidden_pick:
                 validation.issues["hidden" if hidden_pick else "blocked_id" if row.id in blocked else "duplicate_id"] += 1
             elif len(unique) < wanted:
@@ -151,6 +153,34 @@ def ask_model(session: Session, request: RecommendRequest, model: JsonModel) -> 
                 unique.append((row, pick))
         queue, spares = spares[:wanted - len(unique)], spares[wanted - len(unique):]
     return AiAnswer([*pinned_rows, *(r for r, _ in unique)], {r.id: p for r, p in unique}, validation)
+
+
+def recommend_new(session: Session, request: RecommendRequest, config: PipelineConfig = PipelineConfig()) -> dict | None:
+    """New songs for a request that asks for them (new_songs.py), without a model; None when there are none to give, or
+    the request keeps pinned songs. Anything that goes wrong here leaves the request to the AI as before. `complete`: the AI is
+    not needed. A request for new songs and nothing else is complete with whatever there is: the AI's songs would be old ones.
+    An incomplete answer writes no log of its own; the AI's answer does."""
+    if request.category != "music" or request.pinnedIds or not wants_new(request.raw):
+        return None
+    started = time.perf_counter()
+    try:
+        songs = find_new(session, request, request.result_count, song_store())
+        if not songs:
+            return None
+        results = results_for(session, request, songs)
+    except Exception:  # noqa: BLE001
+        session.rollback()
+        log.exception("new songs could not be read; asking the AI")
+        return None
+    request_id = uuid.uuid4()
+    complete = len(results) >= request.result_count or not (request.conditions.tags or request.conditions.excluded)
+    if config.write_log and complete:
+        _write_log(session, RecommendationLog(
+            id=request_id, category=request.category, raw_text=request.raw if config.log_raw_text else None, conditions=request.conditions.model_dump(),
+            params={"engine": "new", "count": request.result_count}, candidate_ids=[], candidate_scores={}, result_ids=[r["item"]["id"] for r in results],
+            mode="retrieval_only", latency_ms=round((time.perf_counter() - started) * 1000), error=None,
+        ))
+    return {"complete": complete, "results": results, "meta": meta_for(session, results, str(request_id))}
 
 
 def recommend_ai(session: Session, request: RecommendRequest, model: JsonModel | None, config: PipelineConfig = PipelineConfig(),

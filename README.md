@@ -88,7 +88,7 @@ public/           아이콘, manifest, 서비스 워커(sw.js), 자체 호스팅
 shared/           프런트와 서버가 같이 읽는 어휘(vocab.json), 해석·필터 사례, 약관 버전(legal.json)
 server/
   app/            FastAPI: routes/, 추천(recommend.py, ai_engine.py), 인증, 한도(budget.py), 메일, llm/
-  app/cli/        seed · embed · draft · review · eval · eval_ai · admin · migrate · media
+  app/cli/        seed · embed · draft · review · eval · eval_ai · admin · migrate · media · new_songs
   alembic/        DB 마이그레이션 0001~0014
   data/           시드 카탈로그(seed_items.json)와 검수 항목(reviewed_items.json)
   eval/           평가 세트와 보고서
