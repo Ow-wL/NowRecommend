@@ -7,7 +7,7 @@ import { Drawer, Facts, Notice, Pager, Panel, Pill, Segmented, errorText, kst, k
 // 콘텐츠 (admin console, 2026-11-26): the menus and songs in the database, and taking one out of recommendations.
 const STATUS: [ItemStatusFilter, string][] = [['reviewed', '공개'], ['draft', 'AI 추천 기록'], ['hidden', '숨김'], ['rejected', '내림'], ['all', '전체']];
 const CATEGORY: [('all' | 'food' | 'music'), string][] = [['all', '전체'], ['food', '음식'], ['music', '음악']];
-const SOURCE: Record<string, string> = { seed: '기본 목록', ai_draft: 'AI가 고름', user_request: '요청' };
+const SOURCE: Record<string, string> = { seed: '기본 목록', ai_draft: 'AI가 고름', user_request: '요청', open_data: '공개 데이터' };
 const STATUS_PILL = (status: string, hidden: boolean) => hidden ? <Pill tone="rose">숨김</Pill> : status === 'reviewed' ? <Pill tone="mint">공개</Pill> : status === 'draft' ? <Pill tone="sun">AI 추천 기록</Pill> : <Pill tone="ink">내림</Pill>;
 
 export function AdminContent({ token, stamp }: { token?: string; stamp: number }) {

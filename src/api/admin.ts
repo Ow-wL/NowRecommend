@@ -90,6 +90,7 @@ export const ACTION_LABEL: Record<string, string> = {
   view_member: '회원 정보 열람', suspend: '이용 정지', unsuspend: '정지 해제', signout: '강제 로그아웃', view_address: 'IP 기록 열람',
   hide_item: '항목 숨김', show_item: '숨김 해제', feedback_done: '의견 처리 완료', feedback_new: '의견 다시 열기', feedback_note: '의견 메모',
   feedback_delete: '의견 삭제', report_resolved: '신고 처리 완료', report_dismissed: '신고 반려', report_open: '신고 다시 열기', report_drop_image: '참고 사진 빼기',
+  song_ready: '신곡 추천에 씀', song_skip: '신곡 뺌', song_new: '신곡 되돌림', song_add: '신곡 직접 넣음',
   grant_admin: '관리자 지정', revoke_admin: '관리자 권한 회수',
 };
 
@@ -101,3 +102,14 @@ export type LabResult = { conditions: { tags: string[]; excluded: string[] }; pa
 const validLab = (v: any): v is LabResult => obj(v) && obj(v.conditions) && Array.isArray(v.answers) && v.answers.every((a: any) => obj(a) && Array.isArray(a.picks));
 export const labCompare = (token: string, ask: { category: 'food' | 'music'; text: string }, { base = API_BASE_URL, fetchImpl }: Options = {}) =>
   apiJson('/api/admin/lab/compare', validLab, { base, fetchImpl, method: 'POST', body: ask, headers: authHeaders(token), timeoutMs: 60000 });
+
+// New songs (server/app/routes/new_songs.py, 2026-12-03).
+export type NewSongState = 'new' | 'ready' | 'skip';
+export type NewSong = { id: string; title: string; artist: string; released: string; established: boolean; state: NewSongState; tags: string[]; source: 'musicbrainz' | 'own' };
+export type NewSongPage = { songs: NewSong[]; total: number; page: number; size: number; counts: Record<NewSongState, number>; tags: string[] };
+const validSong = (v: any): v is NewSong => obj(v) && typeof v.id === 'string' && typeof v.title === 'string' && typeof v.released === 'string' && Array.isArray(v.tags);
+const validSongs = (v: any): v is NewSongPage => obj(v) && Array.isArray(v.songs) && v.songs.every(validSong) && obj(v.counts) && Array.isArray(v.tags);
+export const searchNewSongs = (token: string, search: { q: string; state: NewSongState; known: boolean; page: number; size: number }, o?: Options) =>
+  post('/api/admin/new-songs/search', search, validSongs, token, o);
+export const setNewSong = (token: string, id: string, heard: { state: NewSongState; tags: string[] }, o?: Options) => post(`/api/admin/new-songs/${encodeURIComponent(id)}`, heard, validSong, token, o);
+export const addNewSong = (token: string, song: { title: string; artist: string; released: string; tags: string[] }, o?: Options) => post('/api/admin/new-songs', song, validSong, token, o);

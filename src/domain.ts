@@ -437,7 +437,7 @@ export type ConditionCheck = { label: string; value: string; kind: 'want' | 'exc
 // An exclusion's chip says what it rests on (review 2026-11-26): the registered ingredients, not the dish as a shop makes it.
 // A dish the AI named itself (an `ai-` id, src/knownItems.ts) has the ingredients the model listed, so its chip says AI 추정.
 export function conditionChecks(item: Item, conditions: Conditions): ConditionCheck[] {
-  const ai = item.id.startsWith('ai-'), basis = ai ? 'AI 추정' : '등록 정보 기준';
+  const ai = item.id.startsWith('ai-') && !item.released, basis = ai ? 'AI 추정' : '등록 정보 기준';
   return [...conditions.tags.map(t => ({ label: t, value: t, kind: 'want' as const, state: item.tags.includes(t) ? 'met' as const : 'untagged' as const })),
     ...conditions.excluded.map(v => ({ value: v, kind: 'exclude' as const, ...ai ? { aiBasis: true } : {}, ...exclusionGroups[v] ? { label: `${v} 일부 확인`, state: 'partial' as const } : { label: v === '매콤함' ? '맵지 않음' : `${v} 제외(${basis})`, state: 'met' as const } }))];
 }

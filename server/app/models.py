@@ -25,7 +25,7 @@ class Item(Base):
     __table_args__ = (
         CheckConstraint("category IN ('food','music')", name="items_category"),
         CheckConstraint("status IN ('draft','reviewed','rejected')", name="items_status"),
-        CheckConstraint("source IN ('seed','ai_draft','user_request')", name="items_source"),
+        CheckConstraint("source IN ('seed','ai_draft','user_request','open_data')", name="items_source"),
         Index("items_unique_name", "category", text("lower(name)"), text("coalesce(lower(artist), '')"), unique=True),
         Index("items_ingredients", "ingredients", postgresql_using="gin"),
         Index("items_tags", "tags", postgresql_using="gin"),
@@ -57,6 +57,28 @@ class Item(Base):
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     # An admin took it out of recommendations (2026-11-26; status is kept); the catalog, retrieval and AI picks skip it.
     hidden_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class NewSong(Base):
+    """A new Korean song (app/new_songs.py). `state`: new (nobody listened), ready (an admin did; `tags` say how it sounds),
+    skip (never recommended). `established`: the artist had earlier releases when it came out."""
+    __tablename__ = "new_songs"
+    __table_args__ = (
+        CheckConstraint("state IN ('new','ready','skip')", name="new_songs_state"),
+        CheckConstraint("source IN ('musicbrainz','own')", name="new_songs_source"),
+        Index("new_songs_unique_name", text("lower(title)"), text("lower(artist)"), unique=True),
+        Index("new_songs_state_released", "state", "released"),
+    )
+
+    id: Mapped[str] = mapped_column(Text, primary_key=True)
+    title: Mapped[str] = mapped_column(Text)
+    artist: Mapped[str] = mapped_column(Text)
+    released: Mapped[date] = mapped_column(Date)
+    established: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
+    state: Mapped[str] = mapped_column(Text, server_default="new")
+    tags: Mapped[list[str]] = mapped_column(ARRAY(Text), server_default="{}")
+    source: Mapped[str] = mapped_column(Text)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
 
 class RecommendationLog(Base):

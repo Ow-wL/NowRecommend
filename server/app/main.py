@@ -10,7 +10,7 @@ from .errors import ErrorResponseMiddleware, PasswordBusy
 from .legal import get_legal
 from .ratelimit import RateLimitMiddleware
 from .bodylimit import BodyLimitMiddleware
-from .routes import admin, auth, catalog, client_errors, feedback, health, lab, parse, recommend, reports, stats, youtube
+from .routes import admin, auth, catalog, client_errors, feedback, health, lab, new_songs, parse, recommend, reports, stats, youtube
 from .routes.auth import get_signer
 from .vocab import get_vocab
 
@@ -71,6 +71,7 @@ def create_app() -> FastAPI:
     app.include_router(stats.router)
     app.include_router(admin.router)
     app.include_router(lab.router)
+    app.include_router(new_songs.router)
 
     @app.middleware("http")
     async def admin_not_cached(request, call_next):

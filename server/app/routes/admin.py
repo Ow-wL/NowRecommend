@@ -475,7 +475,7 @@ class ItemSearch(BaseModel):
     q: Annotated[str, StringConstraints(max_length=80, strip_whitespace=True)] = ""
     category: Literal["all", "food", "music"] = "all"
     status: Literal["all", "reviewed", "draft", "rejected", "hidden"] = "reviewed"
-    source: Literal["all", "seed", "ai_draft", "user_request"] = "all"
+    source: Literal["all", "seed", "ai_draft", "user_request", "open_data"] = "all"
     page: int = Field(1, ge=1, le=10_000)
     size: int = Field(30, ge=5, le=100)
 
