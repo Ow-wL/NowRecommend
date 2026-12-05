@@ -27,6 +27,7 @@ from .parsing.rules import situation_text
 from .recommend import PipelineConfig, recommend
 from .retrieval.reasons import NO_TASTE_REASON
 from .schemas import RecommendRequest
+from .similar import asks_for_artist
 from .song_store import MISSING, ORDER, UNKNOWN, SongStore, song_store
 from .vocab import get_vocab
 
@@ -92,9 +93,14 @@ def ask_picks(request: RecommendRequest, model: JsonModel, liked: list[str], dis
                             base_dishes=list(dishes) if dishes else None, ingredient_words=vocab.excludableIngredients if food else None,
                             release_years={"from": years[0], "to": years[1]} if years else None)
     raw, reference = recommend_free(model, category, payload)
+    # "정승환 노래 추천해줘": the model names the artist as the reference, and those are the songs asked for (2026-12-06: four
+    # of five 정승환 songs were cut as the reference artist's, and other songs filled the gaps).
+    artist = ""
+    if not food and reference and not reference[0] and asks_for_artist(request.raw, reference[1]):
+        artist, reference = pick_key(reference[1]), None
     validation = validate_free(raw, wanted, [*avoid, *disliked, *liked, *profile.customNames], [*vocab.conditionTags, *vocab.extraTags],
                                detail_required=not food, excluded_values=vocab.blocked(conditions.excluded) if conditions.excluded else None, years=years,
-                               dishes=dishes, rank=None if food else _ranker(store, set(overused)), reference=None if food else reference)
+                               dishes=dishes, rank=None if food else _ranker(store, set(overused)), reference=None if food else reference, artist=artist)
     validation.reference = reference
     # Read in the request log: how often an unlisted or unchecked song still went out.
     validation.issues.update(f"store_{p.listed}" for p in validation.picks if p.listed in (MISSING, UNKNOWN))
@@ -155,29 +161,32 @@ def ask_model(session: Session, request: RecommendRequest, model: JsonModel) -> 
     return AiAnswer([*pinned_rows, *(r for r, _ in unique)], {r.id: p for r, p in unique}, validation)
 
 
-def recommend_new(session: Session, request: RecommendRequest, config: PipelineConfig = PipelineConfig()) -> dict | None:
+def recommend_new(session: Session, request: RecommendRequest, config: PipelineConfig = PipelineConfig(), model: JsonModel | None = None) -> dict | None:
     """New songs for a request that asks for them (new_songs.py), without a model; None when there are none to give, or
     the request keeps pinned songs. Anything that goes wrong here leaves the request to the AI as before. `complete`: the AI is
-    not needed. A request for new songs and nothing else is complete with whatever there is: the AI's songs would be old ones.
+    not needed. A request the new songs answered is complete with whatever there is, unless it excludes something (only
+    listened songs can be checked for that): the AI's songs would be old ones (2026-12-06, 2024's songs for "최신 노래 중에
+    신나는 노래"). `model` chooses among recent songs for a mood or for words the rules do not read.
     An incomplete answer writes no log of its own; the AI's answer does."""
     if request.category != "music" or request.pinnedIds or not wants_new(request.raw):
         return None
     started = time.perf_counter()
     try:
-        songs = find_new(session, request, request.result_count, song_store())
+        guessed: set[str] = set()
+        songs = find_new(session, request, request.result_count, song_store(), model=model, guessed=guessed)
         if not songs:
             return None
-        results = results_for(session, request, songs)
+        results = results_for(session, request, songs, guessed)
     except Exception:  # noqa: BLE001
         session.rollback()
         log.exception("new songs could not be read; asking the AI")
         return None
     request_id = uuid.uuid4()
-    complete = len(results) >= request.result_count or not (request.conditions.tags or request.conditions.excluded)
+    complete = len(results) >= request.result_count or not request.conditions.excluded
     if config.write_log and complete:
         _write_log(session, RecommendationLog(
             id=request_id, category=request.category, raw_text=request.raw if config.log_raw_text else None, conditions=request.conditions.model_dump(),
-            params={"engine": "new", "count": request.result_count}, candidate_ids=[], candidate_scores={}, result_ids=[r["item"]["id"] for r in results],
+            params={"engine": "new", "count": request.result_count, "guessed": len(guessed)}, candidate_ids=[], candidate_scores={}, result_ids=[r["item"]["id"] for r in results],
             mode="retrieval_only", latency_ms=round((time.perf_counter() - started) * 1000), error=None,
         ))
     return {"complete": complete, "results": results, "meta": meta_for(session, results, str(request_id))}

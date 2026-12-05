@@ -176,7 +176,7 @@ def clean_name(value: object) -> str | None:
 def validate_free(raw: list, count: int, blocked: list[str], allowed_tags: list[str] | None = None, detail_required: bool = True,
                   excluded_values: list[str] | None = None, years: tuple[int | None, int | None] | None = None,
                   dishes: Mapping[str, Collection[str]] | None = None, rank: Callable[[list[FreePick]], list[FreePick]] | None = None,
-                  reference: tuple[str, str] | None = None) -> FreeValidation:
+                  reference: tuple[str, str] | None = None, artist: str = "") -> FreeValidation:
     """`blocked` are 'name - detail' labels (or bare names) that must not come back: avoided, disliked and liked items.
     A bare name in `blocked` blocks that name whatever its detail (so "Hype Boy" blocks it by any artist).
     Food picks may come without a detail (`detail_required=False`); music needs the artist.
@@ -186,7 +186,8 @@ def validate_free(raw: list, count: int, blocked: list[str], allowed_tags: list[
     of a dish with exactly this name. `years`: a song outside the range, or with no year to check, is dropped.
     `rank` reorders what survived before the cut to `count` (the store check puts listed songs first, so spares replace unlisted ones).
     `reference` (music): the (title, artist) a request asked to be like. A song with that title is dropped whoever sings it, and
-    the reference artist keeps one song at most. `spares` keeps what was cut, in order, for a caller that loses a pick later."""
+    the reference artist keeps one song at most. `artist` (music): the request asked for this artist's songs ("정승환 노래"), so
+    only theirs stay, in store order, without the one-song-per-artist rule. `spares` keeps what was cut, in order, for a caller that loses a pick later."""
     issues: Counter = Counter()
     dropped_by_name: list[str] = []
     known_dishes = {pick_key(n): set(v) for n, v in (dishes or {}).items()}
@@ -212,6 +213,9 @@ def validate_free(raw: list, count: int, blocked: list[str], allowed_tags: list[
             continue
         if key in blocked_pairs or pick_key(name) in blocked_names or pick_key(name) in blocked_pairs:
             issues["blocked"] += 1
+            continue
+        if artist and pick_key(detail) != artist:
+            issues["other_artist"] += 1
             continue
         if reference and reference[0] and pick_key(name) == pick_key(reference[0]):
             issues["reference"] += 1
@@ -239,7 +243,7 @@ def validate_free(raw: list, count: int, blocked: list[str], allowed_tags: list[
         picks.append(FreePick(name, detail, taste, context, confidence, tags[:6], ingredients, base, entry.get("broad") is True, year))
     if rank is not None and picks:
         picks = rank(picks)
-    if detail_required:
+    if detail_required and not artist:
         picks = _song_order(picks, pick_key(reference[1]) if reference and reference[1] else "", issues)
     spares = picks[count:]
     if len(picks) > count:

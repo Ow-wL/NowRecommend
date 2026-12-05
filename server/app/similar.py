@@ -59,6 +59,19 @@ def wants_similar(text: str, artists: Iterable[str] = ()) -> bool:
     return bool(latin) or names_artist(text, artists)
 
 
+def asks_for_artist(text: str, artist: str) -> bool:
+    """The model read an artist and no song as what the request is about: "정승환 노래 추천해줘" asks for that artist's songs,
+    "정승환 같은 노래" and "정승환이랑 비슷한 곡" for others like them (2026-12-06). Only a likeness word right after the name
+    counts, so "정승환 노래 중 카페 분위기에 맞는 곡" still asks for 정승환. A name the sentence does not spell the same way
+    (the model wrote it in English) is an artist request unless the sentence says "비슷한" or "같은" anywhere."""
+    if not artist or ALIKE.search(text):
+        return False
+    at = text.casefold().find(artist.casefold())
+    if at < 0:
+        return not LIKE.search(text)
+    return not re.match(r"\s*(?:의|이|가)?\s*(?:노래|곡|음악)?\s*(?:같은|같이|느낌|처럼|스타일|풍|감성)", text[at + len(artist):])
+
+
 def similar_request(session: Session, text: str) -> bool:
     """`wants_similar` with the service's artists, which are read only for a sentence they could settle. A failed read means
     the fast model, never a failed request (GPT review)."""
