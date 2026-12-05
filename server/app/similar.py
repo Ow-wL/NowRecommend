@@ -72,7 +72,7 @@ def asks_for_artist(text: str, artist: str) -> bool:
         return not (ALIKE.search(text) or LIKE.search(text))
     after = text[at + len(artist):]
     return not (re.match(r"\s*(?:의|이|가)?\s*(?:노래|곡|음악)?\s*(?:같은|같이|느낌|처럼|스타일|풍|감성)", after)
-                or re.match(r"\s*(?:의\s*(?:노래|곡|음악)\s*)?(?:이?랑|와|과|하고)?\s*(?:비슷|닮은)", after))
+                or re.match(r"\s*(?:의\s*)?(?:노래|곡|음악)?\s*(?:이?랑|와|과|하고)?\s*(?:비슷|닮은)", after))
 
 
 def similar_request(session: Session, text: str) -> bool:
