@@ -121,15 +121,53 @@ def test_the_route_answers_without_a_model_and_seen_songs_do_not_return(songs):
     assert songs.get(Item, ids[0]).source == "open_data"
 
 
-def test_the_ai_fills_what_listened_songs_do_not(songs):
-    songs.add(song(1, state="ready", tags=["차분함"]))
+def test_the_ai_fills_what_listened_songs_do_not_when_something_is_excluded(songs):
+    songs.add(song(1, state="ready", tags=["차분함", "연주곡"]))
     songs.commit()
     model = FakeModel({"picks": [pick("AI 곡 하나", "가"), pick("AI 곡 둘", "나")]})
     with client_for(songs, model) as client:
-        answer = client.post("/api/recommend", json={"category": "music", "raw": "잔잔한 최신곡", "count": 3, "conditions": {"tags": ["차분함"], "excluded": []}}).json()
+        answer = client.post("/api/recommend", json={"category": "music", "raw": "보컬 없는 신곡", "count": 3, "conditions": {"tags": [], "excluded": ["보컬"]}}).json()
     assert [r["item"]["name"] for r in answer["results"]] == ["신곡1", "AI 곡 하나", "AI 곡 둘"]
-    assert answer["meta"]["fresh"] == 1 and answer["meta"]["engine"] == "ai" and answer["results"][0]["item"]["tags"] == ["차분함"]
+    assert answer["meta"]["fresh"] == 1 and answer["meta"]["engine"] == "ai" and answer["results"][0]["item"]["tags"] == ["차분함", "연주곡"]
     assert songs.query(RecommendationLog).one().result_ids == [r["item"]["id"] for r in answer["results"]] and "complete" not in answer
+
+
+class Guess:
+    model = "fake-llm"
+
+    def __init__(self, ids):
+        self.ids, self.payloads = ids, []
+
+    def generate_json(self, system, payload, schema):
+        self.payloads.append(payload)
+        titles = {c["title"]: c["id"] for c in payload["candidates"]}
+        return {"picks": [{"id": titles[t] if t in titles else 99, "reason": "평소 밝은 댄스곡"} for t in self.ids]}
+
+
+def test_a_mood_with_too_few_listened_songs_takes_what_the_model_guesses_from_the_recent_list(songs):
+    """2026-12-06: "최신 노래 중에 신나는 노래" had no listened song, and the AI answered with 2024's songs."""
+    songs.add_all([song(1, state="ready", tags=["활기참"]), song(2, days=2), song(3, days=3), song(4, days=4, established=False), song(5, days=200), song(6, days=6, state="skip")])
+    songs.commit()
+    lively = {"tags": ["활기참"], "excluded": []}
+    model = Guess(["신곡3", "신곡2", "없는 곡"])
+    guessed: set[str] = set()
+    found = find_new(songs, ask("최신 노래 중에 신나는 노래", conditions=lively), 5, Listed(), model=model, guessed=guessed)
+    assert [s.title for s in found] == ["신곡1", "신곡3", "신곡2"]
+    assert {c["title"] for c in model.payloads[0]["candidates"]} == {"신곡2", "신곡3"}  # not listened again, nobody unknown, nothing old or left out
+    assert guessed == {found[1].id, found[2].id}
+    with client_for(songs, Guess(["신곡3"])) as client:
+        answer = client.post("/api/recommend", json={"category": "music", "raw": "최신 노래 중에 신나는 노래", "count": 5, "conditions": lively}).json()
+    assert [r["item"]["name"] for r in answer["results"]] == ["신곡1", "신곡3"]  # fewer, not old songs
+    assert "AI가 짐작" in answer["results"][1]["contextReason"] and "AI가 짐작" not in answer["results"][0]["contextReason"]
+
+
+def test_an_artist_the_sentence_names_keeps_the_choice_to_that_artist(songs):
+    songs.add_all([song(1, days=2, artist="정승환"), song(2, days=200, artist="정승환"), song(3, days=1, artist="다른 가수"), song(4, days=400, artist="정승환")])
+    songs.commit()
+    model = Guess(["신곡1", "신곡2"])
+    found = find_new(songs, ask("정승환 최신곡 추천해줘"), 5, Listed(), model=model)
+    assert [s.title for s in found] == ["신곡1", "신곡2"] and {c["title"] for c in model.payloads[0]["candidates"]} == {"신곡1", "신곡2"}
+    assert find_new(songs, ask("최신 댄스곡"), 5, Listed(), model=Guess([])) == []  # nothing fits: the AI answers
 
 
 def test_an_admin_says_how_a_song_sounds_and_only_an_admin(songs):

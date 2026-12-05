@@ -88,7 +88,7 @@ def recommend_route(request: RecommendRequest, http: Request, session: Session =
     # fails. `limit` then tells the browser it was a limit, not a fault.
     gate = Gate(allowance_for(http, user_id, session, settings))
     ai_model, rerank_model, embed_query = gate.model(ai_model), gate.model(rerank_model), gate.embedder(embed_query)
-    if engine_for(request) == "ai" and (fresh := recommend_new(session, request, config)) is not None:
+    if engine_for(request) == "ai" and (fresh := recommend_new(session, request, config, ai_model)) is not None:
         answer = fresh if fresh.pop("complete") else add_to_new(
             session, fresh, recommend_ai(session, rest_of(request, fresh), ai_model, config, embed_query=embed_query, rerank_model=rerank_model), request.result_count)
     elif engine_for(request) == "ai":

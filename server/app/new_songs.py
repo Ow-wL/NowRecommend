@@ -6,9 +6,12 @@ what came out when and by whom, and nothing about how it sounds. So:
 
 - A request for new songs and nothing else gets songs an admin has listened to ("ready"), then, newest first, unheard ones by
   artists with earlier releases that Apple's store lists.
-- A request with a mood gets only listened songs carrying every tag asked for; the AI fills the rest as before.
-- "요즘 유행하는 노래" asks what is popular, which this data does not say: it stays with the AI, and so does a sentence with
-  words left over that nothing here understood ("최신 댄스곡").
+- A request with a mood gets listened songs carrying every tag asked for, then (2026-12-06) the songs a model picks from the
+  recent list by what it knows of each artist, said to be its guess. Before, the AI filled the rest with the songs it knows,
+  from 2024 ("최신 노래 중에 신나는 노래" got aespa's Supernova). So does a sentence with words nothing here read ("최신
+  댄스곡", "정승환 최신곡"): the model reads them, and an artist the sentence names keeps the list to that artist.
+- An exclusion needs someone to have listened ("보컬 없는 신곡"): only listened songs, and the AI fills the rest as before.
+- "요즘 유행하는 노래" asks what is popular, which this data does not say: it stays with the AI.
 """
 import re
 from datetime import date, datetime, timedelta
@@ -20,6 +23,7 @@ from sqlalchemy.orm import Session
 from .ai_items import COLOR, EMOJI, ai_item_id, find_existing
 from .budget import KST
 from .catalog import catalog_version, public_item, reviewed_items
+from .llm.client import JsonModel
 from .llm.free import pick_key
 from .models import Item, NewSong
 from .parsing.rules import parse_rules
@@ -30,6 +34,15 @@ from .song_store import FOUND, SongStore
 from .vocab import get_vocab
 
 READY_DAYS, UNHEARD_DAYS = 365, 120
+CANDIDATES = 40  # what the model chooses from: about 2,500 words, and its answer is a few ids
+GUESS_SYSTEM = """너는 한국 음악 추천을 돕는다. candidates는 최근 나온 한국 곡이고, 너는 이 곡들을 거의 모른다.
+request에 맞을 만한 곡의 id만 고른다.
+- 곡을 모르면 가수의 평소 음악(장르, 보컬, 템포, 분위기)으로 판단한다. 가수를 잘 모르거나 맞는지 확신이 없으면 고르지 않는다.
+- request가 특정 가수를 말하면 그 가수의 곡만 고른다. 그 가수의 곡이 없으면 아무것도 고르지 않는다.
+- request의 장르나 분위기와 다른 곡으로 수를 채우지 않는다. 맞는 곡이 적으면 적게, 없으면 빈 배열을 낸다.
+- 많아야 count개를, 잘 맞을 것 같은 순서로 낸다. reason에는 그 가수의 어떤 점 때문에 맞을 것 같은지 한 문장을 쓴다."""
+GUESS_SCHEMA = {"type": "object", "properties": {"picks": {"type": "array", "items": {"type": "object", "properties": {"id": {"type": "integer"}, "reason": {"type": "string"}},
+                                                                                         "required": ["id", "reason"]}}}, "required": ["picks"]}
 NEW = re.compile(r"최신|신곡|신보|새로\s*나온|갓\s*나온|(?:최근|요즘|요새|이번\s*(?:주|달)|올해)에?\s*(?:새로\s*)?(?:나온|발매된|발표된)")
 NOT_NEW = re.compile(r"(?:최신|신곡|신보|새로\s*나온)\S*\s*(?:노래|곡|음악)?\S*\s*(?:말고|빼|제외|아닌|싫)")
 FOREIGN = re.compile(r"팝송|해외|외국|일본|제이팝|j-?pop|중국|빌보드|미국|영국|유럽|라틴", re.IGNORECASE)
@@ -74,12 +87,22 @@ def today_kst() -> date:
     return datetime.now(KST).date()
 
 
-def find_new(session: Session, request: RecommendRequest, wanted: int, store: SongStore | None = None, today: date | None = None) -> list[NewSong]:
+def named_artists(text: str, artists: list[str]) -> set[str]:
+    """Artists of the list the sentence names, as pick keys: "정승환 최신곡". Two letters at least, so a short name is not
+    found inside an ordinary word."""
+    said = pick_key(text)
+    return {key for key in map(pick_key, artists) if len(key) >= 2 and key in said}
+
+
+def find_new(session: Session, request: RecommendRequest, wanted: int, store: SongStore | None = None, today: date | None = None,
+             model: JsonModel | None = None, guessed: set[str] | None = None) -> list[NewSong]:
+    """`model`: chooses among recent songs for a request the rules alone cannot answer (`guessed` gets their ids)."""
     today = today or today_kst()
     tags, excluded = set(request.conditions.tags), request.conditions.excluded
     blocked = set(get_vocab().music.blocked(excluded)) if excluded else set()
-    plain = not tags and not excluded
-    if not understood(request.raw):
+    read = understood(request.raw)
+    plain = read and not tags and not excluded
+    if not read and (excluded or model is None):
         return []
     query = select(NewSong).where(NewSong.state != "skip", NewSong.released <= today).order_by(NewSong.released.desc(), NewSong.id)
     if named := since_when(request.raw, today):
@@ -89,7 +112,7 @@ def find_new(session: Session, request: RecommendRequest, wanted: int, store: So
     if request.years and request.years.end:
         query = query.where(NewSong.released <= date(request.years.end, 12, 31))
     ready = session.scalars(query.where(NewSong.state == "ready", NewSong.released >= today - timedelta(days=READY_DAYS))).all()
-    ready = [s for s in ready if tags <= set(s.tags) and not blocked & set(s.tags)]
+    ready = [s for s in ready if read and tags <= set(s.tags) and not blocked & set(s.tags)]
     if "보컬" in excluded:  # only a song someone heard to be instrumental, not one where nobody ticked "보컬"
         ready = [s for s in ready if "연주곡" in s.tags]
     unwanted = {*request.seenIds, *request.excludedIds, *request.profile.disliked}
@@ -98,8 +121,8 @@ def find_new(session: Session, request: RecommendRequest, wanted: int, store: So
     chosen: list[NewSong] = []
     artists: set[str] = set()
 
-    def usable(song: NewSong) -> bool:
-        if pick_key(song.artist) in artists or {pick_key(song.title), pick_key(song.title, song.artist)} & typed:
+    def usable(song: NewSong, repeat: bool = False) -> bool:
+        if (pick_key(song.artist) in artists and not repeat) or {pick_key(song.title), pick_key(song.title, song.artist)} & typed:
             return False
         row = find_existing(session, "music", song.title, song.artist)
         return not {ai_item_id("music", song.title, song.artist), *([row.id] if row else [])} & unwanted
@@ -121,7 +144,39 @@ def find_new(session: Session, request: RecommendRequest, wanted: int, store: So
         for song, status in zip(candidates, listed, strict=True):
             if status == FOUND and len(chosen) < wanted:
                 add(song)
+    if not plain and not excluded and model is not None and len(chosen) < wanted:
+        for song in _guess(session, request, query, today, wanted - len(chosen), store, model, usable, chosen):
+            add(song)
+            if guessed is not None:
+                guessed.add(song.id)
     return chosen
+
+
+def _guess(session: Session, request: RecommendRequest, query, today: date, wanted: int, store: SongStore | None, model: JsonModel,
+           usable, chosen: list[NewSong]) -> list[NewSong]:
+    """The model's choice among recent songs: listened ones it was not given yet, and unheard ones by artists with earlier
+    releases. A song nobody listened to goes out only once the store lists it. An artist the sentence names keeps the list
+    to that artist, from the last year; otherwise one song per artist from the last 120 days."""
+    taken = {s.id for s in chosen}
+    rows = [s for s in session.scalars(query.where(NewSong.released >= today - timedelta(days=READY_DAYS)).limit(600)).all()
+            if s.id not in taken and (s.state == "ready" or s.established or s.source == "own")]
+    named = named_artists(request.raw, list({s.artist for s in rows}))
+    if named:
+        rows = [s for s in rows if pick_key(s.artist) in named]
+    else:
+        rows, seen = [s for s in rows if s.released >= today - timedelta(days=UNHEARD_DAYS)], set()
+        rows = [s for s in rows if not (pick_key(s.artist) in seen or seen.add(pick_key(s.artist)))]
+    rows = [s for s in rows if usable(s, repeat=bool(named))][:CANDIDATES]
+    if not rows:
+        return []
+    payload = {"request": request.raw, "conditions": list(request.conditions.tags), "count": wanted,
+               "candidates": [{"id": n, "title": s.title, "artist": s.artist, "released": s.released.isoformat()} for n, s in enumerate(rows)]}
+    answer = model.generate_json(GUESS_SYSTEM, payload, GUESS_SCHEMA)
+    ids = [p.get("id") for p in answer.get("picks") or [] if isinstance(p, dict)]
+    picked = [rows[i] for i in dict.fromkeys(ids) if isinstance(i, int) and 0 <= i < len(rows)][:2 * wanted]
+    unheard = [s for s in picked if s.state != "ready" and s.source != "own"]
+    listed = dict(zip([s.id for s in unheard], store.check([(s.title, s.artist) for s in unheard]), strict=True)) if store and unheard else {}
+    return [s for s in picked if s.id not in listed and (s.state == "ready" or s.source == "own") or listed.get(s.id) == FOUND][:wanted]
 
 
 def keep_items(session: Session, songs: list[NewSong]) -> list[Item]:
@@ -153,7 +208,7 @@ def _rows(session: Session, songs: list[NewSong]) -> list[Item]:
     return rows
 
 
-def results_for(session: Session, request: RecommendRequest, songs: list[NewSong]) -> list[dict]:
+def results_for(session: Session, request: RecommendRequest, songs: list[NewSong], guessed: set[str] = frozenset()) -> list[dict]:
     out, taste = [], set(request.profile.tags)
     for song, row in zip(songs, keep_items(session, songs), strict=True):
         shared, asked = [t for t in song.tags if t in taste], [t for t in request.conditions.tags if t in song.tags]
@@ -166,8 +221,11 @@ def results_for(session: Session, request: RecommendRequest, songs: list[NewSong
             taste_reason = NO_TASTE_REASON
         # A listened song shows what the admin heard, also when its row was an AI's guess before.
         item = {**public_item(row), **({"tags": list(song.tags)} if song.state == "ready" else {}), "released": song.released.isoformat()}
-        out.append({"item": item, "tasteReason": taste_reason,
-                    "contextReason": f"{when} · {', '.join(asked[:2])}에 맞아요" if asked else when})
+        if song.id in guessed and song.state != "ready":  # nobody has listened: what the model thinks of the artist
+            context = f"{when} · 아직 들어 보지 않은 곡이라, 요청에 맞는지는 가수의 평소 곡으로 AI가 짐작했어요"
+        else:
+            context = f"{when} · {', '.join(asked[:2])}에 맞아요" if asked else when
+        out.append({"item": item, "tasteReason": taste_reason, "contextReason": context})
     return out
 
 

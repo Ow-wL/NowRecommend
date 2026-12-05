@@ -230,6 +230,21 @@ def test_the_song_a_request_is_like_is_not_recommended_back(catalog):
     assert "reference=1" in answer["meta"]["issues"] and "reference_artist=1" in answer["meta"]["issues"]
 
 
+@pytest.mark.parametrize("text, names", [
+    ("정승환 노래 추천해줘", ["너였다면", "눈사람", "이 바보야"]),
+    ("정승환 노래 중에 카페 분위기에 맞는 곡", ["너였다면", "눈사람", "이 바보야"]),
+    ("정승환 같은 노래 추천해줘", ["너였다면", "다른 곡"]),
+    ("정승환이랑 비슷한 가수 노래", ["너였다면", "다른 곡"]),
+])
+def test_songs_of_a_named_artist_are_what_is_asked_for(catalog, text, names):
+    """2026-12-06: the model named 정승환 as the reference, and four of its five 정승환 songs were cut."""
+    model = FakeModel({"reference": {"name": "", "detail": "정승환", "sound": "발라드"},
+                       "picks": [pick("너였다면", "정승환"), pick("눈사람", "정승환"), pick("이 바보야", "정승환"), pick("다른 곡", "다른 가수")]})
+    with client_for(catalog, model) as client:
+        answer = client.post("/api/recommend", json={"category": "music", "raw": text, "count": 3}).json()
+    assert [r["item"]["name"] for r in answer["results"]] == names
+
+
 @needs_db
 def test_a_spare_replaces_a_pick_that_turns_out_already_seen(catalog):
     seen = ai_item_id("music", "본 곡", "가수 가")
