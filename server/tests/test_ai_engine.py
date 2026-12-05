@@ -235,6 +235,7 @@ def test_the_song_a_request_is_like_is_not_recommended_back(catalog):
     ("정승환 노래 중에 카페 분위기에 맞는 곡", ["너였다면", "눈사람", "이 바보야"]),
     ("정승환 같은 노래 추천해줘", ["너였다면", "다른 곡"]),
     ("정승환이랑 비슷한 가수 노래", ["너였다면", "다른 곡"]),
+    ("정승환 노래 중에 아까 그 곡과 비슷한 분위기", ["너였다면", "눈사람", "이 바보야"]),
 ])
 def test_songs_of_a_named_artist_are_what_is_asked_for(catalog, text, names):
     """2026-12-06: the model named 정승환 as the reference, and four of its five 정승환 songs were cut."""

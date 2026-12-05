@@ -13,6 +13,7 @@ what came out when and by whom, and nothing about how it sounds. So:
 - An exclusion needs someone to have listened ("보컬 없는 신곡"): only listened songs, and the AI fills the rest as before.
 - "요즘 유행하는 노래" asks what is popular, which this data does not say: it stays with the AI.
 """
+import logging
 import re
 from datetime import date, datetime, timedelta
 
@@ -30,8 +31,11 @@ from .parsing.rules import parse_rules
 from .parsing.service import uncovered_words
 from .retrieval.reasons import NO_TASTE_REASON
 from .schemas import RecommendRequest
+from .similar import ORDINARY
 from .song_store import FOUND, SongStore
 from .vocab import get_vocab
+
+log = logging.getLogger(__name__)
 
 READY_DAYS, UNHEARD_DAYS = 365, 120
 CANDIDATES = 40  # what the model chooses from: about 2,500 words, and its answer is a few ids
@@ -91,7 +95,7 @@ def named_artists(text: str, artists: list[str]) -> set[str]:
     """Artists of the list the sentence names, as pick keys: "정승환 최신곡". Two letters at least, so a short name is not
     found inside an ordinary word."""
     said = pick_key(text)
-    return {key for key in map(pick_key, artists) if len(key) >= 2 and key in said}
+    return {key for name, key in ((a, pick_key(a)) for a in artists) if len(key) >= 2 and key in said and name.strip() not in ORDINARY}
 
 
 def find_new(session: Session, request: RecommendRequest, wanted: int, store: SongStore | None = None, today: date | None = None,
@@ -145,7 +149,13 @@ def find_new(session: Session, request: RecommendRequest, wanted: int, store: So
             if status == FOUND and len(chosen) < wanted:
                 add(song)
     if not plain and not excluded and model is not None and len(chosen) < wanted:
-        for song in _guess(session, request, query, today, wanted - len(chosen), store, model, usable, chosen):
+        try:
+            more = _guess(session, request, query, today, wanted - len(chosen), store, model, usable, chosen)
+        except Exception:  # noqa: BLE001 - a model that fails or a day's allowance spent keeps the listened songs found
+            session.rollback()
+            log.exception("new songs: the model could not choose")
+            more = []
+        for song in more:
             add(song)
             if guessed is not None:
                 guessed.add(song.id)
@@ -158,25 +168,36 @@ def _guess(session: Session, request: RecommendRequest, query, today: date, want
     releases. A song nobody listened to goes out only once the store lists it. An artist the sentence names keeps the list
     to that artist, from the last year; otherwise one song per artist from the last 120 days."""
     taken = {s.id for s in chosen}
-    rows = [s for s in session.scalars(query.where(NewSong.released >= today - timedelta(days=READY_DAYS)).limit(600)).all()
-            if s.id not in taken and (s.state == "ready" or s.established or s.source == "own")]
+    rows = [s for s in session.scalars(query.where(NewSong.released >= today - timedelta(days=READY_DAYS))).all()
+            if s.id not in taken and (s.state == "ready" or s.established)]
     named = named_artists(request.raw, list({s.artist for s in rows}))
     if named:
         rows = [s for s in rows if pick_key(s.artist) in named]
     else:
-        rows, seen = [s for s in rows if s.released >= today - timedelta(days=UNHEARD_DAYS)], set()
-        rows = [s for s in rows if not (pick_key(s.artist) in seen or seen.add(pick_key(s.artist)))]
-    rows = [s for s in rows if usable(s, repeat=bool(named))][:CANDIDATES]
+        rows = [s for s in rows if s.released >= today - timedelta(days=UNHEARD_DAYS)]
+    # Listened songs first, then the newest; one song per artist unless the sentence names it. `usable` reads the database,
+    # so it is asked only until there are enough.
+    rows.sort(key=lambda s: (s.state != "ready", -s.released.toordinal()))
+    candidates: list[NewSong] = []
+    artists: set[str] = set()
+    for song in rows:
+        if len(candidates) >= CANDIDATES:
+            break
+        if (named or pick_key(song.artist) not in artists) and usable(song, repeat=bool(named)):
+            candidates.append(song)
+            artists.add(pick_key(song.artist))
+    rows = candidates
     if not rows:
         return []
     payload = {"request": request.raw, "conditions": list(request.conditions.tags), "count": wanted,
                "candidates": [{"id": n, "title": s.title, "artist": s.artist, "released": s.released.isoformat()} for n, s in enumerate(rows)]}
     answer = model.generate_json(GUESS_SYSTEM, payload, GUESS_SCHEMA)
-    ids = [p.get("id") for p in answer.get("picks") or [] if isinstance(p, dict)]
-    picked = [rows[i] for i in dict.fromkeys(ids) if isinstance(i, int) and 0 <= i < len(rows)][:2 * wanted]
-    unheard = [s for s in picked if s.state != "ready" and s.source != "own"]
+    picks = answer.get("picks") if isinstance(answer, dict) else None
+    ids = [p.get("id") for p in picks if isinstance(p, dict)] if isinstance(picks, list) else []
+    picked = [rows[i] for i in dict.fromkeys(i for i in ids if type(i) is int and 0 <= i < len(rows))][:2 * wanted]
+    unheard = [s for s in picked if s.state != "ready"]
     listed = dict(zip([s.id for s in unheard], store.check([(s.title, s.artist) for s in unheard]), strict=True)) if store and unheard else {}
-    return [s for s in picked if s.id not in listed and (s.state == "ready" or s.source == "own") or listed.get(s.id) == FOUND][:wanted]
+    return [s for s in picked if s.state == "ready" or listed.get(s.id) == FOUND][:wanted]
 
 
 def keep_items(session: Session, songs: list[NewSong]) -> list[Item]:
