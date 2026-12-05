@@ -170,6 +170,17 @@ def test_an_artist_the_sentence_names_keeps_the_choice_to_that_artist(songs):
     assert find_new(songs, ask("최신 댄스곡"), 5, Listed(), model=Guess([])) == []  # nothing fits: the AI answers
 
 
+def test_the_guess_keeps_listened_songs_when_the_model_fails_and_unheard_ones_need_the_store(songs):
+    songs.add_all([song(1, state="ready", tags=["활기참"]), song(2, days=2), song(3, days=3, artist="노을")])
+    songs.commit()
+    lively = ask("노을 질 때 듣는 신나는 최신곡", conditions={"tags": ["활기참"], "excluded": []})
+    assert [s.title for s in find_new(songs, lively, 5, Listed(), model=FakeModel(TimeoutError()))] == ["신곡1"]
+    assert [s.title for s in find_new(songs, lively, 5, Listed(), model=FakeModel({"picks": [{"id": True}, {"id": [1]}, "x"]}))] == ["신곡1"]
+    model = Guess(["신곡2", "신곡3"])
+    assert [s.title for s in find_new(songs, lively, 5, None, model=model)] == ["신곡1"]  # nobody confirmed them
+    assert {c["title"] for c in model.payloads[0]["candidates"]} == {"신곡2", "신곡3"}  # 노을 is a word here, not the artist
+
+
 def test_an_admin_says_how_a_song_sounds_and_only_an_admin(songs):
     songs.add(song(1))
     admin = User(email="op@example.com", password_hash="x", name="운영자", is_admin=True)

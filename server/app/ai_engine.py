@@ -189,7 +189,10 @@ def recommend_new(session: Session, request: RecommendRequest, config: PipelineC
             params={"engine": "new", "count": request.result_count, "guessed": len(guessed)}, candidate_ids=[], candidate_scores={}, result_ids=[r["item"]["id"] for r in results],
             mode="retrieval_only", latency_ms=round((time.perf_counter() - started) * 1000), error=None,
         ))
-    return {"complete": complete, "results": results, "meta": meta_for(session, results, str(request_id))}
+    meta = meta_for(session, results, str(request_id))
+    if guessed:
+        meta |= {"ai": "used", "guessed": len(guessed)}
+    return {"complete": complete, "results": results, "meta": meta}
 
 
 def recommend_ai(session: Session, request: RecommendRequest, model: JsonModel | None, config: PipelineConfig = PipelineConfig(),
