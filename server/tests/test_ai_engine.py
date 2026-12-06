@@ -335,3 +335,20 @@ def test_a_mood_names_no_artist_to_the_model(catalog, monkeypatch):
         answer = client.post("/api/recommend", json={"category": "music", "raw": "정승환 같은 발라드 추천해줘", "count": 2}).json()
     assert "artist" not in model.payloads[0]
     assert [r["item"]["name"] for r in answer["results"]] == ["너였다면", "다른 곡"]
+
+
+def test_the_artists_known_songs_answer_when_the_model_gives_none_of_theirs(catalog, monkeypatch):
+    """GPT review: with none of the artist's songs left (or the model failing), the catalog's answer ignored the artist."""
+    from app import similar
+    monkeypatch.setattr(similar, "known_artists", lambda session: frozenset({"정승환"}))
+    first = FakeModel({"reference": {"name": "", "detail": "", "sound": ""}, "picks": [pick("너였다면", "정승환"), pick("눈사람", "정승환")]})
+    with client_for(catalog, first) as client:
+        client.post("/api/recommend", json={"category": "music", "raw": "정승환 노래 추천해줘", "count": 2})
+    others = FakeModel({"reference": {"name": "", "detail": "", "sound": ""}, "picks": [pick("사랑은 늘 도망가", "임영웅")]})
+    with client_for(catalog, others) as client:
+        answer = client.post("/api/recommend", json={"category": "music", "raw": "정승환 노래 추천해줘", "count": 3}).json()
+    assert sorted(r["item"]["name"] for r in answer["results"]) == ["너였다면", "눈사람"]
+    assert "artist_fill=2" in answer["meta"]["issues"]
+    with client_for(catalog, FakeModel(RuntimeError("model down"))) as client:
+        answer = client.post("/api/recommend", json={"category": "music", "raw": "정승환 노래 추천해줘", "count": 3}).json()
+    assert sorted(r["item"]["name"] for r in answer["results"]) == ["너였다면", "눈사람"]

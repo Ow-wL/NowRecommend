@@ -13,7 +13,7 @@ from collections.abc import Callable, Collection, Mapping
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from .ai_items import is_ai_pick, item_label, labels_for, persist_picks
@@ -150,7 +150,14 @@ def ask_model(session: Session, request: RecommendRequest, model: JsonModel) -> 
     dishes = {r.name: {*r.tags, *r.ingredients} for r in reviewed_items(session) if r.category == "food"} if category == "food" else None
     overused = overused_songs(session) if category == "music" else set()
     artist = artist_request(session, request.raw) if category == "music" else ""
-    validation = ask_picks(request, model, liked, disliked, avoid, wanted, dishes, song_store(), overused, artist)
+    try:
+        validation = ask_picks(request, model, liked, disliked, avoid, wanted, dishes, song_store(), overused, artist)
+    except Exception:
+        if not artist:
+            raise
+        # The catalog's answer knows nothing of the artist (GPT review): their songs the service knows answer instead.
+        log.warning("ai engine failed on an artist request; answering from their known songs", exc_info=True)
+        validation = FreeValidation([], Counter({"model_failed": 1}))
     # A pick that resolved to an item the client already saw or excluded (same song, different spelling) is dropped too,
     # and a spare takes its place (2026-11-24: before, the answer simply came back one short).
     blocked = {*request.seenIds, *request.excludedIds, *profile.disliked, *(r.id for r in pinned_rows)}
@@ -167,6 +174,20 @@ def ask_model(session: Session, request: RecommendRequest, model: JsonModel) -> 
                 seen_ids.add(row.id)
                 unique.append((row, pick))
         queue, spares = spares[:wanted - len(unique)], spares[wanted - len(unique):]
+    if artist and len(unique) < wanted and not request.years and not request.conditions.excluded:
+        # Too few of the artist's songs passed (or none, and the catalog's answer would ignore the artist, GPT review):
+        # their other songs the service already knows fill in, never someone else's.
+        taken = {*blocked, *seen_ids}
+        rows = session.scalars(select(Item).where(Item.category == "music", Item.hidden_at.is_(None), Item.artist.is_not(None))
+                               .where(func.lower(Item.artist) == artist.casefold()).order_by(Item.id)).all()
+        for row in rows:
+            if len(unique) >= wanted:
+                break
+            if row.id in taken or pick_key(row.artist or "") != pick_key(artist) or pick_key(row.name, row.artist or "") in skipped or item_label(row).lower() in hidden_labels:
+                continue
+            taken.add(row.id)
+            unique.append((row, FreePick(row.name, row.artist or "", "요청한 가수의 곡이에요", f"{row.artist}의 곡을 찾으셔서 골랐어요", "high", list(row.tags)[:6])))
+            validation.issues["artist_fill"] += 1
     return AiAnswer([*pinned_rows, *(r for r, _ in unique)], {r.id: p for r, p in unique}, validation)
 
 
