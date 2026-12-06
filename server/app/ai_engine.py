@@ -27,7 +27,7 @@ from .parsing.rules import situation_text
 from .recommend import PipelineConfig, recommend
 from .retrieval.reasons import NO_TASTE_REASON
 from .schemas import RecommendRequest
-from .similar import asks_for_artist
+from .similar import artist_request, asks_for_artist
 from .song_store import MISSING, ORDER, UNKNOWN, SongStore, song_store
 from .vocab import get_vocab
 
@@ -74,10 +74,11 @@ def overused_songs(session: Session, category: str = "music", now: datetime | No
 
 
 def ask_picks(request: RecommendRequest, model: JsonModel, liked: list[str], disliked: list[str], avoid: list[str], wanted: int,
-              dishes: Mapping[str, Collection[str]] | None, store: SongStore | None = None, overused: Collection[str] = ()) -> FreeValidation:
+              dishes: Mapping[str, Collection[str]] | None, store: SongStore | None = None, overused: Collection[str] = (), artist: str = "") -> FreeValidation:
     """The model's answer after the server's checks, with no database: what production sends is what the evaluation measures.
     `store` (music): songs Apple's store lists go first, so a spare replaces one it does not list. `overused` (pick keys,
-    overused_songs): within the same store standing, these go after the others."""
+    overused_songs): within the same store standing, these go after the others. `artist` (music, similar.artist_request): the
+    request asks for this artist's songs, as the server read it; the model is told, and only that artist's songs stay."""
     category, conditions, profile = request.category, request.conditions, request.profile
     vocab = get_vocab().for_category(category)
     # Checks drop picks after the model answers, so it is asked for a few spare ones; only `wanted` go out.
@@ -92,12 +93,19 @@ def ask_picks(request: RecommendRequest, model: JsonModel, liked: list[str], dis
                             profile.notes, disliked, [*avoid[-60:], *profile.customNames], asked, [*vocab.conditionTags, *vocab.extraTags],
                             base_dishes=list(dishes) if dishes else None, ingredient_words=vocab.excludableIngredients if food else None,
                             release_years={"from": years[0], "to": years[1]} if years else None)
+    if artist and not food:
+        payload["artist"] = artist
     raw, reference = recommend_free(model, category, payload)
     # "정승환 노래 추천해줘": the model names the artist as the reference, and those are the songs asked for (2026-12-06: four
     # of five 정승환 songs were cut as the reference artist's, and other songs filled the gaps).
-    artist = ""
-    if not food and reference and not reference[0] and asks_for_artist(request.raw, reference[1]):
+    # The server reads the name first (similar.artist_request, 2026-12-06): the model left the reference empty for a plain
+    # "정승환 노래 추천해줘." and other singers came back. A name it does not know is still taken from the model's reference.
+    if not food and artist:
+        artist, reference = pick_key(artist), None
+    elif not food and reference and not reference[0] and asks_for_artist(request.raw, reference[1]):
         artist, reference = pick_key(reference[1]), None
+    else:
+        artist = ""
     validation = validate_free(raw, wanted, [*avoid, *disliked, *liked, *profile.customNames], [*vocab.conditionTags, *vocab.extraTags],
                                detail_required=not food, excluded_values=vocab.blocked(conditions.excluded) if conditions.excluded else None, years=years,
                                dishes=dishes, rank=None if food else _ranker(store, set(overused)), reference=None if food else reference, artist=artist)
@@ -141,7 +149,8 @@ def ask_model(session: Session, request: RecommendRequest, model: JsonModel) -> 
                                 *(item_label(r) for r in hidden[:60])]))
     dishes = {r.name: {*r.tags, *r.ingredients} for r in reviewed_items(session) if r.category == "food"} if category == "food" else None
     overused = overused_songs(session) if category == "music" else set()
-    validation = ask_picks(request, model, liked, disliked, avoid, wanted, dishes, song_store(), overused)
+    artist = artist_request(session, request.raw) if category == "music" else ""
+    validation = ask_picks(request, model, liked, disliked, avoid, wanted, dishes, song_store(), overused, artist)
     # A pick that resolved to an item the client already saw or excluded (same song, different spelling) is dropped too,
     # and a spare takes its place (2026-11-24: before, the answer simply came back one short).
     blocked = {*request.seenIds, *request.excludedIds, *profile.disliked, *(r.id for r in pinned_rows)}
