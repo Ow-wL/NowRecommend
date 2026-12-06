@@ -311,3 +311,27 @@ def test_a_store_title_is_shown_but_the_song_keeps_its_id(catalog, monkeypatch):
     assert first["results"][0]["item"]["name"] == "혜화동"
     assert first["results"][0]["item"]["id"] == ai_item_id("music", "혜화동 (또는 로터리)", "동물원")
     assert [r["item"]["name"] for r in again["results"]] == ["다른 곡"]
+
+
+@pytest.mark.parametrize("text", ["정승환 노래 추천해줘.", "정승환 노래 추천해줘", "비 오는 날 듣기 좋은 정승환 발라드"])
+def test_the_server_reads_the_artist_when_the_model_does_not(catalog, monkeypatch, text):
+    """2026-12-06 again: for "정승환 노래 추천해줘." the model left the reference empty, and 임영웅 and 김민석 came back. The
+    server reads the name itself, tells the model, and keeps only that artist's songs."""
+    from app import similar
+    monkeypatch.setattr(similar, "known_artists", lambda session: frozenset({"정승환", "임영웅"}))
+    model = FakeModel({"reference": {"name": "", "detail": "", "sound": ""},
+                       "picks": [pick("사랑은 늘 도망가", "임영웅"), pick("너였다면", "정승환"), pick("눈사람", "정승환"), pick("이 바보야", "정승환")]})
+    with client_for(catalog, model) as client:
+        answer = client.post("/api/recommend", json={"category": "music", "raw": text, "count": 3}).json()
+    assert [r["item"]["name"] for r in answer["results"]] == ["너였다면", "눈사람", "이 바보야"]
+    assert model.payloads[0]["artist"] == "정승환"
+
+
+def test_a_mood_names_no_artist_to_the_model(catalog, monkeypatch):
+    from app import similar
+    monkeypatch.setattr(similar, "known_artists", lambda session: frozenset({"정승환"}))
+    model = FakeModel({"reference": {"name": "", "detail": "", "sound": ""}, "picks": [pick("너였다면", "정승환"), pick("다른 곡", "다른 가수")]})
+    with client_for(catalog, model) as client:
+        answer = client.post("/api/recommend", json={"category": "music", "raw": "정승환 같은 발라드 추천해줘", "count": 2}).json()
+    assert "artist" not in model.payloads[0]
+    assert [r["item"]["name"] for r in answer["results"]] == ["너였다면", "다른 곡"]

@@ -75,6 +75,39 @@ def asks_for_artist(text: str, artist: str) -> bool:
                 or re.match(r"\s*(?:의\s*)?(?:노래|곡|음악)?\s*(?:이?랑|와|과|하고)?\s*(?:비슷|닮은)", after))
 
 
+# What follows an artist's name when their own songs are asked for: "정승환 노래", "아이유의 신곡", "성시경 발라드 틀어줘".
+SONGS_OF = re.compile(r"\s*(?:의\s*)?(?:노래|곡|음악|신곡|최신곡|대표곡|히트곡|명곡|앨범|플리|플레이리스트|발라드)")
+
+
+def named_artist(text: str, artists: Iterable[str]) -> str:
+    """The artist whose songs the sentence asks for, found by the server (2026-12-06): "정승환 노래 추천해줘." went to other
+    singers because the model, asked only about songs to be like, left the reference empty. A known artist at the start of a
+    word, right before a word for songs, and no likeness after it ("정승환 노래 같은 곡" is about others). The longest name
+    wins ("아이유" inside "아이유와 친구들" is the shorter one). Empty when the sentence names nobody that way."""
+    folded = text.casefold()
+    found = ""
+    for a in artists:
+        if len(a) <= len(found) or a not in folded:
+            continue
+        for match in re.finditer(rf"(?<![0-9a-z가-힣]){re.escape(a)}(?![a-z0-9])", folded):
+            if SONGS_OF.match(folded, match.end()) and asks_for_artist(text[match.start():], text[match.start():match.end()]):
+                found = text[match.start():match.end()]
+                break
+    return found
+
+
+def artist_request(session: Session, text: str) -> str:
+    """`named_artist` with the service's artists. A failed read means no artist, never a failed request."""
+    if not text or wants_similar(text):
+        return ""
+    try:
+        return named_artist(text, known_artists(session))
+    except Exception:  # noqa: BLE001 - reading names must not cost the answer
+        session.rollback()
+        log.exception("artists could not be read; the model reads the artist")
+        return ""
+
+
 def similar_request(session: Session, text: str) -> bool:
     """`wants_similar` with the service's artists, which are read only for a sentence they could settle. A failed read means
     the fast model, never a failed request (GPT review)."""
