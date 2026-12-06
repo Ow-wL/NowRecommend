@@ -104,6 +104,11 @@ def named_artist(text: str, artists: Iterable[str]) -> str:
     return text[spans[0][0]:spans[0][1]] if len(names) == 1 else ""
 
 
+def leaves_out(text: str) -> bool:
+    """"정승환 노래 말고 다른 발라드": songs named only to be left out, so no one artist is what is asked for."""
+    return bool(re.search(r"(?:노래|곡|음악|발라드)\s*(?:은|는|을|를)?\s*(?:말고|빼고|제외|말구|대신)", text))
+
+
 def artist_request(session: Session, text: str) -> str:
     """`named_artist` with the service's artists. A failed read means no artist, never a failed request."""
     if not text or wants_similar(text):
