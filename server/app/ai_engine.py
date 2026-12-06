@@ -27,7 +27,7 @@ from .parsing.rules import situation_text
 from .recommend import PipelineConfig, recommend
 from .retrieval.reasons import NO_TASTE_REASON
 from .schemas import RecommendRequest
-from .similar import artist_request, asks_for_artist
+from .similar import artist_request, asks_for_artist, leaves_out
 from .song_store import MISSING, ORDER, UNKNOWN, SongStore, song_store
 from .vocab import get_vocab
 
@@ -102,7 +102,7 @@ def ask_picks(request: RecommendRequest, model: JsonModel, liked: list[str], dis
     # "정승환 노래 추천해줘." and other singers came back. A name it does not know is still taken from the model's reference.
     if not food and artist:
         artist, reference = pick_key(artist), None
-    elif not food and reference and not reference[0] and asks_for_artist(request.raw, reference[1]):
+    elif not food and reference and not reference[0] and asks_for_artist(request.raw, reference[1]) and not leaves_out(request.raw):
         artist, reference = pick_key(reference[1]), None
     else:
         artist = ""
@@ -130,7 +130,7 @@ def _ranker(store: SongStore | None, overused: set[str]) -> Callable[[list[FreeP
     return rank
 
 
-def ask_model(session: Session, request: RecommendRequest, model: JsonModel) -> AiAnswer:
+def ask_model(session: Session, request: RecommendRequest, model: JsonModel, artist: str = "") -> AiAnswer:
     category, profile = request.category, request.profile
     # Hidden by an admin (2026-11-26): not even when the browser pins it.
     pinned_rows = session.scalars(select(Item).where(Item.id.in_(request.pinnedIds), Item.category == category, Item.hidden_at.is_(None))).all() if request.pinnedIds else []
@@ -149,7 +149,6 @@ def ask_model(session: Session, request: RecommendRequest, model: JsonModel) -> 
                                 *(item_label(r) for r in hidden[:60])]))
     dishes = {r.name: {*r.tags, *r.ingredients} for r in reviewed_items(session) if r.category == "food"} if category == "food" else None
     overused = overused_songs(session) if category == "music" else set()
-    artist = artist_request(session, request.raw) if category == "music" else ""
     try:
         validation = ask_picks(request, model, liked, disliked, avoid, wanted, dishes, song_store(), overused, artist)
     except Exception:
@@ -178,12 +177,14 @@ def ask_model(session: Session, request: RecommendRequest, model: JsonModel) -> 
         # Too few of the artist's songs passed (or none, and the catalog's answer would ignore the artist, GPT review):
         # their other songs the service already knows fill in, never someone else's.
         taken = {*blocked, *seen_ids}
-        rows = session.scalars(select(Item).where(Item.category == "music", Item.hidden_at.is_(None), Item.artist.is_not(None))
+        taken |= set(profile.selected)  # already in the person's taste, as the model is told to skip (GPT review)
+        own = {pick_key(*split_label(n)) for n in profile.customNames}
+        rows = session.scalars(select(Item).where(Item.category == "music", Item.hidden_at.is_(None), Item.status != "rejected", Item.artist.is_not(None))
                                .where(func.lower(Item.artist) == artist.casefold()).order_by(Item.id)).all()
         for row in rows:
             if len(unique) >= wanted:
                 break
-            if row.id in taken or pick_key(row.artist or "") != pick_key(artist) or pick_key(row.name, row.artist or "") in skipped or item_label(row).lower() in hidden_labels:
+            if row.id in taken or pick_key(row.name, row.artist or "") in own or pick_key(row.name) in own or pick_key(row.artist or "") != pick_key(artist) or pick_key(row.name, row.artist or "") in skipped or item_label(row).lower() in hidden_labels:
                 continue
             taken.add(row.id)
             unique.append((row, FreePick(row.name, row.artist or "", "요청한 가수의 곡이에요", f"{row.artist}의 곡을 찾으셔서 골랐어요", "high", list(row.tags)[:6])))
@@ -225,24 +226,37 @@ def recommend_new(session: Session, request: RecommendRequest, config: PipelineC
     return {"complete": complete, "results": results, "meta": meta}
 
 
+def _only_artist(answer: dict, artist: str) -> dict:
+    """The catalog's answer to a request for one artist's songs keeps only theirs, even if that leaves none (GPT review:
+    other singers came back when none of theirs were left)."""
+    if artist:
+        kept = [r for r in answer["results"] if pick_key(r["item"].get("subtitle") or "") == pick_key(artist)]
+        if len(kept) < len(answer["results"]):
+            answer["meta"]["issues"] = ",".join(filter(None, [answer["meta"].get("issues"), f"other_artist={len(answer['results']) - len(kept)}"]))
+        answer["results"] = kept
+        answer["meta"]["eligibleCount"] = len(kept)
+    return answer
+
+
 def recommend_ai(session: Session, request: RecommendRequest, model: JsonModel | None, config: PipelineConfig = PipelineConfig(),
                  fallback: Callable[..., dict] = recommend, **fallback_kwargs) -> dict:
     """AI picks, or the catalog pipeline's answer (with ai 'failed'/'off' and engine 'catalog') when the model is
     missing, errors out, or returns nothing usable."""
     started = time.perf_counter()
+    artist = artist_request(session, request.raw) if request.category == "music" else ""
     if model is None:
-        answer = fallback(session, request, config=config, **fallback_kwargs)
+        answer = _only_artist(fallback(session, request, config=config, **fallback_kwargs), artist)
         answer["meta"].update({"engine": "catalog", "engineWanted": "ai", "ai": "off"})
         return answer
     try:
-        result = ask_model(session, request, model)
+        result = ask_model(session, request, model, artist)
     except Exception as exc:  # Timeouts, 5xx, quota, bad JSON: the user still gets the catalog's answer.
         log.warning("ai engine failed: %s", exc)
-        answer = fallback(session, request, config=config, **fallback_kwargs)
+        answer = _only_artist(fallback(session, request, config=config, **fallback_kwargs), artist)
         answer["meta"].update({"engine": "catalog", "engineWanted": "ai", "ai": "failed", "aiError": type(exc).__name__})
         return answer
     if not result.rows:
-        answer = fallback(session, request, config=config, **fallback_kwargs)
+        answer = _only_artist(fallback(session, request, config=config, **fallback_kwargs), artist)
         answer["meta"].update({"engine": "catalog", "engineWanted": "ai", "ai": "failed", "aiError": result.validation.summary() if result.validation else "empty"})
         return answer
 
@@ -283,7 +297,8 @@ def recommend_ai(session: Session, request: RecommendRequest, model: JsonModel |
             "catalogVersion": catalog_version(public_item(r) for r in reviewed_items(session)),
             "requestId": str(request_id),
             "contextSimilarity": True,  # the model read the sentence itself
-            "ai": "used",
+            # Answered from the artist's known songs after the model failed (GPT review): not counted as the model's answer.
+            "ai": "failed" if result.validation and result.validation.issues.get("model_failed") else "used",
             "situational": bool(request.raw.strip() or request.conditions.tags),
             "issues": issues,
         },

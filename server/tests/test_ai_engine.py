@@ -352,3 +352,35 @@ def test_the_artists_known_songs_answer_when_the_model_gives_none_of_theirs(cata
     with client_for(catalog, FakeModel(RuntimeError("model down"))) as client:
         answer = client.post("/api/recommend", json={"category": "music", "raw": "정승환 노래 추천해줘", "count": 3}).json()
     assert sorted(r["item"]["name"] for r in answer["results"]) == ["너였다면", "눈사람"]
+
+
+def test_no_other_singer_stands_in_for_the_artist_asked_for(catalog, monkeypatch):
+    """GPT review: with none of the artist's songs anywhere, the catalog's answer brought other singers back. Now it keeps
+    only theirs, even if that is none; a failed model is not counted as the model's answer."""
+    from app import similar
+    monkeypatch.setattr(similar, "known_artists", lambda session: frozenset({"없는가수"}))
+    model = FakeModel({"reference": {"name": "", "detail": "", "sound": ""}, "picks": [pick("사랑은 늘 도망가", "임영웅")]})
+    with client_for(catalog, model) as client:
+        answer = client.post("/api/recommend", json={"category": "music", "raw": "없는가수 노래 추천해줘", "count": 3}).json()
+    assert answer["results"] == []
+    assert answer["meta"]["ai"] == "failed"
+
+
+def test_a_refused_artist_is_not_pinned_by_the_models_reference(catalog, monkeypatch):
+    from app import similar
+    monkeypatch.setattr(similar, "known_artists", lambda session: frozenset({"정승환"}))
+    model = FakeModel({"reference": {"name": "", "detail": "정승환", "sound": ""}, "picks": [pick("너였다면", "정승환"), pick("다른 곡", "다른 가수")]})
+    with client_for(catalog, model) as client:
+        answer = client.post("/api/recommend", json={"category": "music", "raw": "정승환 노래 말고 다른 발라드", "count": 2}).json()
+    assert "다른 곡" in [r["item"]["name"] for r in answer["results"]]
+
+
+def test_songs_answered_after_a_failed_model_say_the_model_failed(catalog, monkeypatch):
+    from app import similar
+    monkeypatch.setattr(similar, "known_artists", lambda session: frozenset({"정승환"}))
+    with client_for(catalog, FakeModel({"reference": {"name": "", "detail": "", "sound": ""}, "picks": [pick("너였다면", "정승환")]})) as client:
+        client.post("/api/recommend", json={"category": "music", "raw": "정승환 노래 추천해줘", "count": 1})
+    with client_for(catalog, FakeModel(RuntimeError("model down"))) as client:
+        answer = client.post("/api/recommend", json={"category": "music", "raw": "정승환 노래 추천해줘", "count": 2}).json()
+    assert [r["item"]["name"] for r in answer["results"]] == ["너였다면"]
+    assert answer["meta"]["ai"] == "failed" and "model_failed=1" in answer["meta"]["issues"]
