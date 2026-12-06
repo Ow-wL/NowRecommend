@@ -168,7 +168,8 @@ input[type=checkbox], input[type=radio] { accent-color: var(--accent); min-heigh
 .promise-form input { flex: 1; min-width: 0; min-height: 52px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--card); color: var(--text-primary); font-size: 17px; letter-spacing: -0.016em; }
 .promise-form input:focus-visible { outline: 2px solid var(--food-ink); outline-offset: 1px; }
 .promise-form .button { flex: none; min-height: 52px; padding: 0 22px; border-radius: 999px; font-size: 16px; }
-.promise-examples { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+.promise-examples-label { margin: 16px 0 0; color: var(--food-ink); font-size: 14px; font-weight: 700; text-align: center; }
+.promise-examples { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
 .promise-examples .chip { background: var(--card); color: var(--food-ink); font-weight: 600; }
 .doors-title { margin: 8px 0 14px; color: var(--text-muted); font-size: 15px; font-weight: 600; text-align: center; letter-spacing: -0.01em; }
 .doors-more .door { --art: clamp(96px, calc(100vh - 720px), 150px); gap: 18px; padding: clamp(20px, 2.4vw, 28px) clamp(14px, 2vw, 24px) 26px; }
@@ -956,6 +957,8 @@ main:has(.why[open]) .check-legend .when-open { display: inline; }
 .item-details { display: grid; gap: 14px; }
 .details-head { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: center; }
 .details-head .listen-links { display: grid; gap: 8px; }
+.copy-name-status { margin: 0; }
+.copy-name-status:empty { margin-top: -8px; }
 .details-why { padding: 16px 18px; background: var(--fill-1); border-radius: 16px; }
 .details-why h3 { margin: 0 0 8px; }
 .details-why h4 { margin: 14px 0 6px; font-size: 13px; font-weight: 500; color: var(--text-muted); }
@@ -1351,3 +1354,8 @@ main:has(.why[open]) .check-legend .when-open { display: inline; }
 .age-gate-pitch { margin: 4px 0 10px; padding: 12px 14px; border-radius: 14px; background: var(--food-soft); color: var(--text-primary); line-height: 1.55; font-size: 14.5px; }
 .type-friend-go { align-items: center; margin: 14px 0 18px; }
 .type-friend-go small { color: var(--text-muted); font-size: 13px; }
+/* What a share will send (components/ShareDialog.tsx, 2026-12-06): shown as it will read, before it goes. */
+.share-dialog { display: grid; gap: 14px; }
+.share-preview { margin: 0; padding: 14px 16px; background: var(--fill-1); border-radius: 14px; color: var(--text-primary); font: inherit; font-size: 15px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.share-full { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
+.share-full input { width: 18px; height: 18px; margin: 2px 0 0; flex-shrink: 0; accent-color: var(--text-primary); }

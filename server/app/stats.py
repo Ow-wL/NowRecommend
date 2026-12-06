@@ -24,7 +24,8 @@ SERVER_EVENTS = ("recommend:food", "recommend:music", "youtube", "signup", "veri
 # Where a visit came from (2026-11-30, src/source.ts): "from:<source>" once per tab session, "reached:<source>" when that
 # visit saw a first result. Only these names: a source not on the list is counted as "other" by the browser.
 SOURCES = ("kakao", "insta", "threads", "x", "everytime", "cafe", "community", "dev", "guide", "share", "search", "other")
-CLIENT_EVENTS = ("visit", "pair", "type:food", "type:music") + tuple(f"{kind}:{s}" for kind in ("from", "reached") for s in SOURCES)
+# Since 2026-12-06 (plans-feedback §3-2, §3-4): a menu's name copied, and results shared with or without the sentence.
+CLIENT_EVENTS = ("visit", "pair", "type:food", "type:music", "copy:menu", "share:picks", "share:full") + tuple(f"{kind}:{s}" for kind in ("from", "reached") for s in SOURCES)
 EVENTS = SERVER_EVENTS + CLIENT_EVENTS
 KEEP_DAYS = 400  # a little over a year, so last year's same month can be compared (retention.py removes older days)
 
