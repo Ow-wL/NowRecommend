@@ -68,7 +68,7 @@ export const MENU_SITUATIONS = [
 
 function menuPage(): LandingPage {
   const title = '오늘 뭐 먹지? 상황을 한 문장으로 말하면 메뉴 3개 | 지금 추천';
-  const description = '날씨, 기분, 같이 먹는 사람, 피하고 싶은 재료를 한 문장으로 적으면 AI가 메뉴 3개를 이유와 함께 골라 드려요. 가입 없이 바로 써 보세요.';
+  const description = '날씨, 기분, 같이 먹는 사람, 피하고 싶은 재료를 한 문장으로 적으면 AI가 메뉴 3개를 이유와 함께 골라 드려요. 적기 귀찮으면 예시를 한 번 눌러도 돼요. 가입 없이 바로 써 보세요.';
   const items = MENU_SITUATIONS.map(s => `<li><b>“${escape(s)}”</b></li>`).join('\n');
   const body = `<h1>오늘 뭐 먹지? 한 문장이면 끝</h1>
 <p>${escape(description)}</p>

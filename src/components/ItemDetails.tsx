@@ -8,6 +8,7 @@ import { checkText, conditionChecks, NO_TASTE_REASON, type Conditions, type Reco
 import { isAiPick } from '../knownItems';
 import { mapSearch, mediaFor, mediaOf, overseasLink, recipeSearch, songLink, youtubeSearch } from '../media';
 import { ItemArt } from './ItemArt';
+import { CopyName } from './CopyName';
 // Why this one comes first: the cards keep only one line, so this is where the rest of the reason and each condition's
 // check can be read. Where to go next follows, then what is known about the item; the catalog source stays folded.
 export function ItemDetails({item,reasons,conditions,onReport}: {item:Item;reasons?:Recommendation;conditions?:Conditions;onReport?:()=>void}) {
@@ -19,7 +20,7 @@ export function ItemDetails({item,reasons,conditions,onReport}: {item:Item;reaso
   return <div className="item-details">
     <div className="details-head"><ItemArt item={item} size="tile" />
       {item.category === 'music' ? <div className="listen-links">{song && fullPlayOn && <FullPlayButton item={item} link={song} />}{youtube && <YouTubeButton item={item} primary={!(song && fullPlayOn)} />}{song && <a className={`button ${fullPlayOn ? 'secondary' : 'primary'} compact`} href={song} target="_blank" rel="noopener noreferrer">Apple Music에서 듣기 (새 탭)</a>}<a className="button secondary compact" href={youtubeSearch(item)} target="_blank" rel="noopener noreferrer">YouTube에서 찾기 (새 탭)</a>{overseas && <><a className="button secondary compact" href={overseas} target="_blank" rel="noopener noreferrer">Apple Music 해외 스토어에서 보기 (새 탭)</a><p className="small muted">한국 계정에서 들을 수 있는지는 확인하지 못했어요.</p></>}</div>
-        : <div className="listen-links"><a className="button secondary compact" href={mapSearch(item)} target="_blank" rel="noopener noreferrer">네이버 지도에서 찾기 (새 탭)</a><a className="button secondary compact" href={recipeSearch(item)} target="_blank" rel="noopener noreferrer">만개의레시피에서 찾기 (새 탭)</a></div>}
+        : <div className="listen-links"><a className="button secondary compact" href={mapSearch(item)} target="_blank" rel="noopener noreferrer">네이버 지도에서 찾기 (새 탭)</a><a className="button secondary compact" href={recipeSearch(item)} target="_blank" rel="noopener noreferrer">만개의레시피에서 찾기 (새 탭)</a><CopyName name={item.name} /></div>}
     </div>
     {item.category === 'music' && song && fullPlayOn && <FullPlayPanel item={item} link={song} />}
     {youtube && <YouTubePanel item={item} />}
