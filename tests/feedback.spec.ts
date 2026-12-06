@@ -55,3 +55,19 @@ test('sharing shows what goes first and leaves the sentence out unless asked', a
   await expect(page.getByLabel('보낼 내용')).toContainText('지금 추천 · 비 오는 저녁, 혼자 맵지 않게');
   await expect(page.getByLabel('보낼 내용')).toContainText('조건:');
 });
+
+test('a chosen menu goes by its name alone, shown first, with nothing to tick', async ({ page }) => {
+  await captureClipboard(page);
+  await foodResults(page);
+  const first = page.locator('.result-grid .item-card').first();
+  const name = (await first.locator('h3').innerText()).trim();
+  await first.locator('.select-button').click();
+  await page.locator('.completion-panel').getByRole('button', { name: '공유' }).click();
+  await expect(page.getByLabel('보낼 내용')).toContainText(`지금 추천 · 오늘의 선택\n${name}`);
+  await expect(page.getByLabel('내가 쓴 문장과 조건도 함께 보내기')).toHaveCount(0);
+  await page.getByRole('button', { name: '보내기' }).click();
+  const copied: string = await page.evaluate(() => (window as any).copied);
+  expect(copied).toContain(name);
+  expect(copied).not.toContain('비 오는 저녁');
+  expect(copied).not.toContain('조건:');
+});
