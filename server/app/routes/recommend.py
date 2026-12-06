@@ -17,7 +17,7 @@ from ..ratelimit import client_address
 from ..models import RecommendationLog
 from ..recommend import PipelineConfig, recommend
 from ..schemas import RecommendRequest
-from ..similar import artist_request, similar_request
+from ..similar import similar_request
 from ..stats import count
 from .auth import optional_user_id
 
@@ -93,7 +93,7 @@ def recommend_route(request: RecommendRequest, http: Request, session: Session =
             session, fresh, recommend_ai(session, rest_of(request, fresh), ai_model, config, embed_query=embed_query, rerank_model=rerank_model), request.result_count)
     elif engine_for(request) == "ai":
         if (ai_model is not None and similar_model is not None and request.category == "music" and request.waitMs >= SLOW_WAIT_MS
-                and (similar_request(session, request.raw) or artist_request(session, request.raw))):
+                and similar_request(session, request.raw)):
             ai_model = FallbackModel(gate.model(similar_model), ai_model)  # one gate: the caller's day is charged once either way
             rerank_model = embed_query = None  # after two models failed, the list answers at once: no third call, no 5 s embedding
         answer = recommend_ai(session, request, ai_model, config, embed_query=embed_query, rerank_model=rerank_model)

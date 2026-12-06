@@ -77,23 +77,31 @@ def asks_for_artist(text: str, artist: str) -> bool:
 
 # What follows an artist's name when their own songs are asked for: "정승환 노래", "아이유의 신곡", "성시경 발라드 틀어줘".
 SONGS_OF = re.compile(r"\s*(?:의\s*)?(?:노래|곡|음악|신곡|최신곡|대표곡|히트곡|명곡|앨범|플리|플레이리스트|발라드)")
+# "정승환 노래 말고 다른 발라드": the name is what to leave out.
+NOT_THESE = re.compile(r"\s*(?:은|는|이|가|을|를)?\s*(?:말고|빼고|제외|말구|대신|아닌|싫)")
 
 
 def named_artist(text: str, artists: Iterable[str]) -> str:
     """The artist whose songs the sentence asks for, found by the server (2026-12-06): "정승환 노래 추천해줘." went to other
     singers because the model, asked only about songs to be like, left the reference empty. A known artist at the start of a
-    word, right before a word for songs, and no likeness after it ("정승환 노래 같은 곡" is about others). The longest name
-    wins ("아이유" inside "아이유와 친구들" is the shorter one). Empty when the sentence names nobody that way."""
+    word, right before a word for songs, with no likeness ("정승환 노래 같은 곡") or refusal ("정승환 노래 말고") after it.
+    Empty when the sentence names nobody that way, or asks for two ("아이유 노래와 정승환 노래": a filter to one would
+    drop the other's songs). A name inside a longer one that also matches counts once ("아이유" in "아이유와 친구들")."""
     folded = text.casefold()
-    found = ""
-    for a in artists:
-        if len(a) <= len(found) or a not in folded:
+    if len(folded) != len(text):  # "ß" folds to "ss": positions would no longer match the sentence
+        folded = text.lower()
+    found: dict[str, tuple[int, int]] = {}
+    for a in sorted(artists):
+        if a not in folded:
             continue
         for match in re.finditer(rf"(?<![0-9a-z가-힣]){re.escape(a)}(?![a-z0-9])", folded):
-            if SONGS_OF.match(folded, match.end()) and asks_for_artist(text[match.start():], text[match.start():match.end()]):
-                found = text[match.start():match.end()]
+            songs = SONGS_OF.match(folded, match.end())
+            if songs and not NOT_THESE.match(folded, songs.end()) and asks_for_artist(text[match.start():], text[match.start():match.end()]):
+                found[a] = match.span()
                 break
-    return found
+    spans = [span for a, span in found.items() if not any(o != a and other[0] <= span[0] and span[1] <= other[1] for o, other in found.items())]
+    names = {text[start:end].casefold() for start, end in spans}
+    return text[spans[0][0]:spans[0][1]] if len(names) == 1 else ""
 
 
 def artist_request(session: Session, text: str) -> str:

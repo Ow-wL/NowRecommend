@@ -83,6 +83,7 @@ def test_known_artists_come_from_the_items_without_one_letter_names(catalog, mon
     ("정승환 노래 추천해줘.", "정승환"), ("정승환의 신곡", "정승환"), ("비 오는 날 정승환 발라드 틀어줘", "정승환"), ("아이유 노래 중에 잔잔한 거", "아이유"),
     ("정승환 같은 노래", ""), ("정승환 노래 같은 곡", ""), ("정승환이랑 비슷한 노래", ""), ("정승환 콘서트 가는 길", ""), ("노을 노래", ""),
     ("잔잔한 노래", ""), ("", ""),
+    ("정승환 노래 말고 다른 발라드", ""), ("아이유 노래와 정승환 노래", ""), ("Straße 걸으며 정승환 노래", "정승환"),
 ])
 def test_the_artist_whose_songs_are_asked_for(text, artist):
     """2026-12-06: the server reads the name, so "정승환 노래 추천해줘." no longer waits on the model to name it."""
