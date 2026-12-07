@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, ChevronDown, Download, Image as ImageIcon, RefreshCw, Send, Sparkles } from 'lucide-react';
+import { Modal } from './Modal';
 import { TypeArt } from './TypeArt';
 import { TypeAtlas } from './TypeAtlas';
 import { DoorMark } from './DoorMark';
@@ -76,6 +77,7 @@ export function TasteType({ kind, onKind, results, likedItems, items, onSave, on
   const closeFriend = () => { setShared(null); window.history.replaceState(null, '', `${window.location.pathname}${window.location.hash}`); };
   // The card to post, drawn whenever the result changes; a drawing failure just leaves the picture out.
   const [card, setCard] = useState('');
+  const [bigCard, setBigCard] = useState(false);  // the card at full size (2026-12-08)
   useEffect(() => { if (!result) { setCard(''); return; } try { setCard(typeCardDataUrl(category, result, owner)); } catch { setCard(''); } }, [category, result, owner]);
   const save = async () => { if (!result) return; try { downloadFile(await typeCardFile(category, result, owner)); onNotice?.('카드 이미지를 저장했어요.'); } catch { onNotice?.('이미지를 만들지 못했어요.'); } };
   const shareCard = async () => { if (!result) return; const outcome = await shareTypeCard(category, result, owner); if (outcome === 'downloaded') onNotice?.('공유 창이 없어 카드 이미지를 저장했어요.'); else if (outcome === 'failed') onNotice?.('지금은 공유할 수 없어요.'); };
@@ -165,11 +167,17 @@ export function TasteType({ kind, onKind, results, likedItems, items, onSave, on
         <p className="muted small">{how}</p>
         <p className="muted small">링크에는 유형과 성향 비율, 설정한 이름만 담겨요.</p>
         {card && <figure className="type-card">
-          <img src={card} alt={`${result.code} ${typeName(category, result.code)} 유형 카드`} />
+          <button type="button" className="type-card-zoom" onClick={() => setBigCard(true)} aria-label="유형 카드 크게 보기"><img src={card} alt={`${result.code} ${typeName(category, result.code)} 유형 카드`} /></button>
           <figcaption>
             <span>스토리나 채팅에 올리기 좋은 카드예요.</span>
             <span className="button-row"><button className="button secondary compact" onClick={() => void shareCard()}><ImageIcon size={15} />이미지 공유</button><button className="button secondary compact" onClick={() => void save()}><Download size={15} />저장</button></span>
           </figcaption>
+          {bigCard && <Modal title="내 유형 카드" onClose={() => setBigCard(false)}>
+            <div className="type-card-big">
+              <img src={card} alt={`${result.code} ${typeName(category, result.code)} 유형 카드`} />
+              <span className="button-row"><button className="button secondary compact" onClick={() => void shareCard()}><ImageIcon size={15} />이미지 공유</button><button className="button secondary compact" onClick={() => void save()}><Download size={15} />저장</button></span>
+            </div>
+          </Modal>}
         </figure>}
       </section> : !friend && <section className="panel type-start">
         <h2 tabIndex={-1}>{categoryLabel[category]} 취향은 어떤 유형일까요?</h2>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { categoryLabel, type Category } from '../data';
 import { compareTypes, relatedTypes, sides, TYPE_NAMES, typeName, typeProfile, type TasteTypeResult } from '../tasteType';
@@ -28,8 +28,11 @@ export function TypeAtlas({ category, mine }: { category: Category; mine?: Taste
 function TypeSheet({ category, code, mine, onPick, onClose }: { category: Category; code: string; mine?: TasteTypeResult; onPick: (code: string) => void; onClose: () => void }) {
   const profile = typeProfile(category, code), related = relatedTypes(category, code);
   const withMine = mine && mine.code !== code ? compareTypes(category, mine, { code }) : null;
+  // Another type picked from the bottom of the sheet starts at its top, not where the last one was scrolled to.
+  const sheet = useRef<HTMLDivElement>(null);
+  useEffect(() => { sheet.current?.closest('.modal')?.scrollTo({ top: 0 }); }, [code]);
   return <Modal title={`${code} ${typeName(category, code)}`} onClose={onClose}>
-    <div className={`type-sheet cat-${category}`}>
+    <div ref={sheet} className={`type-sheet cat-${category}`}>
       <div className="type-sheet-hero">
         <TypeArt category={category} code={code} />
         <div>

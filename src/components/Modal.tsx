@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
 // The page behind is made inert once, by the first dialog that opens, and given back by the last one that closes. Two
@@ -45,5 +46,9 @@ export function useFocusTrap(ref: RefObject<HTMLElement | null>, onClose: () => 
 export function Modal({ title, children, onClose, neutral = false, over = false, required = false }: { title:string; children:ReactNode; onClose:()=>void; neutral?:boolean; over?:boolean; required?:boolean }) {
   const ref=useRef<HTMLDivElement>(null);useFocusTrap(ref,onClose,true,undefined,over);
   const titleId = over ? 'dialog-title-over' : 'dialog-title';
-  return <div className={`modal-backdrop${neutral ? ' neutral-scope' : ''}${over ? ' over' : ''}`} onClick={required ? undefined : onClose}><div className="modal" ref={ref} role="dialog" aria-modal="true" aria-labelledby={titleId} onClick={e=>e.stopPropagation()}>{!required && <button className="icon-button modal-close" aria-label="닫기" onClick={onClose}><X size={20}/></button>}<h2 id={titleId}>{title}</h2>{children}</div></div>;
+  // Drawn at the top of the app, not where it was opened: a dialog opened from inside the page (the type atlas) would
+  // otherwise sit in the .main-content that the focus trap makes inert, and none of its buttons would answer (2026-12-08).
+  const host = typeof document === 'undefined' ? null : document.querySelector('.app-shell') || document.body;
+  const dialog = <div className={`modal-backdrop${neutral ? ' neutral-scope' : ''}${over ? ' over' : ''}`} onClick={required ? undefined : onClose}><div className="modal" ref={ref} role="dialog" aria-modal="true" aria-labelledby={titleId} onClick={e=>e.stopPropagation()}>{!required && <button className="icon-button modal-close" aria-label="닫기" onClick={onClose}><X size={20}/></button>}<h2 id={titleId}>{title}</h2>{children}</div></div>;
+  return host ? createPortal(dialog, host) : dialog;
 }
