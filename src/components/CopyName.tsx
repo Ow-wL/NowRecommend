@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Copy } from 'lucide-react';
 import { apiEnabled } from '../api/client';
 import { sendStat } from '../api/stats';
+import { noteStep } from '../funnel';
 
 /** 2026-12-06 (plans-feedback §3-2 ①): beta panels wanted to go from a menu to a delivery app. Before any link to one
  * (whose public address and terms are not confirmed), the menu's name is copied for the person to paste there. Only the
@@ -13,7 +14,7 @@ export function CopyName({ name, clipboard = globalThis.navigator?.clipboard }: 
       if (!clipboard) throw new Error('no clipboard');
       await clipboard.writeText(name);
       setState('copied');
-      if (apiEnabled()) sendStat('copy:menu');
+      if (apiEnabled()) { sendStat('copy:menu'); noteStep('out', sendStat); }
     } catch { setState('failed'); }
   }
   return <>

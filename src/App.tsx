@@ -49,6 +49,7 @@ const AdminConsole = lazy(() => import('./components/admin/AdminConsole').then(m
 import { LearnLoop } from './components/LearnLoop';
 import { countVisit, sendStat } from './api/stats';
 import { dropFromParam, noteLanding, noteReached } from './source';
+import { leavesSite, noteStep, type Step as FunnelStep } from './funnel';
 import { TasteReasons } from './components/TasteReasons';
 import { TasteType } from './components/TasteType';
 import { parseShared, percentsOf, requestForType } from './tasteType';
@@ -117,6 +118,14 @@ export default function App() {
   // Where this visit came from (?from=, or the referring site; src/source.ts), counted once per tab session, and whether
   // it got as far as a first result. The ?from= is then taken out of the address so a copied link does not carry it.
   useEffect(() => { if (apiEnabled()) noteLanding(sendStat); dropFromParam(); }, []);
+  // How far this page load gets (src/funnel.ts, 2026-12-08): each step counted once, as a day count only.
+  const step$ = (s: FunnelStep) => { if (apiEnabled()) noteStep(s, sendStat); };
+  useEffect(() => {
+    step$('open');
+    const onClick = (e: MouseEvent) => { if (leavesSite(e.target)) step$('out'); };
+    document.addEventListener('click', onClick, true);
+    return () => document.removeEventListener('click', onClick, true);
+  }, []);
   const [store, setStore] = useState(loaded.store);
   useLayoutEffect(()=>{const apply=()=>applyAppearance(store.appearance);apply();const media=window.matchMedia('(prefers-color-scheme:dark)');if(store.appearance?.mode!=='system')return;media.addEventListener('change',apply);return ()=>media.removeEventListener('change',apply);},[store.appearance]);
   const [storageBlocked, setStorageBlocked] = useState(loaded.issue === 'damaged');
@@ -207,10 +216,10 @@ export default function App() {
   const [homeText, setHomeText] = useState('');
   // A sentence started from elsewhere (the home box, a song's "비슷한 곡") is sent as soon as its input screen is up.
   const homeAsk = useRef<{ category: Category; raw: string } | null>(null);
-  function askFromHome(text: string) {
+  function askFromHome(text: string, chip = false) {
     const raw = text.trim().slice(0, 300);
     if (!raw) return;
-    withHealth([raw], () => { homeAsk.current = { category: 'food', raw }; setHomeText(''); start('food', raw, true); });
+    withHealth([raw], () => { if (chip) step$('chip'); homeAsk.current = { category: 'food', raw }; setHomeText(''); start('food', raw, true); });
   }
   /** Songs like this one (2026-11-24): the server reads the song as the reference, leaves it out and matches its sound. */
   function askSimilar(item: Item) {
@@ -301,7 +310,8 @@ export default function App() {
   const unseenLeft = eligibleCandidates(session, store.profiles[session.category], items).filter(i => !session.seenIds?.includes(i.id)).length;
   // AI picks carry the model's own tags, so a missing tag is not a shortage of registered candidates: no off-topic notice for them.
   // A first result for a visit with a known source (src/source.ts): results on screen.
-  useEffect(() => { if (step === 'results' && results.length > 0 && apiEnabled()) noteReached(sendStat); }, [step, results.length]);
+  useEffect(() => { if (step === 'results' && results.length > 0 && apiEnabled()) { noteReached(sendStat); step$('result'); } }, [step, results.length]);
+  useEffect(() => { if (detail) step$('detail'); }, [detail]);
   const offTopicCount = session.conditions.tags.length && session.quality?.engine !== 'ai' ? results.filter(r => !r.item.tags.some(t => session.conditions.tags.includes(t))).length : 0;
 
   const storeNow = useRef(store); storeNow.current = store;
@@ -434,7 +444,7 @@ export default function App() {
   // 2026-12-06 (plans-feedback §3-4 ①): the dialog shows what goes first; the count says which of the two was sent.
   async function share(text: string, kind: ShareKind) {
     const outcome = await shareResults(text);
-    if (outcome === 'shared' || outcome === 'copied') { setShareOpen(null); if (apiEnabled() && kind !== 'chosen') sendStat(`share:${kind}`); }
+    if (outcome === 'shared' || outcome === 'copied') { setShareOpen(null); if (apiEnabled() && kind !== 'chosen') sendStat(`share:${kind}`); step$('out'); }
     if (outcome === 'copied') notify('추천 내용을 복사했어요. 원하는 곳에 붙여 넣으세요.');
     else if (outcome === 'failed') notify('이 환경에서는 공유하거나 복사할 수 없어요.');
   }
@@ -467,6 +477,7 @@ export default function App() {
     if (!active || !session.id || !session.roundId || selectionLock.current === session.id) return;
     if (!healthConsented() && healthTerms(...sentenceOf(session)).length) { withHealth(sentenceOf(session), () => choose(result)); return; }
     selectionLock.current = session.id;
+    step$('choose');
     const current = session;
     setStore(s=>{ const history=recordRound(s.history,current,current.snapshot || results); return {...s,history:history.map(h=>h.id === current.id ? selectResult(h,result,current.roundId!) : h)}; });
     setCompletedId(current.id!); setActive(false); setSession(newSession(category)); setPage('complete'); setToast(null);
@@ -528,6 +539,7 @@ export default function App() {
     if (conditionConflicts(base).length) return;
     setRequestError(false);
     if (failNext && !skipFailure) { setFailNext(false); setRequestError('demo'); return; }
+    step$('ask');
     withBatch({ ...base, revision: again ? base.revision + 1 : base.revision }, store.profiles[base.category], current => {
       setSession(current); record(current); setStep('results');
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -685,7 +697,7 @@ export default function App() {
           </form>
           {/* 2026-12-06 (plans-feedback §3-1): beta panels wanted a button, not typing; these already are one, so say so. */}
           <p className="promise-examples-label" id="home-examples-label">쓰기 귀찮다면? 눌러서 바로 추천</p>
-          <div className="promise-examples" role="group" aria-labelledby="home-examples-label">{HOME_EXAMPLES[slot].map(text => <button key={text} className="chip" onClick={() => askFromHome(text)}>{text}</button>)}</div>
+          <div className="promise-examples" role="group" aria-labelledby="home-examples-label">{HOME_EXAMPLES[slot].map(text => <button key={text} className="chip" onClick={() => askFromHome(text, true)}>{text}</button>)}</div>
         </section>
         {active && requestHasContent && <section className={`resume-banner cat-${session.category}`}>
           <p className="resume-copy"><span>진행 중</span> <strong>{resumeName}</strong></p>
@@ -992,7 +1004,7 @@ export default function App() {
     {detail && <Modal title={detail.item.name} onClose={()=>setDetail(null)}><ItemDetails item={detail.item} reasons={detail.reasons} conditions={session.conditions} onReport={apiEnabled() ? () => { const it = detail.item; setDetail(null); setReportItem(it); } : undefined}/></Modal>}
     {manualOpen && <Modal title="직접 기록" onClose={() => setManualOpen(false)}><ManualRecord items={items} category={filter === 'all' ? 'food' : filter} guard={withHealth} onSave={entry => { setStore(s => ({ ...s, history: addManual(s.history, entry) })); setManualOpen(false); notify(`${entry.selected!.result.item.name}을(를) 기록했어요.`); }} /></Modal>}
     {playlistOpen && <Modal title="이번 추천 플레이리스트" onClose={() => setPlaylistOpen(false)}><Playlist results={results}
-      onCopy={() => Promise.resolve().then(() => navigator.clipboard.writeText(`${picksText(category, results.map(r => r.item))}\n${appAddress()}`)).then(() => notify('곡 목록을 복사했어요.'), () => notify('이 환경에서는 복사할 수 없어요.'))}
+      onCopy={() => Promise.resolve().then(() => navigator.clipboard.writeText(`${picksText(category, results.map(r => r.item))}\n${appAddress()}`)).then(() => { step$('out'); notify('곡 목록을 복사했어요.'); }, () => notify('이 환경에서는 복사할 수 없어요.'))}
       onShare={() => { setPlaylistOpen(false); setShareOpen('results'); }} /></Modal>}
     {shareOpen && <Modal title="추천 공유" onClose={() => setShareOpen(null)}>{shareOpen === 'results'
       ? <ShareDialog category={category} input={{ title: requestName, items: results.map(r => r.item), conditions: conditionLabels(session.conditions) }} onSend={(text, kind) => void share(text, kind)} />
