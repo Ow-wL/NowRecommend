@@ -314,7 +314,7 @@ export default function App() {
   const unseenLeft = eligibleCandidates(session, store.profiles[session.category], items).filter(i => !session.seenIds?.includes(i.id)).length;
   // AI picks carry the model's own tags, so a missing tag is not a shortage of registered candidates: no off-topic notice for them.
   // A first result for a visit with a known source (src/source.ts): results on screen.
-  useEffect(() => { if (step === 'results' && results.length > 0 && apiEnabled()) { noteReached(sendStat); if (page === 'recommend') step$('result'); } }, [step, results.length, page]);
+  useEffect(() => { if (step === 'results' && results.length > 0 && apiEnabled()) { noteReached(sendStat); } }, [step, results.length]);
   // "Opened": a screen a request starts from (home, or the recommend and taste-pick screens), not the admin console,
   // the terms or a shared type page, so the first row counts the visits that could ask.
   useEffect(() => { if (['home', 'recommend', 'onboard'].includes(page)) step$('open'); }, [page]);  // eslint-disable-line react-hooks/exhaustive-deps
@@ -431,7 +431,7 @@ export default function App() {
   const syncState = sync.state;
   // The buttons pressed here disappear with the toast, so a keyboard user continues from the page instead of the top of the document.
   const dismissToast = () => { setToast(null); document.getElementById('main-content')?.focus({ preventScroll: true }); };
-  function navigate(next: Page) { requestCounter.current++; setBusy(false); setParsing(false); setRequestError(false); setToast(null); setPage(next); setQuery(''); setTasteFilter(''); setTasteDecade(0); setFilter('all'); setHistoryQuery(''); setHistoryDay(''); }
+  function navigate(next: Page) { requestCounter.current++; fromChip.current = false; setBusy(false); setParsing(false); setRequestError(false); setToast(null); setPage(next); setQuery(''); setTasteFilter(''); setTasteDecade(0); setFilter('all'); setHistoryQuery(''); setHistoryDay(''); }
   // A request starts at the composer. Taste is offered there and never stands in the way.
   function start(next: Category, raw = '', forceNew = false) {
     if (!forceNew && !raw && active && session.category === next) { setCategory(next); navigate('recommend'); return; }
@@ -505,11 +505,11 @@ export default function App() {
     // "chip" when the sentence came from a home example.
     step$('ask'); if (fromChip.current) { step$('chip'); fromChip.current = false; }
     const past = signalsFrom(store.history, base.category, base.id), ranked = rankingSession(base, past), rankedProfile = rankingProfile(profile, past, base.category, base.conditions.tags);
-    if (!apiEnabled() || local) { done({ ...applyBatch(base, recommend({ ...ranked, currentIds: undefined, snapshot: undefined }, rankedProfile)), source: local ? 'local' : undefined, quality: undefined }); return; }
+    if (!apiEnabled() || local) { done({ ...applyBatch(base, recommend({ ...ranked, currentIds: undefined, snapshot: undefined }, rankedProfile)), source: local ? 'local' : undefined, quality: undefined }); step$('result'); return; }
     const token = ++requestCounter.current;
     setBusy(true); setRequestError(false);
     fetchRecommendations(ranked, rankedProfile)
-      .then(remote => { if (token === requestCounter.current) { rememberItems(remote.results.map(r => r.item), items); done({ ...applyBatch(base, remote.results), source: 'server', quality: qualityOf(remote.meta) }); } })
+      .then(remote => { if (token === requestCounter.current) { rememberItems(remote.results.map(r => r.item), items); done({ ...applyBatch(base, remote.results), source: 'server', quality: qualityOf(remote.meta) }); if (remote.results.length) step$('result'); } })
       .catch(() => { if (token === requestCounter.current) setRequestError('server'); })
       .finally(() => { if (token === requestCounter.current) setBusy(false); });
   }
