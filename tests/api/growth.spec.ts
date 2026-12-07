@@ -99,10 +99,16 @@ test('a page load counts each step it reaches once, the example chip apart, and 
   await page.locator('.result-grid .more-toggle').first().click();
   await page.getByRole('button', { name: /추천 이유 보기$/ }).click();
   await expect.poll(() => events).toContain('step:detail');
-  await page.getByRole('dialog').getByRole('link', { name: /네이버 지도에서 찾기/ }).evaluate(a => a.addEventListener('click', e => e.preventDefault()));
-  await page.getByRole('dialog').getByRole('link', { name: /네이버 지도에서 찾기/ }).click();
+  // A click the page cancels opens nothing, so it is not a way out.
+  const map = page.getByRole('dialog').getByRole('link', { name: /네이버 지도에서 찾기/ });
+  await map.evaluate(a => a.addEventListener('click', e => e.preventDefault(), { once: true }));
+  await map.click();
+  await page.waitForTimeout(300);
+  expect(events).not.toContain('step:out');
+  // The real click opens the map in a new tab (kept offline here) and counts once; the next link does not count again.
+  await page.context().route(/^https:\/\/(map\.naver\.com|www\.10000recipe\.com)\//, route => route.abort());
+  await map.click();
   await expect.poll(() => events).toContain('step:out');
-  await page.getByRole('dialog').getByRole('link', { name: /만개의레시피/ }).evaluate(a => a.addEventListener('click', e => e.preventDefault()));
   await page.getByRole('dialog').getByRole('link', { name: /만개의레시피/ }).click();
   await page.waitForTimeout(300);
   const steps = events.filter(e => e.startsWith('step:'));
@@ -127,8 +133,10 @@ test('the admin overview shows how many stayed from step to step', async ({ page
   const rows = page.locator('.ac-panel', { hasText: '추천 흐름' }).first().locator('tbody tr');
   await expect(rows).toHaveCount(6);
   await expect(rows.nth(1)).toContainText('예시 칩으로 20');
-  await expect(rows.nth(2)).toContainText('83% (10 빠짐)');  // 50 of 60 asked saw results
-  await expect(rows.nth(2)).toContainText('50%');           // of 100 opened
-  await expect(rows.nth(5)).toContainText('100%');          // out can pass choose: capped
+  await expect(rows.nth(1)).toContainText('앱 열기의 60% (40 빠짐)');
+  await expect(rows.nth(2)).toContainText('추천 요청의 83% (10 빠짐)');  // 50 of 60 asked saw results
+  await expect(rows.nth(3)).toContainText('결과 봄의 40%');               // details, a choice and a way out: each of the results
+  await expect(rows.nth(3)).not.toContainText('빠짐');
+  await expect(rows.nth(5)).toContainText('결과 봄의 30%');               // more than chose: not chained
   await page.locator('.ac-panel', { hasText: '추천 흐름' }).first().screenshot({ path: 'artifacts/admin-funnel.png' });
 });

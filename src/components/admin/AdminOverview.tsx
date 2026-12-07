@@ -5,11 +5,11 @@ import { DayChart } from '../AdminStats';
 import { Delta, KpiCard, Meter, Notice, Panel, num, short, useLoad } from './common';
 import type { Section } from './AdminConsole';
 import { SOURCE_LABEL, SOURCES } from '../../source';
-import { STEPS } from '../../funnel';
+import { AFTER, STEPS } from '../../funnel';
 
 // The steps a page load goes through (src/funnel.ts, counted from 2026-12-08).
 const STEP_LABEL: Record<typeof STEPS[number], string> = { open: '앱 열기', ask: '추천 요청', result: '결과 봄', detail: '자세히 봄', choose: '오늘의 선택', out: '밖으로 이어 감' };
-const STEP_HINT: Record<typeof STEPS[number], string> = { open: '어느 화면이든 열었을 때', ask: '음식·음악 추천을 보냄', result: '추천 결과가 화면에 나옴', detail: '추천 이유·상세를 염',
+const STEP_HINT: Record<typeof STEPS[number], string> = { open: '홈·추천 화면을 열었을 때', ask: '음식·음악 추천을 보냄', result: '추천 결과가 화면에 나옴', detail: '추천 이유·상세를 염',
   choose: '"오늘의 메뉴로"·"오늘의 곡으로"를 누름', out: '지도·레시피·음악 서비스 링크, 메뉴 이름 복사, 공유' };
 
 // 개요 (admin console, 2026-11-26): this period against the one before, the days, and what waits for the admin.
@@ -70,13 +70,14 @@ export function AdminOverview({ token, days, go, stamp }: { token?: string; days
     </Panel>
     <Panel title="추천 흐름" sub={`최근 ${days}일 · 2026-12-08부터 셈 · 페이지를 연 한 번마다 단계별로 한 번`}>
       {view.steps[0].count ? <div className="ac-table-wrap"><table className="ac-table">
-        <thead><tr><th scope="col">단계</th><th scope="col">횟수</th><th scope="col">앞 단계에서 남음</th><th scope="col">처음부터 남음</th></tr></thead>
-        <tbody>{view.steps.map((r, n) => { const before = n ? view.steps[n - 1].count : r.count, first = view.steps[0].count;
-          const pct = (a: number, b: number) => b ? `${Math.min(100, Math.round(a / b * 100))}%` : '—';
+        <thead><tr><th scope="col">단계</th><th scope="col">횟수</th><th scope="col">기준 단계 대비</th></tr></thead>
+        <tbody>{view.steps.map(r => { const base = AFTER[r.step], before = view.steps.find(s => s.step === base)?.count || 0;
+          // A request and its result follow one after another; details, a choice and a way out are each a part of the results.
+          const chained = r.step === 'ask' || r.step === 'result';
           return <tr key={r.step}><td>{STEP_LABEL[r.step]} <span className="muted">{STEP_HINT[r.step]}</span>{r.step === 'ask' && view.chip > 0 && <span className="muted"> · 예시 칩으로 {num(view.chip)}</span>}</td>
-            <td>{num(r.count)}</td><td>{n ? <>{pct(r.count, before)} {before > r.count && <span className="muted">({num(before - r.count)} 빠짐)</span>}</> : '—'}</td><td>{pct(r.count, first)}</td></tr>; })}</tbody>
+            <td>{num(r.count)}</td><td>{base && base !== 'chip' ? <>{STEP_LABEL[base]}의 {before ? `${Math.min(100, Math.round(r.count / before * 100))}%` : '—'}{chained && before > r.count && <span className="muted"> ({num(before - r.count)} 빠짐)</span>}</> : '—'}</td></tr>; })}</tbody>
       </table></div> : <p className="ac-empty">아직 센 흐름이 없어요.</p>}
-      <p className="ac-footnote">날짜별 횟수만 모아서 한 사람이 어디서 멈췄는지는 알 수 없어요. 새로 고침하면 다시 세고, 앞 단계를 건너뛰고 들어온 경우(공유 링크로 결과 화면 등)도 있어서 비율은 대략이에요. "오늘의 선택" 없이 밖으로 바로 가는 사람도 있어서 마지막 단계가 앞 단계보다 많을 수 있어요.</p>
+      <p className="ac-footnote">페이지를 연 한 번 안에서 앞 단계를 거친 경우만 세요. "자세히 봄"·"오늘의 선택"·"밖으로 이어 감"은 각각 "결과 봄" 중 몇 번인지예요(서로 겹칠 수 있어요). 날짜별 횟수만 모아서 한 사람이 어디서 멈췄는지는 알 수 없고, 새로 고침하면 다시 세요. 같은 브라우저가 하루에 너무 많이 보내면 일부는 세지 않아서 비율은 대략이에요.</p>
     </Panel>
     <div className="ac-grid-2">
       <Panel title="하루 가입" sub={`최근 ${days}일`}>

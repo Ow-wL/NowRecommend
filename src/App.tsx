@@ -49,7 +49,7 @@ const AdminConsole = lazy(() => import('./components/admin/AdminConsole').then(m
 import { LearnLoop } from './components/LearnLoop';
 import { countVisit, sendStat } from './api/stats';
 import { dropFromParam, noteLanding, noteReached } from './source';
-import { leavesSite, noteStep, type Step as FunnelStep } from './funnel';
+import { leavesSite, noteStep, opensLink, type Step as FunnelStep } from './funnel';
 import { TasteReasons } from './components/TasteReasons';
 import { TasteType } from './components/TasteType';
 import { parseShared, percentsOf, requestForType } from './tasteType';
@@ -120,12 +120,16 @@ export default function App() {
   useEffect(() => { if (apiEnabled()) noteLanding(sendStat); dropFromParam(); }, []);
   // How far this page load gets (src/funnel.ts, 2026-12-08): each step counted once, as a day count only.
   const step$ = (s: FunnelStep) => { if (apiEnabled()) noteStep(s, sendStat); };
+  // A way out: a link from a recommendation to another site, opened by a click or a middle click the page did not cancel.
+  // Caught on the way down (a dialog stops clicks from bubbling) and checked once the click has been handled.
   useEffect(() => {
-    step$('open');
-    const onClick = (e: MouseEvent) => { if (leavesSite(e.target)) step$('out'); };
+    const onClick = (e: MouseEvent) => { if (leavesSite(e.target)) setTimeout(() => { if (opensLink(e)) step$('out'); }); };
     document.addEventListener('click', onClick, true);
-    return () => document.removeEventListener('click', onClick, true);
+    document.addEventListener('auxclick', onClick, true);
+    return () => { document.removeEventListener('click', onClick, true); document.removeEventListener('auxclick', onClick, true); };
   }, []);
+  // Whether the request came from a home example: read when the request is really sent (withBatch).
+  const fromChip = useRef(false);
   const [store, setStore] = useState(loaded.store);
   useLayoutEffect(()=>{const apply=()=>applyAppearance(store.appearance);apply();const media=window.matchMedia('(prefers-color-scheme:dark)');if(store.appearance?.mode!=='system')return;media.addEventListener('change',apply);return ()=>media.removeEventListener('change',apply);},[store.appearance]);
   const [storageBlocked, setStorageBlocked] = useState(loaded.issue === 'damaged');
@@ -219,7 +223,7 @@ export default function App() {
   function askFromHome(text: string, chip = false) {
     const raw = text.trim().slice(0, 300);
     if (!raw) return;
-    withHealth([raw], () => { if (chip) step$('chip'); homeAsk.current = { category: 'food', raw }; setHomeText(''); start('food', raw, true); });
+    withHealth([raw], () => { fromChip.current = chip; homeAsk.current = { category: 'food', raw }; setHomeText(''); start('food', raw, true); });
   }
   /** Songs like this one (2026-11-24): the server reads the song as the reference, leaves it out and matches its sound. */
   function askSimilar(item: Item) {
@@ -310,7 +314,10 @@ export default function App() {
   const unseenLeft = eligibleCandidates(session, store.profiles[session.category], items).filter(i => !session.seenIds?.includes(i.id)).length;
   // AI picks carry the model's own tags, so a missing tag is not a shortage of registered candidates: no off-topic notice for them.
   // A first result for a visit with a known source (src/source.ts): results on screen.
-  useEffect(() => { if (step === 'results' && results.length > 0 && apiEnabled()) { noteReached(sendStat); step$('result'); } }, [step, results.length]);
+  useEffect(() => { if (step === 'results' && results.length > 0 && apiEnabled()) { noteReached(sendStat); if (page === 'recommend') step$('result'); } }, [step, results.length, page]);
+  // "Opened": a screen a request starts from (home, or the recommend and taste-pick screens), not the admin console,
+  // the terms or a shared type page, so the first row counts the visits that could ask.
+  useEffect(() => { if (['home', 'recommend', 'onboard'].includes(page)) step$('open'); }, [page]);  // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (detail) step$('detail'); }, [detail]);
   const offTopicCount = session.conditions.tags.length && session.quality?.engine !== 'ai' ? results.filter(r => !r.item.tags.some(t => session.conditions.tags.includes(t))).length : 0;
 
@@ -494,6 +501,9 @@ export default function App() {
     // button led to it (again, restore, feedback, the local fallback), before anything is requested or recorded.
     if (!healthConsented() && healthTerms(...sentenceOf(base)).length) { withHealth(sentenceOf(base), () => withBatch(base, profile, done, local)); return; }
     // Past choices steer this ranking only; `base` is what the request keeps.
+    // The funnel's "request" is counted here, once the request is really made (any button that leads to one);
+    // "chip" when the sentence came from a home example.
+    step$('ask'); if (fromChip.current) { step$('chip'); fromChip.current = false; }
     const past = signalsFrom(store.history, base.category, base.id), ranked = rankingSession(base, past), rankedProfile = rankingProfile(profile, past, base.category, base.conditions.tags);
     if (!apiEnabled() || local) { done({ ...applyBatch(base, recommend({ ...ranked, currentIds: undefined, snapshot: undefined }, rankedProfile)), source: local ? 'local' : undefined, quality: undefined }); return; }
     const token = ++requestCounter.current;
@@ -539,7 +549,6 @@ export default function App() {
     if (conditionConflicts(base).length) return;
     setRequestError(false);
     if (failNext && !skipFailure) { setFailNext(false); setRequestError('demo'); return; }
-    step$('ask');
     withBatch({ ...base, revision: again ? base.revision + 1 : base.revision }, store.profiles[base.category], current => {
       setSession(current); record(current); setStep('results');
       window.scrollTo({ top: 0, behavior: 'instant' });

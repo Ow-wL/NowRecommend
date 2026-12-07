@@ -135,6 +135,8 @@ class Settings(BaseSettings):
     store_max_bytes: int = 1_000_000
     # PUT /api/me/store per client per minute (0 = off). The browser waits 1.5s after a change, so 40 is its own ceiling.
     store_writes_per_minute: int = 60
+    # POST /api/stats per client per minute (0 = off), apart from the recommend window (ratelimit.STATS_PATH, 2026-12-08).
+    stats_per_minute: int = 30
 
 
 @lru_cache
