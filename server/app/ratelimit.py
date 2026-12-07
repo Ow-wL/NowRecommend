@@ -16,7 +16,10 @@ log = logging.getLogger(__name__)
 LIMITED_PATHS = {"/api/recommend", "/api/parse", "/api/auth/signup", "/api/auth/login", "/api/reports",
                  # every route that tries a password or sends mail
                  "/api/auth/password", "/api/auth/delete", "/api/auth/logout-all", "/api/auth/reset/request", "/api/auth/reset/confirm",
-                 "/api/client-errors", "/api/auth/verify", "/api/feedback", "/api/stats"}
+                 "/api/client-errors", "/api/auth/verify", "/api/feedback"}
+# Day counts from the browser get a minute of their own (2026-12-08, GPT review): a page load now sends several funnel steps,
+# and sharing the guests' window let them use up the minute that recommendations need.
+STATS_PATH = "/api/stats"
 # Account store uploads (PUT) get a bucket of their own: the browser saves 1.5s after every change, and a burst of saves
 # should neither be stopped by the recommend limit nor use it up.
 STORE_PATH = "/api/me/store"
@@ -69,11 +72,12 @@ def per_subscriber(address: str) -> str:
 
 class RateLimitMiddleware(BaseHTTPMiddleware):
     def __init__(self, app, per_minute: int, trust_proxy: bool = False, clock=time.monotonic, store_per_minute: int = 0,
-                 store_max_bytes: int = 0, guest_per_minute: int = 0, signer=None):
+                 store_max_bytes: int = 0, guest_per_minute: int = 0, signer=None, stats_per_minute: int = 0):
         super().__init__(app)
         self.window, self.trust_proxy, self.logged_shape = SlidingWindow(per_minute, clock) if per_minute > 0 else None, trust_proxy, False
         self.store_window = SlidingWindow(store_per_minute, clock) if store_per_minute > 0 else None
         self.store_max_bytes = store_max_bytes
+        self.stats_window = SlidingWindow(stats_per_minute, clock) if stats_per_minute > 0 else None
         # Guests get a smaller window of their own. `signer` (auth.TokenSigner) tells a signed-in caller by the token's
         # signature alone, with no database read; without it everyone is a guest of the general window.
         self.guest_window = SlidingWindow(guest_per_minute, clock) if 0 < guest_per_minute < per_minute and signer else None
@@ -92,6 +96,10 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
             declared = request.headers.get("content-length", "")
             if not declared.isdigit() or int(declared) > limit:
                 return JSONResponse({"detail": "요청이 너무 커요."}, status_code=413)
+        if request.method == "POST" and request.url.path == STATS_PATH and self.stats_window \
+                and (wait := self.stats_window.check(self.client_key(request))) is not None:
+            return JSONResponse({"detail": "요청이 너무 많아요. 잠시 후 다시 시도해주세요."}, status_code=429,
+                                headers={"Retry-After": str(max(1, round(wait)))})
         if self.window and request.method == "POST" and request.url.path in LIMITED_PATHS:
             member = self.member(request)
             window, key = (self.window, f"u:{member}") if member else (self.guest_window or self.window, self.client_key(request))

@@ -83,3 +83,14 @@ def test_store_limits_stay_when_the_general_limit_is_off():
 
 def test_app_installs_the_limit_by_default():
     assert any(m.cls is RateLimitMiddleware for m in create_app().user_middleware)
+
+
+def test_stats_have_a_minute_of_their_own_apart_from_recommendations():
+    # 2026-12-08: a page load sends several funnel steps; they must not use up the minute that recommendations need.
+    app = FastAPI()
+    app.add_middleware(RateLimitMiddleware, per_minute=2, stats_per_minute=3)
+    app.post("/api/parse")(lambda: {"ok": True})
+    app.post("/api/stats")(lambda: {"ok": True})
+    client = TestClient(app)
+    assert [client.post("/api/stats").status_code for _ in range(4)] == [200, 200, 200, 429]
+    assert [client.post("/api/parse").status_code for _ in range(3)] == [200, 200, 429]
