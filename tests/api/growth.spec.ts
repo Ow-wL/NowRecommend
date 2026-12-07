@@ -87,3 +87,48 @@ test('the admin overview lists where visits came from', async ({ page }) => {
   await expect(rows.first()).toContainText('30% (3/10)');
   await expect(rows.nth(1)).toContainText('검색');
 });
+
+// The funnel (2026-12-08, src/funnel.ts): each step once per page load, as a day count; the admin overview shows what is left.
+test('a page load counts each step it reaches once, the example chip apart, and a reload starts again', async ({ page }) => {
+  const events = await server(page);
+  await page.goto('/#/home');
+  await expect.poll(() => events).toContain('step:open');
+  await page.locator('.promise-examples .chip').first().click();
+  await expect.poll(() => events).toContain('step:result');
+  expect(events).toEqual(expect.arrayContaining(['step:chip', 'step:ask']));
+  await page.locator('.result-grid .more-toggle').first().click();
+  await page.getByRole('button', { name: /추천 이유 보기$/ }).click();
+  await expect.poll(() => events).toContain('step:detail');
+  await page.getByRole('dialog').getByRole('link', { name: /네이버 지도에서 찾기/ }).evaluate(a => a.addEventListener('click', e => e.preventDefault()));
+  await page.getByRole('dialog').getByRole('link', { name: /네이버 지도에서 찾기/ }).click();
+  await expect.poll(() => events).toContain('step:out');
+  await page.getByRole('dialog').getByRole('link', { name: /만개의레시피/ }).evaluate(a => a.addEventListener('click', e => e.preventDefault()));
+  await page.getByRole('dialog').getByRole('link', { name: /만개의레시피/ }).click();
+  await page.waitForTimeout(300);
+  const steps = events.filter(e => e.startsWith('step:'));
+  expect(steps.filter(e => e === 'step:out')).toHaveLength(1);
+  expect(new Set(steps).size).toBe(steps.length);  // nothing twice in one page load
+  await page.reload();
+  await expect.poll(() => events.filter(e => e === 'step:open').length).toBe(2);
+});
+
+test('the admin overview shows how many stayed from step to step', async ({ page }) => {
+  const admin = { id: 'a1', email: 'op@example.com', name: '운영자', createdAt: null, isAdmin: true };
+  await page.context().addInitScript(account => { localStorage.setItem('nowrecommend-auth-v1', JSON.stringify(account)); }, { token: 'tok', user: admin });
+  await server(page);
+  await page.route(`${API}/api/auth/me`, route => fulfill(route, { user: admin, hasStore: false, storeUpdatedAt: null, storeVersion: 0 }));
+  await page.route(`${API}/api/me/store`, route => fulfill(route, { store: null, updatedAt: null, version: 0 }));
+  const counts = { 'step:open': 100, 'step:ask': 60, 'step:chip': 20, 'step:result': 50, 'step:detail': 20, 'step:choose': 10, 'step:out': 15 };
+  await page.route(`${API}/api/admin/overview**`, route => fulfill(route, { days: 7, series: [{ day: '2026-12-08', counts }],
+    kpis: Object.fromEntries(['visit', 'recommend', 'signup', 'login', 'ai', 'clientError', 'feedback', 'report'].map(k => [k, { current: 1, previous: 1 }])),
+    trackedSince: {}, accounts: { total: 1, confirmed: 1, suspended: 0, admins: 1, newInPeriod: 0, loggedInWeek: 1 }, todo: { openReports: 0, newFeedback: 0, clientErrorsToday: 0 }, quotas: [] }));
+  await page.goto('/#/admin');
+  await page.getByRole('button', { name: '7일' }).click().catch(() => undefined);
+  const rows = page.locator('.ac-panel', { hasText: '추천 흐름' }).first().locator('tbody tr');
+  await expect(rows).toHaveCount(6);
+  await expect(rows.nth(1)).toContainText('예시 칩으로 20');
+  await expect(rows.nth(2)).toContainText('83% (10 빠짐)');  // 50 of 60 asked saw results
+  await expect(rows.nth(2)).toContainText('50%');           // of 100 opened
+  await expect(rows.nth(5)).toContainText('100%');          // out can pass choose: capped
+  await page.locator('.ac-panel', { hasText: '추천 흐름' }).first().screenshot({ path: 'artifacts/admin-funnel.png' });
+});

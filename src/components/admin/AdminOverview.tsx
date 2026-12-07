@@ -5,6 +5,12 @@ import { DayChart } from '../AdminStats';
 import { Delta, KpiCard, Meter, Notice, Panel, num, short, useLoad } from './common';
 import type { Section } from './AdminConsole';
 import { SOURCE_LABEL, SOURCES } from '../../source';
+import { STEPS } from '../../funnel';
+
+// The steps a page load goes through (src/funnel.ts, counted from 2026-12-08).
+const STEP_LABEL: Record<typeof STEPS[number], string> = { open: '앱 열기', ask: '추천 요청', result: '결과 봄', detail: '자세히 봄', choose: '오늘의 선택', out: '밖으로 이어 감' };
+const STEP_HINT: Record<typeof STEPS[number], string> = { open: '어느 화면이든 열었을 때', ask: '음식·음악 추천을 보냄', result: '추천 결과가 화면에 나옴', detail: '추천 이유·상세를 염',
+  choose: '"오늘의 메뉴로"·"오늘의 곡으로"를 누름', out: '지도·레시피·음악 서비스 링크, 메뉴 이름 복사, 공유' };
 
 // 개요 (admin console, 2026-11-26): this period against the one before, the days, and what waits for the admin.
 export function AdminOverview({ token, days, go, stamp }: { token?: string; days: number; go: (s: Section) => void; stamp: number }) {
@@ -14,6 +20,7 @@ export function AdminOverview({ token, days, go, stamp }: { token?: string; days
     const pick = (...names: string[]) => data.series.map(d => names.reduce((n, name) => n + (d.counts[name] || 0), 0));
     return { days: data.series.map(d => d.day), visit: pick('visit'), recommend: pick('recommend:food', 'recommend:music'), food: pick('recommend:food'), music: pick('recommend:music'),
       signup: pick('signup'), login: pick('login'), ai: pick('ai'), errors: pick('client_error'),
+      steps: STEPS.map(step => ({ step, count: pick(`step:${step}`).reduce((a, b) => a + b, 0) })), chip: pick('step:chip').reduce((a, b) => a + b, 0),
       sources: SOURCES.map(s => ({ source: s, came: pick(`from:${s}`).reduce((a, b) => a + b, 0), reached: pick(`reached:${s}`).reduce((a, b) => a + b, 0) })).filter(r => r.came > 0).sort((a, b) => b.came - a.came) };
   }, [data, days]);
   if (error) return <Notice><strong>{error}</strong></Notice>;
@@ -60,6 +67,16 @@ export function AdminOverview({ token, days, go, stamp }: { token?: string; days
       </table></div> : <p className="ac-empty">아직 출처를 아는 방문이 없어요.</p>}
       <p className="ac-footnote">나눠 주는 링크 끝에 <code>?from=kakao</code>처럼 붙이면 여기서 따로 세요. 쓸 수 있는 이름: {SOURCES.filter(s => s !== 'search' && s !== 'other').map(s => <code key={s}>{s}</code>).reduce<React.ReactNode[]>((all, c, n) => n ? [...all, ' ', c] : [c], [])}. 목록에 없는 이름은 "그 밖의 곳"으로 세요.
         "들어옴"은 페이지를 열 때 한 번(새로 고침은 빼고), "첫 결과까지"는 그 방문이 유형 결과·추천 결과·조합 중 하나를 본 경우예요. 날짜는 각각 센 날이라 자정을 넘긴 방문은 갈릴 수 있어요. 친구가 보낸 유형 링크는 자동으로 <code>share</code>예요.</p>
+    </Panel>
+    <Panel title="추천 흐름" sub={`최근 ${days}일 · 2026-12-08부터 셈 · 페이지를 연 한 번마다 단계별로 한 번`}>
+      {view.steps[0].count ? <div className="ac-table-wrap"><table className="ac-table">
+        <thead><tr><th scope="col">단계</th><th scope="col">횟수</th><th scope="col">앞 단계에서 남음</th><th scope="col">처음부터 남음</th></tr></thead>
+        <tbody>{view.steps.map((r, n) => { const before = n ? view.steps[n - 1].count : r.count, first = view.steps[0].count;
+          const pct = (a: number, b: number) => b ? `${Math.min(100, Math.round(a / b * 100))}%` : '—';
+          return <tr key={r.step}><td>{STEP_LABEL[r.step]} <span className="muted">{STEP_HINT[r.step]}</span>{r.step === 'ask' && view.chip > 0 && <span className="muted"> · 예시 칩으로 {num(view.chip)}</span>}</td>
+            <td>{num(r.count)}</td><td>{n ? <>{pct(r.count, before)} {before > r.count && <span className="muted">({num(before - r.count)} 빠짐)</span>}</> : '—'}</td><td>{pct(r.count, first)}</td></tr>; })}</tbody>
+      </table></div> : <p className="ac-empty">아직 센 흐름이 없어요.</p>}
+      <p className="ac-footnote">날짜별 횟수만 모아서 한 사람이 어디서 멈췄는지는 알 수 없어요. 새로 고침하면 다시 세고, 앞 단계를 건너뛰고 들어온 경우(공유 링크로 결과 화면 등)도 있어서 비율은 대략이에요. "오늘의 선택" 없이 밖으로 바로 가는 사람도 있어서 마지막 단계가 앞 단계보다 많을 수 있어요.</p>
     </Panel>
     <div className="ac-grid-2">
       <Panel title="하루 가입" sub={`최근 ${days}일`}>

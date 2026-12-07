@@ -270,9 +270,9 @@ def test_the_server_counts_its_features_and_the_browser_only_its_own(world):
     client.post("/api/auth/verify", json={"token": outbox.token()})
     client.post("/api/auth/login", json=RIGHT)
     client.post("/api/feedback", json={"kind": "idea", "message": "좋아요"})
-    for event in ("visit", "visit", "pair", "type:music"):
+    for event in ("visit", "visit", "pair", "type:music", "step:open", "step:chip", "step:out"):  # funnel steps since 2026-12-08
         assert client.post("/api/stats", json={"event": event}).status_code == 204
-    for wrong in ("signup", "recommend:food", "anything"):  # what the server counts is not the browser's to report
+    for wrong in ("signup", "recommend:food", "anything", "step:anything"):  # what the server counts is not the browser's to report
         assert client.post("/api/stats", json={"event": wrong}).status_code == 422
     with make() as s:
         s.add(User(email="admin@example.com", name="관리자", password_hash="x", is_admin=True, email_verified_at=datetime.now(timezone.utc)))
@@ -282,6 +282,7 @@ def test_the_server_counts_its_features_and_the_browser_only_its_own(world):
     board = client.get("/api/admin/stats", params={"days": 7}, headers=auth).json()
     assert len(board["days"]) == 7 and board["days"][0]["day"] < board["days"][-1]["day"]
     today = board["days"][-1]["counts"]
+    assert today["step:open"] == today["step:chip"] == today["step:out"] == 1
     assert {k: today[k] for k in ("signup", "verify", "login", "feedback", "visit", "pair", "type:music", "recommend:food")} == \
         {"signup": 1, "verify": 1, "login": 1, "feedback": 1, "visit": 2, "pair": 1, "type:music": 1, "recommend:food": 0}
     assert board["totals"] == {"accounts": 2, "confirmedAccounts": 2, "feedback": 1, "openReports": 0}

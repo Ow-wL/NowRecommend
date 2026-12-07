@@ -109,7 +109,8 @@ class Settings(BaseSettings):
     # Where the daily count of new feedback and error reports goes (digest.py, 2026-11-23). Empty: no mail.
     feedback_digest_to: str = ""
     # What one place may add to the dashboard's counts in a day (POST /api/stats, routes/stats.py).
-    stats_daily_per_address: int = 50
+    # 50 → 150 (2026-12-08): the funnel steps (src/funnel.ts) send up to seven more counts per page load.
+    stats_daily_per_address: int = 150
     # Reset mails per day (Korean day; 0 = off): from one address, and to one account, so nobody's inbox can be flooded.
     reset_daily_per_address: int = 3  # 10 → 3, as for the confirmation mails (2026-11-24)
     reset_daily_per_email: int = 3
