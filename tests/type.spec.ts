@@ -133,3 +133,31 @@ test('switching food and music halfway keeps each test where it was, and focus f
   await page.getByRole('button', { name: '이전 문장' }).click();
   await expect(page.locator('.type-question h2')).toBeFocused();
 });
+
+// 2026-12-08: the atlas's sheet was drawn inside the page that a dialog makes inert, so none of its buttons answered.
+test('a type opened from the atlas moves to another type, starts at its top and closes', async ({ page }) => {
+  await page.goto('/#/type/music');
+  await page.getByRole('button', { name: /^EVRF .* 자세히 보기$/ }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.getByRole('heading', { name: /^EVRF / })).toBeVisible();
+  await dialog.locator('.type-related button').first().click();
+  await expect(dialog.locator('h2')).not.toHaveText(/^EVRF /);
+  await expect.poll(() => dialog.evaluate(d => d.scrollTop)).toBe(0);
+  await dialog.locator('.type-related').scrollIntoViewIfNeeded();
+  await dialog.getByRole('button', { name: '닫기' }).click();  // still in reach after scrolling
+  await expect(dialog).toHaveCount(0);
+  await expect(page.locator('main')).not.toHaveAttribute('inert', '');
+});
+
+test('the type card opens at full size', async ({ page }) => {
+  await page.goto('/#/type/food');
+  await page.getByRole('button', { name: '테스트 시작' }).click();
+  await answerAll(page);
+  await page.getByRole('button', { name: '유형 카드 크게 보기' }).click();
+  const dialog = page.getByRole('dialog', { name: '내 유형 카드' });
+  await expect(dialog.locator('img')).toBeVisible();
+  expect(await dialog.locator('img').evaluate(i => i.getBoundingClientRect().width)).toBeGreaterThan(300);
+  await expect(dialog.getByRole('button', { name: '저장' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+});
