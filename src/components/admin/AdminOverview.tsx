@@ -75,9 +75,9 @@ export function AdminOverview({ token, days, go, stamp }: { token?: string; days
           // A request and its result follow one after another; details, a choice and a way out are each a part of the results.
           const chained = r.step === 'ask' || r.step === 'result';
           return <tr key={r.step}><td>{STEP_LABEL[r.step]} <span className="muted">{STEP_HINT[r.step]}</span>{r.step === 'ask' && view.chip > 0 && <span className="muted"> · 예시 칩으로 {num(view.chip)}</span>}</td>
-            <td>{num(r.count)}</td><td>{base && base !== 'chip' ? <>{STEP_LABEL[base]}의 {before ? `${Math.min(100, Math.round(r.count / before * 100))}%` : '—'}{chained && before > r.count && <span className="muted"> ({num(before - r.count)} 빠짐)</span>}</> : '—'}</td></tr>; })}</tbody>
+            <td>{num(r.count)}</td><td>{base && base !== 'chip' ? <>{STEP_LABEL[base]}의 {before ? `${Math.round(r.count / before * 100)}%` : '—'}{chained && before > r.count && <span className="muted"> ({num(before - r.count)} 빠짐)</span>}</> : '—'}</td></tr>; })}</tbody>
       </table></div> : <p className="ac-empty">아직 센 흐름이 없어요.</p>}
-      <p className="ac-footnote">페이지를 연 한 번 안에서 앞 단계를 거친 경우만 세요. "자세히 봄"·"오늘의 선택"·"밖으로 이어 감"은 각각 "결과 봄" 중 몇 번인지예요(서로 겹칠 수 있어요). 날짜별 횟수만 모아서 한 사람이 어디서 멈췄는지는 알 수 없고, 새로 고침하면 다시 세요. 같은 브라우저가 하루에 너무 많이 보내면 일부는 세지 않아서 비율은 대략이에요.</p>
+      <p className="ac-footnote">페이지를 연 한 번 안에서 앞 단계를 거친 경우만 세요. "자세히 봄"·"오늘의 선택"·"밖으로 이어 감"은 각각 "결과 봄" 중 몇 번인지예요(서로 겹칠 수 있어요). 날짜별 횟수만 모아서 한 사람이 어디서 멈췄는지는 알 수 없고, 새로 고침하면 다시 세요. 같은 접속 주소(IP)에서 하루에 너무 많이 보내면 일부는 세지 않고, 자정을 넘긴 방문은 날짜가 갈려서 비율은 대략이에요(100%를 넘을 수도 있어요).</p>
     </Panel>
     <div className="ac-grid-2">
       <Panel title="하루 가입" sub={`최근 ${days}일`}>
