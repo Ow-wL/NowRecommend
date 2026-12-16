@@ -10,7 +10,11 @@
 
 ![React](https://img.shields.io/badge/React_19-20232A?logo=react&logoColor=61DAFB) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL_17_·_pgvector-4169E1?logo=postgresql&logoColor=white) ![Cloud Run](https://img.shields.io/badge/Cloud_Run-4285F4?logo=googlecloud&logoColor=white) ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?logo=githubpages&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?logo=googlegemini&logoColor=white)
 
-<img src="docs/images/result-food-light.png" alt="'비 오는 저녁, 맵지 않고 따뜻한 국물 요리'에 대한 음식 추천 결과. 저녁·따뜻함·국물 조건과 매콤함 제외 칩, AI 추정 재료 안내, 닭곰탕·갈비탕·칼국수 카드" width="860">
+### [▶ 지금 써 보기](https://nowrec.kr)
+
+<a href="https://nowrec.kr"><img src="docs/images/demo.gif" alt="시연: '비 오는 저녁, 맵지 않고 따뜻한 국물 요리'를 입력하면 메뉴 3개가, '과제할 때 듣는 연주곡'을 고르면 어울리는 곡이 나온다" width="860"></a>
+
+<sub>서버와 AI 없이 동작하는 오프라인 모드(등록 목록 추천)를 녹화했습니다(2026-12-17).</sub>
 
 </div>
 
@@ -33,6 +37,9 @@
 
 <table>
   <tr>
+    <td colspan="2" align="center"><img src="docs/images/result-food-light.png" alt="'비 오는 저녁, 맵지 않고 따뜻한 국물 요리'에 대한 음식 추천 결과. 저녁·따뜻함·국물 조건과 매콤함 제외 칩, AI 추정 재료 안내, 닭곰탕·갈비탕·칼국수 카드" width="760"><br><sub><b>AI 추천 결과</b> — 운영 사이트에서 문장 하나로 받은 메뉴 3개</sub></td>
+  </tr>
+  <tr>
     <td width="50%" align="center"><img src="docs/images/home-light.png" alt="홈 화면. '오늘 뭐 먹지? 한 문장이면 끝.' 입력창과 예시 칩, 음식·음악·음식 + 음악 카드"><br><sub><b>홈</b> — 한 문장으로 바로 추천받거나, 음식·음악·같이 추천으로 들어갑니다</sub></td>
     <td width="50%" align="center"><img src="docs/images/type-light.png" alt="취향 유형 테스트 화면. 음식·음악 전환, 테스트 시작 버튼, 음식 유형 16가지 카드"><br><sub><b>취향 유형</b> — 24문장에 답하면 네 글자 유형, 16가지 도감</sub></td>
   </tr>
@@ -41,7 +48,7 @@
   </tr>
 </table>
 
-<sub>운영 사이트 nowrec.kr에서 로그인하지 않은 상태로 찍었습니다(2026-11-29). 위 추천 결과는 그때 AI가 고른 것이라 같은 문장이어도 다시 받으면 달라질 수 있습니다. 음식 사진은 Unsplash·Pexels·Wikimedia Commons(사진별 출처는 앱의 사진 정보).</sub>
+<sub>운영 사이트 nowrec.kr에서 로그인하지 않은 상태로 찍었습니다(2026-11-29). 위 AI 추천 결과는 그때 AI가 고른 것이라 같은 문장이어도 다시 받으면 달라질 수 있습니다. 음식 사진은 Unsplash·Pexels·Wikimedia Commons(사진별 출처는 앱의 사진 정보).</sub>
 
 ## ✨ 주요 기능
 
