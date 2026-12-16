@@ -56,13 +56,29 @@ def _squash(text: str) -> str:
     return "".join((text or "").split()).lower()
 
 
+# Other names a reviewed dish goes by on menus, each read like the dish's own name. Only names of the same food: 소바 and
+# 막국수 are 메밀국수, 뼈해장국 is 감자탕 by another name; 보쌈 and 수육, 삼계탕 and 백숙 look alike but are not the same.
+OTHER_NAMES = {
+    "햄버거": ("버거",),
+    "소고기 스테이크": ("스테이크",),
+    "물냉면": ("냉면",),
+    "연어 초밥": ("초밥", "스시"),
+    "메밀국수": ("막국수", "소바"),
+    "제육볶음": ("제육",),
+    "감자탕": ("뼈해장국", "뼈다귀"),
+    "양꼬치": ("꼬치",),
+}
+
+
 def borrows_from(name: str, detail: str, dish: str) -> bool:
-    """Whether a menu is a kind of `dish`, so that dish's picture can stand for it: the dish's name is in the menu's name or
-    its line ("뿌링클", "BHC · 치킨" → 치킨). The model is asked for the closest dish and gave neighbours too (돼지국밥 →
+    """Whether a menu is a kind of `dish`, so that dish's picture can stand for it: every word of the dish's name, or of
+    one of its OTHER_NAMES, is in the menu's name or line ("뿌링클", "BHC · 치킨" → 치킨; "버섯 크림 리조토" → 버섯
+    리조토; "모둠 초밥" → 연어 초밥 by 초밥). The model is asked for the closest dish and gave neighbours too (돼지국밥 →
     선지해장국, 모듬 생선구이 정식 → 수육, 소고기 샤브샤브 → 볶음밥; reports of 2026-12-08), whose picture shows another
     food: with no such name the menu shows its emoji instead."""
-    dish = _squash(dish)
-    return bool(dish) and (dish in _squash(name) or dish in _squash(detail))
+    menu = _squash(f"{name} {detail}")
+    forms = (dish or "").strip(), *OTHER_NAMES.get((dish or "").strip(), ())
+    return any(form.split() and all(_squash(word) in menu for word in form.split()) for form in forms)
 
 
 def parent_of(session: Session, category: str, base_dish: str, name: str = "", detail: str = "") -> str | None:
