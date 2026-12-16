@@ -30,6 +30,11 @@ describe('pages for search engines', () => {
       expect(page).not.toContain('noindex'); expect(p.title.length).toBeLessThan(70);
     }
   });
+  it('keeps every description within the 80 characters Naver asks for', () => {
+    // Naver Search Advisor flagged the home page's, 124 characters long (2026-12-16).
+    const own = home.match(/<meta name="description" content="([^"]*)"/)![1];
+    for (const text of [own, ...pages.map(p => p.description)]) { expect(text.length).toBeGreaterThan(30); expect(text.length).toBeLessThanOrEqual(80); }
+  });
   it('fails the build when the home page loses a tag it fills in', () => {
     expect(() => landingHtml(home.replace(/<link rel="canonical"[^>]*>/, ''), 'https://nowrec.kr/', pages[0])).toThrow(/landing page/);
   });

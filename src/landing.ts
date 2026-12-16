@@ -45,8 +45,8 @@ function typePage(category: Category): LandingPage {
   const items = codes.map(code => `<li><b>${code} ${escape(TYPE_NAMES[category][code])}</b> — ${escape(TYPE_DETAILS[category][code]?.line ?? '')}</li>`).join('\n');
   const title = `${word} 취향 유형 테스트 — 16가지 유형 | 지금 추천`;
   const description = category === 'food'
-    ? '24문장에 답하면 3분 만에 나만의 네 글자 음식 취향 유형이 나와요. 혼밥 국밥 장인부터 브런치 모임장까지 16가지 유형과 친구 궁합을 확인해 보세요.'
-    : '24문장에 답하면 3분 만에 나만의 네 글자 음악 취향 유형이 나와요. 떼창하는 레트로 팬부터 집중 모드 장인까지 16가지 유형과 친구 궁합을 확인해 보세요.';
+    ? '24문장에 답하면 3분 만에 나만의 네 글자 음식 취향 유형이 나와요. 16가지 유형과 친구 궁합을 확인해 보세요.'
+    : '24문장에 답하면 3분 만에 나만의 네 글자 음악 취향 유형이 나와요. 16가지 유형과 친구 궁합을 확인해 보세요.';
   const go = `../#/type/${category}`;
   const body = `<h1>${word} 취향 유형 테스트</h1>
 <p>${escape(description)}</p>
@@ -68,10 +68,11 @@ export const MENU_SITUATIONS = [
 
 function menuPage(): LandingPage {
   const title = '오늘 뭐 먹지? 상황을 한 문장으로 말하면 메뉴 3개 | 지금 추천';
-  const description = '날씨, 기분, 같이 먹는 사람, 피하고 싶은 재료를 한 문장으로 적으면 AI가 메뉴 3개를 이유와 함께 골라 드려요. 적기 귀찮으면 예시를 한 번 눌러도 돼요. 가입 없이 바로 써 보세요.';
+  const description = '날씨, 기분, 피하고 싶은 재료를 한 문장으로 적으면 AI가 메뉴 3개를 이유와 함께 골라 드려요. 가입 없이 바로 써 보세요.';
   const items = MENU_SITUATIONS.map(s => `<li><b>“${escape(s)}”</b></li>`).join('\n');
   const body = `<h1>오늘 뭐 먹지? 한 문장이면 끝</h1>
 <p>${escape(description)}</p>
+<p>같이 먹는 사람을 적어도 좋고, 적기 귀찮으면 예시를 한 번 눌러도 돼요.</p>
 <p><a href="../#/home">메뉴 골라 받기</a></p>
 <h2>이렇게 적어 보세요</h2>
 <ul>${items}</ul>
