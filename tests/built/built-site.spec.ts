@@ -181,7 +181,7 @@ test('every food photo the table names is shipped with its smaller copies, and n
   expect(readdirSync(new URL('mid/', folder)).sort()).toEqual(named);
   // The Unsplash photos moved into the site and still say whose they are.
   const unsplash = entries.filter(([, entry]) => entry.source === 'unsplash');
-  expect(unsplash).toHaveLength(38);
+  expect(unsplash).toHaveLength(41);  // 38 moved in 2026-11, 생선구이·수육·샤브샤브 added 2026-12-16
   for (const [id, entry] of unsplash) {
     expect(entry.image, id).toBe(`food/${id}.jpg`);
     expect(entry.credit?.author, id).toBeTruthy();
