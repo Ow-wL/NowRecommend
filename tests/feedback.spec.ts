@@ -32,6 +32,11 @@ test('a menu name is copied from its details, and nothing else with it', async (
   await dialog.getByRole('button', { name: '메뉴 이름 복사' }).click();
   expect(await page.evaluate(() => (window as any).copied)).toBe(name);
   await expect(dialog.getByRole('status')).toContainText('배달앱 검색창에 붙여 넣어 보세요');
+  // Each delivery app's own page (no search or order link exists for outside sites), named as what it opens.
+  const apps = dialog.getByRole('region', { name: '배달앱에서 찾기' }).getByRole('link');
+  await expect(apps).toHaveCount(3);
+  await expect(apps.first()).toHaveAttribute('href', 'https://www.baemin.com/');
+  await expect(apps.first()).toHaveAccessibleName('배달의민족 홈페이지 열기 (새 탭)');
 });
 
 test('sharing shows what goes first and leaves the sentence out unless asked', async ({ page }) => {

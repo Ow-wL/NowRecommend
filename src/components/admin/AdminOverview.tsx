@@ -10,7 +10,7 @@ import { AFTER, STEPS } from '../../funnel';
 // The steps a page load goes through (src/funnel.ts, counted from 2026-12-08).
 const STEP_LABEL: Record<typeof STEPS[number], string> = { open: '앱 열기', ask: '추천 요청', result: '결과 봄', detail: '자세히 봄', choose: '오늘의 선택', out: '밖으로 이어 감' };
 const STEP_HINT: Record<typeof STEPS[number], string> = { open: '홈·추천 화면을 열었을 때', ask: '음식·음악 추천을 보냄', result: '추천 결과가 화면에 나옴', detail: '추천 이유·상세를 염',
-  choose: '"오늘의 메뉴로"·"오늘의 곡으로"를 누름', out: '지도·레시피·음악 서비스 링크, 메뉴 이름 복사, 공유' };
+  choose: '"오늘의 메뉴로"·"오늘의 곡으로"를 누름', out: '지도·레시피·배달앱·음악 서비스 링크, 메뉴 이름 복사, 공유' };
 
 // 개요 (admin console, 2026-11-26): this period against the one before, the days, and what waits for the admin.
 export function AdminOverview({ token, days, go, stamp }: { token?: string; days: number; go: (s: Section) => void; stamp: number }) {

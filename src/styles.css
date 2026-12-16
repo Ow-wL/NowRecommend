@@ -963,8 +963,14 @@ main:has(.why[open]) .check-legend .when-open { display: inline; }
 .item-details { display: grid; gap: 14px; }
 .details-head { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: center; }
 .details-head .listen-links { display: grid; gap: 8px; }
-.copy-name-status { margin: 0; }
-.copy-name-status:empty { margin-top: -8px; }
+/* Delivery apps (components/DeliveryApps.tsx): the copy button and each app's page, under a menu's details and its choice. */
+.delivery-apps { display: grid; gap: 8px; padding: 14px 16px; background: var(--fill-1); border-radius: 16px; text-align: left; }
+.delivery-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.delivery-head b { font-size: 14px; margin-right: auto; }
+.delivery-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.delivery-links .button { justify-content: center; padding-inline: 6px; white-space: nowrap; font-size: 13px; }
+.delivery-apps p { margin: 0; }
+.copy-name-status:empty { display: none; }
 .details-why { padding: 16px 18px; background: var(--fill-1); border-radius: 16px; }
 .details-why h3 { margin: 0 0 8px; }
 .details-why h4 { margin: 14px 0 6px; font-size: 13px; font-weight: 500; color: var(--text-muted); }

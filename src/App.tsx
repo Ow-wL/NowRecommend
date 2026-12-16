@@ -50,6 +50,7 @@ import { LearnLoop } from './components/LearnLoop';
 import { countVisit, sendStat } from './api/stats';
 import { dropFromParam, noteLanding, noteReached } from './source';
 import { leavesSite, noteStep, opensLink, type Step as FunnelStep } from './funnel';
+import { DeliveryApps } from './components/DeliveryApps';
 import { TasteReasons } from './components/TasteReasons';
 import { TasteType } from './components/TasteType';
 import { parseShared, percentsOf, requestForType } from './tasteType';
@@ -917,6 +918,7 @@ export default function App() {
               <a className="button primary" href={mapSearch(chosen)} target="_blank" rel="noopener noreferrer"><MapPin size={17} />네이버 지도에서 {chosen.name} 검색 (새 탭)</a>
               <a className="button secondary" href={recipeSearch(chosen)} target="_blank" rel="noopener noreferrer"><BookOpen size={17} />만개의레시피에서 레시피 검색 (새 탭)</a>
               <p className="small muted">검색 결과예요. 판매 여부·가격·영업·배달 가능 여부는 각 서비스에서 확인해주세요.</p>
+              <DeliveryApps name={chosen.name} />
             </> : <>
               {song && <a className="button primary" href={song} target="_blank" rel="noopener noreferrer"><Play size={17} fill="currentColor" />Apple Music에서 듣기 (새 탭)</a>}
               <a className={`button ${song ? 'secondary' : 'primary'}`} href={youtubeSearch(chosen)} target="_blank" rel="noopener noreferrer" aria-label="YouTube에서 찾기 (새 탭)"><Search size={17} />YouTube에서 찾기 (새 탭)</a>
