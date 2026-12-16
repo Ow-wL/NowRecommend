@@ -337,6 +337,79 @@
       "source": "user_request"
     },
     {
+      "id": "f-saengseon",
+      "category": "food",
+      "name": "생선구이",
+      "artist": null,
+      "subtitle": "고소함 · 따뜻함",
+      "description": "노릇하게 구운 생선에 밥 한 공기, 든든한 백반 한 상.",
+      "tags": [
+        "고소함",
+        "따뜻함",
+        "혼자",
+        "점심",
+        "저녁",
+        "한식",
+        "든든함"
+      ],
+      "ingredients": [
+        "생선",
+        "콩"
+      ],
+      "emoji": "🐟",
+      "color": "#eef0e6",
+      "source": "user_request"
+    },
+    {
+      "id": "f-suyuk",
+      "category": "food",
+      "name": "수육",
+      "artist": null,
+      "subtitle": "담백함 · 따뜻함",
+      "description": "부드럽게 삶은 고기를 얇게 썰어 새우젓과 함께.",
+      "tags": [
+        "담백함",
+        "따뜻함",
+        "함께",
+        "저녁",
+        "한식",
+        "든든함"
+      ],
+      "ingredients": [
+        "돼지고기",
+        "해산물"
+      ],
+      "emoji": "🥩",
+      "color": "#f4e7dc",
+      "source": "user_request"
+    },
+    {
+      "id": "f-shabu",
+      "category": "food",
+      "name": "샤브샤브",
+      "artist": null,
+      "subtitle": "담백함 · 따뜻함 · 국물",
+      "description": "맑은 육수에 얇은 고기와 채소를 살짝 데쳐 먹는 전골.",
+      "tags": [
+        "담백함",
+        "따뜻함",
+        "국물",
+        "함께",
+        "저녁",
+        "채소"
+      ],
+      "ingredients": [
+        "소고기",
+        "돼지고기",
+        "버섯",
+        "콩",
+        "밀"
+      ],
+      "emoji": "🍲",
+      "color": "#e6efe8",
+      "source": "user_request"
+    },
+    {
       "id": "f-dakgalbi",
       "category": "food",
       "name": "닭갈비",
