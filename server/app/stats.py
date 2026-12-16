@@ -26,8 +26,10 @@ SERVER_EVENTS = ("recommend:food", "recommend:music", "youtube", "signup", "veri
 SOURCES = ("kakao", "insta", "threads", "x", "everytime", "cafe", "community", "dev", "guide", "share", "search", "other")
 # Since 2026-12-06 (plans-feedback §3-2, §3-4): a menu's name copied, and results shared with or without the sentence.
 # Since 2026-12-08 (src/funnel.ts): how far a page load got, each step once.
+# Since 2026-12-17 (src/delivery.ts): a delivery app's page opened from a menu.
+DELIVERY_APPS = ("baemin", "coupangeats", "yogiyo")
 STEPS = ("open", "ask", "chip", "result", "detail", "choose", "out")
-CLIENT_EVENTS = ("visit", "pair", "type:food", "type:music", "copy:menu", "share:picks", "share:full") + tuple(f"step:{s}" for s in STEPS) + tuple(f"{kind}:{s}" for kind in ("from", "reached") for s in SOURCES)
+CLIENT_EVENTS = ("visit", "pair", "type:food", "type:music", "copy:menu", "share:picks", "share:full") + tuple(f"step:{s}" for s in STEPS) + tuple(f"delivery:{a}" for a in DELIVERY_APPS) + tuple(f"{kind}:{s}" for kind in ("from", "reached") for s in SOURCES)
 EVENTS = SERVER_EVENTS + CLIENT_EVENTS
 KEEP_DAYS = 400  # a little over a year, so last year's same month can be compared (retention.py removes older days)
 

@@ -10,7 +10,7 @@ const FEATURES: [string, string][] = [
   ['recommend:food', '음식 추천'], ['recommend:music', '음악 추천'], ['pair', '음식·음악 짝꿍'], ['type:food', '음식 취향 유형 테스트'],
   ['type:music', '음악 취향 유형 테스트'], ['youtube', 'YouTube 재생'], ['signup', '가입'], ['verify', '이메일 확인'], ['login', '로그인'],
   ['feedback', '의견 보내기'], ['report', '오류 신고'],
-  ['copy:menu', '메뉴 이름 복사'], ['share:picks', '후보만 공유'], ['share:full', '문장·조건 함께 공유'],
+  ['copy:menu', '메뉴 이름 복사'], ['delivery:baemin', '배달의민족 열기'], ['delivery:coupangeats', '쿠팡이츠 열기'], ['delivery:yogiyo', '요기요 열기'], ['share:picks', '후보만 공유'], ['share:full', '문장·조건 함께 공유'],
 ];
 const sum = (board: StatsBoard, name: string) => board.days.reduce((n, d) => n + (d.counts[name] || 0), 0);
 const short = (day: string) => `${Number(day.slice(5, 7))}/${Number(day.slice(8, 10))}`;
