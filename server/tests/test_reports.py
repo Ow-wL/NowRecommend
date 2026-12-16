@@ -82,7 +82,7 @@ def test_signing_up_cannot_make_an_admin(client, db_session):
 
 
 def test_dropping_a_borrowed_picture_lasts_through_the_next_pick_and_only_applies_to_ai_picks(client, db_session):
-    pick = FreePick("인절미 빙수", "카페 · 디저트", "t", "c", "high", [], [], "치킨")
+    pick = FreePick("간장 반반 콤보", "교촌 · 치킨", "t", "c", "high", [], [], "치킨")
     row = persist_picks(db_session, "food", [pick])[0]
     assert row.parent_id == "f13"
     report = client.post("/api/reports", json={"itemId": row.id, "kind": "wrong_image"}).json()["id"]
@@ -123,3 +123,16 @@ def test_a_repeated_report_and_a_pile_on_one_item_add_no_rows(client, db_session
     for n in range(OPEN_PER_ITEM + 5):
         assert client.post("/api/reports", json={"itemId": item, "kind": "other", "note": f"다른 말 {n}"}).status_code == 201
     assert db_session.scalar(select(func.count()).select_from(Report).where(Report.item_id == item)) == OPEN_PER_ITEM
+
+
+def test_a_borrowed_picture_must_show_the_same_food(db_session):
+    # Reports of 2026-12-08: the model's "closest dish" lent 선지해장국's picture to 돼지국밥.
+    from app.ai_items import borrows_from
+    assert borrows_from("뿌링클", "BHC · 치킨", "치킨") and borrows_from("들기름 막국수", "한식 · 차가운 면", "막국수")
+    assert not borrows_from("돼지국밥", "한식 · 국밥", "선지해장국") and not borrows_from("소고기 샤브샤브", "담백함 · 국물", "볶음밥")
+    pick = FreePick("모듬 생선구이 정식", "한식 · 생선구이", "t", "c", "high", [], [], "치킨")
+    row = persist_picks(db_session, "food", [pick])[0]
+    assert row.parent_id is None
+    row.parent_id = "f13"  # a link saved before the rule
+    db_session.commit()
+    assert persist_picks(db_session, "food", [pick])[0].parent_id is None

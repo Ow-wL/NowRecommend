@@ -25,7 +25,7 @@ FIELD_NOTES = {
     "contextReason": "이번 상황과의 연결, 40자 이내 한 문장. 비우지 않는다.",
     "sound": "곡의 실제 소리, 20자 안팎. 비우지 않는다.",
     "releaseYear": "처음 발매된 해.",
-    "baseDish": "baseDishes 중 가장 가까운 음식 이름, 없으면 빈 문자열.",
+    "baseDish": "이 메뉴가 baseDishes 중 한 음식의 한 종류일 때만 그 이름. 비슷하기만 한 다른 음식이면 빈 문자열.",
     "ingredients": "ingredientWords 중 이 메뉴에 들어가는 것.",
 }
 PICKS_NOTE = "추천 목록. 요청의 count개를 빠짐없이 채운다."

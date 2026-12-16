@@ -52,11 +52,31 @@ def find_existing(session: Session, category: str, name: str, detail: str) -> It
     return (reviewed or rows or [None])[0]
 
 
-def parent_of(session: Session, category: str, base_dish: str) -> str | None:
-    """The reviewed general dish a detail menu belongs to, by the name the model chose from baseDishes."""
-    if not base_dish or category != "food":
+def _squash(text: str) -> str:
+    return "".join((text or "").split()).lower()
+
+
+def borrows_from(name: str, detail: str, dish: str) -> bool:
+    """Whether a menu is a kind of `dish`, so that dish's picture can stand for it: the dish's name is in the menu's name or
+    its line ("뿌링클", "BHC · 치킨" → 치킨). The model is asked for the closest dish and gave neighbours too (돼지국밥 →
+    선지해장국, 모듬 생선구이 정식 → 수육, 소고기 샤브샤브 → 볶음밥; reports of 2026-12-08), whose picture shows another
+    food: with no such name the menu shows its emoji instead."""
+    dish = _squash(dish)
+    return bool(dish) and (dish in _squash(name) or dish in _squash(detail))
+
+
+def parent_of(session: Session, category: str, base_dish: str, name: str = "", detail: str = "") -> str | None:
+    """The reviewed general dish a detail menu belongs to, by the name the model chose from baseDishes, when the menu is
+    a kind of it (borrows_from)."""
+    if not base_dish or category != "food" or not borrows_from(name, detail, base_dish):
         return None
     return session.scalars(select(Item.id).where(Item.category == "food", Item.status == "reviewed", func.lower(Item.name) == base_dish.lower())).first()
+
+
+def parent_still_fits(session: Session, row: Item) -> bool:
+    """A picture borrowed before borrows_from: kept only if the menu is a kind of that dish."""
+    parent = session.get(Item, row.parent_id) if row.parent_id else None
+    return parent is not None and borrows_from(row.name, row.subtitle, parent.name)
 
 
 def persist_picks(session: Session, category: str, picks: list[FreePick]) -> list[Item]:
@@ -73,14 +93,17 @@ def persist_picks(session: Session, category: str, picks: list[FreePick]) -> lis
                        subtitle=pick.detail or (trait_summary(tags, vocab.extraTags) if tags else "음식"),
                        description=f"AI가 직접 고른 {'곡' if category == 'music' else '메뉴'}예요. 실제 정보는 검색으로 확인해주세요.",
                        tags=tags, ingredients=ingredients, emoji=EMOJI[category], color=COLOR[category],
-                       release_year=pick.release_year, parent_id=parent_of(session, category, pick.base_dish),
+                       release_year=pick.release_year, parent_id=parent_of(session, category, pick.base_dish, pick.name, pick.detail),
                        status="draft", source="ai_draft", ai_fields=["name", "subtitle", "tags"], review_notes=[AI_PICK_NOTE])
             session.add(row)
         elif row.status == "draft":  # an AI draft saved before these fields existed, or with less known
             row.release_year = row.release_year or pick.release_year
             row.ingredients = row.ingredients or ingredients
             # "" means an admin took the borrowed picture away (routes/reports.py): it stays away.
-            row.parent_id = parent_of(session, category, pick.base_dish) if row.parent_id is None else row.parent_id
+            # A link made before borrows_from that shows another food is dropped (None, so a fitting dish can still come).
+            if row.parent_id and not parent_still_fits(session, row):
+                row.parent_id = None
+            row.parent_id = parent_of(session, category, pick.base_dish, pick.name, pick.detail) if row.parent_id is None else row.parent_id
         rows.append(row)
     try:
         session.commit()
