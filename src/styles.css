@@ -899,6 +899,11 @@ main:has(.why[open]) .check-legend .when-open { display: inline; }
 .legal-page .notice { margin-top: 16px; }
 .legal-other { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); }
 .login-panel .notice { margin-bottom: 20px; }
+/* The operator's notice (components/Notice.tsx, 2026-12-18): a calm line that leads to #/notice, not a warning. */
+.operator-notice { background: var(--fill-1); align-items: flex-start; }
+.operator-notice p { margin: 0; color: var(--text); }
+.operator-notice .text-button { display: inline-flex; align-items: center; gap: 4px; margin: 6px 0 0; font-weight: 600; }
+.notice-page section + section { margin-top: 20px; }
 
 /* ── Dialogs ──────────────────────────────────────── */
 .modal-backdrop { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 16px; background: var(--overlay); animation: fade var(--normal) var(--ease); }
