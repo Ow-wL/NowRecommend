@@ -49,6 +49,9 @@ def test_only_an_admin_writes_and_everyone_reads_what_is_published(board):
 
         edited = client.post(f"/api/admin/notices/{draft['id']}", json={"title": "이제 공개", "body": "고쳤어요", "state": "published"}).json()
         assert edited["state"] == "published" and edited["title"] == "이제 공개"
+        now_live = client.post(f"/api/admin/notices/{later['id']}", json={"title": "예약 글", "body": "지금 보여요", "state": "published"}).json()
+        assert now_live["postedAt"] < at(0)  # clearing the time publishes now, not at the old schedule
+        assert "예약 글" in [n["title"] for n in client.get("/api/notices").json()["notices"]]
         assert client.post(f"/api/admin/notices/{later['id']}/delete").status_code == 204
         assert client.post(f"/api/admin/notices/{later['id']}/delete").status_code == 404
         assert len(client.get("/api/admin/notices").json()["notices"]) == 3

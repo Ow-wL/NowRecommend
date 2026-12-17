@@ -62,7 +62,7 @@ class Draft(BaseModel):
     banner: Banner = ""
     state: Literal["draft", "published"] = "draft"
     pinned: bool = False
-    showFrom: datetime | None = None    # none: now
+    showFrom: datetime | None = None    # none: now, also when an edit clears it (the console sends the old time otherwise)
     bannerUntil: datetime | None = None
 
     @field_validator("showFrom", "bannerUntil")
@@ -74,7 +74,7 @@ class Draft(BaseModel):
 
 
 def _apply(notice: Notice, draft: Draft) -> None:
-    show_from = draft.showFrom or notice.show_from or datetime.now(timezone.utc)
+    show_from = draft.showFrom or datetime.now(timezone.utc)
     if draft.bannerUntil is not None and draft.bannerUntil <= show_from:
         raise HTTPException(422, "배너 끝 시각은 게시 시각보다 뒤여야 해요.")
     notice.title, notice.body, notice.banner, notice.state, notice.pinned = draft.title, draft.body, draft.banner, draft.state, draft.pinned
