@@ -1,6 +1,7 @@
 import { apiJson, API_BASE_URL } from './client';
 export { ADMIN_DENIED } from './client';
 import { authHeaders } from './auth';
+import { validNotice, type PostedNotice } from './notices';
 
 // The admin console's own routes (server/app/routes/admin.py, 2026-11-26). Every one needs an admin account; the server
 // checks on each request. Answers are checked for their shape only as far as the screens rely on it.
@@ -92,7 +93,18 @@ export const ACTION_LABEL: Record<string, string> = {
   feedback_delete: '의견 삭제', report_resolved: '신고 처리 완료', report_dismissed: '신고 반려', report_open: '신고 다시 열기', report_drop_image: '참고 사진 빼기',
   song_ready: '신곡 추천에 씀', song_skip: '신곡 뺌', song_new: '신곡 되돌림', song_add: '신곡 직접 넣음',
   grant_admin: '관리자 지정', revoke_admin: '관리자 권한 회수',
+  notice_add: '공지 작성', notice_edit: '공지 수정', notice_delete: '공지 삭제',
 };
+
+// 공지 (server/app/routes/notices.py, 2026-12-18): drafts included. Times go as ISO strings with their zone.
+export type AdminNotice = PostedNotice & { state: 'draft' | 'published'; updatedAt: string | null };
+export type NoticeDraft = { title: string; body: string; banner: string; state: 'draft' | 'published'; pinned: boolean; showFrom: string | null; bannerUntil: string | null };
+const validAdminNotice = (v: any): v is AdminNotice => validNotice(v) && ((v as any).state === 'draft' || (v as any).state === 'published');
+const validAdminNotices = (v: any): v is { notices: AdminNotice[] } => obj(v) && Array.isArray(v.notices) && v.notices.every(validAdminNotice);
+export const fetchAdminNotices = (token: string, o?: Options) => get('/api/admin/notices', validAdminNotices, token, o);
+export const saveNotice = (token: string, id: string | null, draft: NoticeDraft, o?: Options) =>
+  post(id ? `/api/admin/notices/${encodeURIComponent(id)}` : '/api/admin/notices', draft, validAdminNotice, token, o);
+export const deleteNotice = (token: string, id: string, o?: Options) => post(`/api/admin/notices/${encodeURIComponent(id)}/delete`, undefined, (v: unknown): v is null => v === null, token, o);
 
 // The lab (server/app/routes/lab.py, 2026-12-01): one sentence to Gemini and Claude at once. Both models may take a while,
 // so it waits longer than the other routes.

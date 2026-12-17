@@ -1,3 +1,4 @@
+import type { PostedNotice } from './api/notices';
 import { Archive, Download, HardDrive, LogIn, MessageCircle, RefreshCw, Shapes, Sparkles, Trash2, Utensils, type LucideIcon } from 'lucide-react';
 
 // The operator's notice of a change (2026-12-18): the terms (7. 서비스의 변경과 중단) promise that a change for the worse
@@ -47,3 +48,41 @@ export const NOTICE: Notice = {
 export function daysLeft(now = new Date(), startsAt = NOTICE.startsAt): number {
   return Math.max(0, Math.ceil((new Date(startsAt).getTime() - now.getTime()) / 86_400_000));
 }
+
+// ---- notices the operator posts from the admin console (2026-12-18) ----
+/** The built-in notice above goes by this id in the list (#/notice/pause). */
+export const PAUSE_ID = 'pause';
+export type NoticeBlock = { kind: 'p'; lines: string[] } | { kind: 'ul'; items: string[] };
+
+/** A posted notice's body, plain text: a blank line starts a paragraph, lines starting with "- " or "• " make a list. Shown
+ * as text only, so nothing typed into it becomes markup. */
+export function bodyBlocks(body: string): NoticeBlock[] {
+  const blocks: NoticeBlock[] = [];
+  for (const chunk of body.replace(/\r\n?/g, '\n').split(/\n\s*\n/)) {
+    for (const raw of chunk.split('\n')) {
+      const line = raw.trim();
+      if (!line) continue;
+      const item = line.match(/^[-•]\s+(.*)$/)?.[1];
+      const last = blocks[blocks.length - 1];
+      if (item !== undefined) { if (last?.kind === 'ul') last.items.push(item); else blocks.push({ kind: 'ul', items: [item] }); }
+      else if (last?.kind === 'p') last.lines.push(line);
+      else blocks.push({ kind: 'p', lines: [line] });
+    }
+    blocks.push({ kind: 'p', lines: [] });  // the blank line ends what came before
+  }
+  return blocks.filter(b => b.kind === 'ul' || b.lines.length);
+}
+
+/** Whether a posted notice's banner is up now: it has a line, has started, and has not reached its end. */
+export const bannerUp = (n: PostedNotice, now = new Date()) =>
+  !!n.banner && new Date(n.postedAt) <= now && (!n.bannerUntil || new Date(n.bannerUntil) > now);
+
+/** The one banner on the home screen: a pinned posted notice first, then the built-in pause notice (while the server runs,
+ * as before), then the newest other posted one. `null` shows nothing. */
+export function pickBanner(posted: PostedNotice[], pauseShown: boolean, now = new Date()): PostedNotice | 'pause' | null {
+  const up = posted.filter(n => bannerUp(n, now));
+  return up.find(n => n.pinned) ?? (pauseShown ? 'pause' : null) ?? up[0] ?? null;
+}
+
+/** 2026-12-18T09:00:00+09:00 → 2026년 12월 18일, in Korean time whatever the device's zone. */
+export const postedDay = (iso: string) => new Date(iso).toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric' });

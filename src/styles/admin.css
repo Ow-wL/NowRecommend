@@ -251,6 +251,16 @@
 .ac-newsong-head small { color: var(--text-muted); }
 .ac-newsong-side, .ac-newsong-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .ac-newsong-error { color: var(--danger, #b3372b); font-size: 13px; }
+/* 공지 (2026-12-18): the form on the left, what readers will see on the right. */
+.ac-notice-form { display: grid; gap: 14px; }
+.ac-notice-write { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.ac-notice-preview { padding: 16px 18px; border-radius: 16px; background: var(--food-soft); max-height: 420px; overflow: auto; }
+.ac-notice-preview h4 { margin: 4px 0 10px; font-size: 18px; }
+.ac-notice-preview .nt-body { font-size: 14.5px; line-height: 1.7; gap: 10px; }
+.ac-notice-times { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ac-hint { font-size: 12px; font-weight: 400; color: var(--text-muted); }
+.ac-notice-form textarea { font-family: inherit; line-height: 1.6; }
+@media (max-width: 760px) { .ac-notice-write, .ac-notice-times { grid-template-columns: minmax(0, 1fr); } }
 .ac-traits { display: flex; flex-wrap: wrap; gap: 6px; }
 .ac-traits button { min-height: 34px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: 13px; }
 .ac-traits button.on { background: var(--accent-fill); color: var(--text-on-accent); border-color: transparent; font-weight: 650; }

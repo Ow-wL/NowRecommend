@@ -1,6 +1,7 @@
-import { ArrowLeft, ArrowRight, CalendarClock, ChevronRight, CircleCheck, CirclePause, Heart, Mail, Megaphone, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CalendarClock, ChevronRight, CircleCheck, CirclePause, Heart, Mail, Megaphone, Pin, ShieldCheck } from 'lucide-react';
+import type { PostedNotice } from '../api/notices';
 import { CONTACT_EMAIL } from '../legal';
-import { NOTICE, daysLeft, type NoticeLineItem } from '../notice';
+import { NOTICE, PAUSE_ID, bodyBlocks, daysLeft, postedDay, type NoticeLineItem } from '../notice';
 
 const Rows = ({ items }: { items: NoticeLineItem[] }) => <ul className="nt-rows">{items.map(({ icon: Icon, text, detail }) =>
   <li key={text}><span className="nt-icon" aria-hidden="true"><Icon size={18} /></span><div><b>{text}</b>{detail && <p>{detail}</p>}</div></li>)}</ul>;
@@ -56,14 +57,71 @@ export function NoticePage({ onBack, onBackup }: { onBack: () => void; onBackup?
 
 /** One line that leads to the notice: `banner` on the home screen, `short` where an account or a backup is handled.
  * A small card in the notice page's pastels (2026-12-18), with the day count, so it reads as news, not as an error. */
-export function NoticeLine({ kind, onOpen }: { kind: 'banner' | 'short'; onOpen: () => void }) {
-  const left = daysLeft();
-  return <div className={`operator-notice ${kind}`} role="note" aria-label="운영 공지">
+export function NoticeLine({ kind, onOpen, posted }: { kind: 'banner' | 'short'; onOpen: () => void; posted?: PostedNotice }) {
+  const left = posted ? 0 : daysLeft();
+  return <div className={`operator-notice ${kind}`} role="note" aria-label={posted ? '공지' : '운영 공지'}>
     <span className="on-icon" aria-hidden="true"><Megaphone size={kind === 'banner' ? 20 : 17} /></span>
     <div className="on-copy">
-      <p className="on-eyebrow">운영 공지{left > 0 && <em>D-{left}</em>}</p>
-      <p className="on-text">{NOTICE[kind]}</p>
+      <p className="on-eyebrow">{posted ? '공지' : '운영 공지'}{left > 0 && <em>D-{left}</em>}</p>
+      <p className="on-text">{posted ? posted.banner : NOTICE[kind]}</p>
     </div>
     <button type="button" className="on-open" onClick={onOpen}>{kind === 'banner' ? '자세히 보기' : '공지 보기'} <ArrowRight size={15} aria-hidden="true" /></button>
   </div>;
+}
+
+/** A posted notice's body as paragraphs and lists, text only (notice.ts bodyBlocks). */
+export function NoticeBody({ body }: { body: string }) {
+  return <div className="nt-body">{bodyBlocks(body).map((b, n) => b.kind === 'ul'
+    ? <ul key={n}>{b.items.map((item, i) => <li key={i}>{item}</li>)}</ul>
+    : <p key={n}>{b.lines.map((line, i) => <span key={i}>{i > 0 && <br />}{line}</span>)}</p>)}</div>;
+}
+
+/** All notices (#/notice, 2026-12-18): the built-in pause notice first, then what the operator posted from the console. */
+export function NoticeList({ posted, loading, onOpen, onBack }: { posted: PostedNotice[]; loading: boolean; onOpen: (id: string) => void; onBack: () => void }) {
+  const pinned = posted.filter(n => n.pinned), rest = posted.filter(n => !n.pinned);
+  const Card = ({ id, title, day, summary, pin, tone }: { id: string; title: string; day: string; summary: string; pin: boolean; tone: string }) =>
+    <li><button type="button" className={`nt-list-card ${tone}`} onClick={() => onOpen(id)}>
+      <span className="nt-icon" aria-hidden="true">{pin ? <Pin size={17} /> : <Megaphone size={17} />}</span>
+      <span className="nt-list-copy"><small>{pin && <em>고정</em>}{day}</small><b>{title}</b>{summary && <span>{summary}</span>}</span>
+      <ChevronRight size={18} aria-hidden="true" className="nt-list-go" />
+    </button></li>;
+  const line = (n: PostedNotice) => n.banner || bodyBlocks(n.body).map(b => b.kind === 'p' ? b.lines.join(' ') : b.items.join(' · '))[0] || '';
+  return <article className="notice-page">
+    <button className="text-button legal-back" onClick={onBack}><ArrowLeft size={15} /> 돌아가기</button>
+    <header className="nt-hero nt-hero-small">
+      <div className="nt-hero-copy">
+        <p className="nt-eyebrow"><Megaphone size={15} aria-hidden="true" /> 지금추천 소식</p>
+        <h1>공지사항</h1>
+        <p>서비스가 바뀌거나 쉬어 가는 일을 여기서 먼저 알려 드려요.</p>
+      </div>
+    </header>
+    <ul className="nt-list">
+      {pinned.map(n => <Card key={n.id} id={n.id} title={n.title} day={postedDay(n.postedAt)} summary={line(n)} pin tone="tone-sun" />)}
+      <Card id={PAUSE_ID} title={NOTICE.title} day={NOTICE.posted} summary={NOTICE.banner} pin tone="tone-food" />
+      {rest.map(n => <Card key={n.id} id={n.id} title={n.title} day={postedDay(n.postedAt)} summary={line(n)} pin={false} tone="tone-music" />)}
+    </ul>
+    {loading && <p className="nt-list-more" role="status">다른 공지를 불러오는 중이에요…</p>}
+  </article>;
+}
+
+/** One posted notice (#/notice/<id>): the hero with its title and day, the body in a card. `null`: not found (taken down,
+ * or the server is off). */
+export function PostedNoticePage({ notice, loading, onBack }: { notice: PostedNotice | null; loading: boolean; onBack: () => void }) {
+  return <article className="notice-page">
+    <button className="text-button legal-back" onClick={onBack}><ArrowLeft size={15} /> 공지 목록</button>
+    {notice ? <>
+      <header className="nt-hero nt-hero-small">
+        <div className="nt-hero-copy">
+          <p className="nt-eyebrow"><Megaphone size={15} aria-hidden="true" /> 공지 · {postedDay(notice.postedAt)}</p>
+          <h1>{notice.title}</h1>
+        </div>
+      </header>
+      <section className="nt-card nt-post" aria-label="공지 본문"><NoticeBody body={notice.body} /></section>
+      <footer className="nt-closing">
+        <span className="nt-heart" aria-hidden="true"><Heart size={22} fill="currentColor" /></span>
+        <p>지금추천을 써 주셔서 감사합니다.</p>
+        {CONTACT_EMAIL && <a className="button secondary compact" href={`mailto:${CONTACT_EMAIL}`}><Mail size={15} aria-hidden="true" /> 문의하기</a>}
+      </footer>
+    </> : <section className="nt-card nt-post" role="status"><p>{loading ? '공지를 불러오는 중이에요…' : '이 공지를 찾지 못했어요. 내려갔거나 지금은 서버에 연결할 수 없어요.'}</p></section>}
+  </article>;
 }

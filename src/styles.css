@@ -965,7 +965,31 @@ main:has(.why[open]) .check-legend .when-open { display: inline; }
 .nt-closing p { font-size: 15px; }
 .nt-closing .button { margin-top: 10px; }
 .nt-heart { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 6px; border-radius: 50%; color: var(--food); background: var(--food-soft); }
+/* The list of notices and a posted notice (2026-12-18): the same hero, smaller; each notice a tinted card that opens it. */
+.nt-hero-small { grid-template-columns: minmax(0, 1fr); padding-block: clamp(24px, 4vw, 36px); }
+.nt-hero-small h1 { font-size: clamp(26px, 3.6vw, 36px); }
+.nt-list { display: grid; gap: 12px; list-style: none; padding: 0; margin: 0; }
+.nt-list-card { --tone-bg: var(--card); --tone-chip: var(--fill-1); --tone-on: var(--text-primary); --tone-ink: var(--text-secondary);
+  display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 14px; width: 100%; padding: 16px 18px; border: 0; border-radius: var(--radius-card);
+  text-align: left; color: var(--text-primary); background: var(--tone-bg); cursor: pointer; transition: transform 180ms var(--ease), box-shadow 180ms var(--ease); }
+.nt-list-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-raised); }
+.nt-list-card.tone-food { --tone-bg: var(--food-soft); --tone-chip: var(--food-fill); --tone-on: var(--food-on); --tone-ink: var(--food-ink); }
+.nt-list-card.tone-sun { --tone-bg: var(--sun-soft); --tone-chip: color-mix(in srgb, var(--sun) 40%, var(--card)); --tone-on: var(--text-primary); --tone-ink: var(--text-secondary); }
+.nt-list-card.tone-music { --tone-bg: var(--music-soft); --tone-chip: var(--music-fill); --tone-on: var(--music-on); --tone-ink: var(--music-ink); }
+.nt-list-copy { display: grid; gap: 3px; min-width: 0; }
+.nt-list-copy small { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--tone-ink); }
+.nt-list-copy small em { padding: 1px 8px; border-radius: 999px; font-style: normal; color: var(--tone-on); background: var(--tone-chip); }
+.nt-list-copy b { font-size: 16px; line-height: 1.4; }
+.nt-list-copy > span { font-size: 14px; line-height: 1.5; color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nt-list-go { color: var(--tone-ink); }
+.nt-list-more { text-align: center; color: var(--text-muted); font-size: 14px; }
+.nt-post { background: var(--card); box-shadow: var(--shadow-raised); }
+.nt-body { display: grid; gap: 14px; font-size: 16px; line-height: 1.8; color: var(--text-primary); overflow-wrap: anywhere; }
+.nt-body p { margin: 0; }
+.nt-body ul { display: grid; gap: 6px; margin: 0; padding-left: 1.3em; list-style: disc; }
+.nt-body li::marker { color: var(--food); }
 @media (prefers-reduced-motion: no-preference) {
+  .notice-page > :is(.nt-list, .nt-post) { animation: nt-rise 520ms var(--ease) 80ms both; }
   .notice-page > :is(.nt-hero, .nt-pair, .nt-data, .nt-closing) { animation: nt-rise 520ms var(--ease) both; }
   .notice-page > .nt-pair { animation-delay: 80ms; } .notice-page > .nt-data { animation-delay: 160ms; } .notice-page > .nt-closing { animation-delay: 240ms; }
 }

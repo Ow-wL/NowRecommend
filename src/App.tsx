@@ -51,7 +51,9 @@ import { countVisit, sendStat } from './api/stats';
 import { dropFromParam, noteLanding, noteReached } from './source';
 import { leavesSite, noteStep, opensLink, type Step as FunnelStep } from './funnel';
 import { DeliveryApps } from './components/DeliveryApps';
-import { NoticeLine, NoticePage } from './components/Notice';
+import { NoticeLine, NoticeList, NoticePage, PostedNoticePage } from './components/Notice';
+import { fetchNotices, type PostedNotice } from './api/notices';
+import { PAUSE_ID, pickBanner } from './notice';
 import { TasteReasons } from './components/TasteReasons';
 import { TasteType } from './components/TasteType';
 import { parseShared, percentsOf, requestForType } from './tasteType';
@@ -144,7 +146,7 @@ export default function App() {
   const viewKey = ['recommend', 'onboard'].includes(page) ? `${page}/${category}/${step}` : page === 'type' ? `type/${view.kind ? 'test' : 'pick'}` : page;
   const motion = useRef<{ key: string; view: View; direction: 'forward' | 'back' }>({ key: viewKey, view, direction: 'forward' });
   if (motion.current.key !== viewKey) motion.current = { key: viewKey, view, direction: navigationDirection(motion.current.view, view) };
-  const setPage = (page: Page) => dispatchView({ page, kind: undefined });  // the type page opens on picking a field
+  const setPage = (page: Page) => dispatchView({ page, kind: undefined, notice: undefined });  // the type page opens on picking a field
   const setCategory = (category: Category) => dispatchView({ category });
   const setStep = (step: Step) => dispatchView({ step });
   const [session, setSession] = useState<Session>(initial.session);
@@ -366,6 +368,22 @@ export default function App() {
   }, [page, account?.token]);  // eslint-disable-line react-hooks/exhaustive-deps
   // An account that is no admin (any more) does not stay on the console's address.
   useEffect(() => { if (page === 'admin' && account && !account.user.isAdmin) navigate('home'); }, [page, account?.user.isAdmin]);  // eslint-disable-line react-hooks/exhaustive-deps
+  // Notices posted from the admin console (2026-12-18): read once on arrival and again on opening the notice page. Without a
+  // server, or when it does not answer, there are none and only the built-in one shows.
+  const [posted, setPosted] = useState<PostedNotice[]>([]), [postedLoading, setPostedLoading] = useState(apiEnabled());
+  const onNoticePage = page === 'notice';
+  useEffect(() => {
+    if (!apiEnabled()) return;
+    let live = true;
+    setPostedLoading(true);
+    fetchNotices().then(list => { if (live) setPosted(list); }).catch(() => { /* the built-in notice still shows */ }).finally(() => { if (live) setPostedLoading(false); });
+    return () => { live = false; };
+  }, [onNoticePage]);
+  const openNotice = (id: string) => { navigate('notice'); dispatchView({ notice: id }); };
+  // Held until the list answers, so the pause banner does not show and then give way to a pinned one.
+  const [bannerReady, setBannerReady] = useState(!apiEnabled());
+  useEffect(() => { if (!postedLoading) setBannerReady(true); }, [postedLoading]);
+  const banner = bannerReady ? pickBanner(posted, apiEnabled()) : null;
   // What signing in does to this browser's data is decided by planLogin (src/sync.ts). The account's copy is read first: if
   // that fails, nobody is signed in and nothing is uploaded, so a failed read can never replace the account's data.
   async function signIn(session: AuthSession, mode: 'login' | 'signup') {
@@ -697,7 +715,7 @@ export default function App() {
 
       <div className="page-view" key={viewKey} data-direction={motion.current.direction}>
       {page === 'home' && <>
-        {apiEnabled() && <NoticeLine kind="banner" onOpen={() => navigate('notice')} />}
+        {banner === 'pause' ? <NoticeLine kind="banner" onOpen={() => openNotice(PAUSE_ID)} /> : banner && <NoticeLine kind="banner" posted={banner} onOpen={() => openNotice(banner.id)} />}
         {/* One promise (2026-11-23): tell today's situation in a sentence, get three dishes for it. Music and pairs come after. */}
         <section className="home-hero home-promise">
           <h1><span>오늘 뭐 먹지?</span> <span>한 문장이면 끝.</span></h1>
@@ -938,7 +956,9 @@ export default function App() {
         </div>
       </div>; })()}
 
-      {page === 'notice' && <NoticePage onBack={() => navigate('home')} onBackup={() => { setNameDraft(store.name); setSettingsTab('data'); setDialog('account'); }} />}
+      {page === 'notice' && !view.notice && <NoticeList posted={posted} loading={postedLoading} onOpen={openNotice} onBack={() => navigate('home')} />}
+      {page === 'notice' && view.notice === PAUSE_ID && <NoticePage onBack={() => navigate('notice')} onBackup={() => { setNameDraft(store.name); setSettingsTab('data'); setDialog('account'); }} />}
+      {page === 'notice' && view.notice && view.notice !== PAUSE_ID && <PostedNoticePage notice={posted.find(n => n.id === view.notice) ?? null} loading={postedLoading} onBack={() => navigate('notice')} />}
       {(page === 'terms' || page === 'privacy') && <Legal kind={page} onBack={() => navigate('home')} onOther={() => navigate(page === 'terms' ? 'privacy' : 'terms')} />}
       {page === 'type' && <TasteType kind={view.kind} onKind={kind => dispatchView({ kind })} items={items} results={store.tasteTypes || {}} likedItems={{ food: store.profiles.food.selected.flatMap(id => { const i = resolveItem(items, id); return i ? [i] : []; }), music: store.profiles.music.selected.flatMap(id => { const i = resolveItem(items, id); return i ? [i] : []; }) }}
         onSave={(c, result) => { if (result.source === 'quiz' && apiEnabled()) sendStat(`type:${c}`); if (apiEnabled()) noteReached(sendStat); setStore(s => ({ ...s, tasteTypes: { ...s.tasteTypes, [c]: result } })); }} owner={store.name === '취향 탐험가' ? '' : store.name} onNotice={notify} onEditTaste={editTaste}
@@ -1001,7 +1021,7 @@ export default function App() {
         <div className="login-body">
         <h1>{resetToken ? '새 비밀번호 정하기' : verifyToken ? '이메일 확인' : account ? `${account.user.name}님, 로그인되어 있어요.` : '로그인'}</h1>
         <p>{resetToken ? '메일로 받은 링크예요. 새 비밀번호를 정하면 바로 로그인돼요.' : verifyToken ? '가입 확인 메일로 받은 링크예요.' : account ? '계정의 취향·즐겨찾기·기록이 이 브라우저와 동기화돼요.' : '취향과 기록을 저장해 다른 기기에서도 이어 쓸 수 있어요.'}</p>
-        {apiEnabled() && !resetToken && !verifyToken && <NoticeLine kind="short" onOpen={() => navigate('notice')} />}
+        {apiEnabled() && !resetToken && !verifyToken && <NoticeLine kind="short" onOpen={() => openNotice(PAUSE_ID)} />}
         {account && !resetToken && !verifyToken ? <div className="card-actions"><button className="button primary" onClick={() => navigate('home')}>홈으로 <ArrowRight size={16} /></button><button className="button secondary" onClick={() => { signOut(); document.getElementById('main-content')?.focus({ preventScroll: true }); }}><LogOut size={16} />로그아웃</button></div>
           : <AuthPanel key={resetToken ? 'reset' : mailAgain ? 'again' : 'auth'} online={apiEnabled()} initialMode={mailAgain ? 'forgot' : 'login'} initialName={store.name === '취향 탐험가' ? '' : store.name} resetToken={resetToken || undefined} onResetDone={again => { setResetToken(''); setMailAgain(!!again); }} onResetSignedOut={() => { writeAccount(null); setAccount(null); }} verifyToken={verifyToken || undefined} onVerifyDone={() => setVerifyToken('')} onSuccess={signIn} onGuest={() => navigate('home')} />}
         </div>
@@ -1039,7 +1059,7 @@ export default function App() {
       {settingsTab === 'screen' && <AppearanceSettings value={store.appearance} onChange={appearance=>setStore(s=>({...s,appearance}))}/>}
       {settingsTab === 'sound' && <SoundSettings />}
       {settingsTab === 'data' && <>
-        {apiEnabled() && <NoticeLine kind="short" onOpen={() => { setDialog(null); navigate('notice'); }} />}
+        {apiEnabled() && <NoticeLine kind="short" onOpen={() => { setDialog(null); openNotice(PAUSE_ID); }} />}
         <DataManagement store={store} damagedRaw={storageBlocked?loaded.raw:undefined} onImport={importStore} onReset={scope=>{setStore(s=>({...s,[scope]:scope==='profiles'?emptyStore().profiles:[]}));if(scope==='profiles'){setActive(false);setSession(newSession(category));setDraftProfile(emptyStore().profiles[category]);}notify('선택한 데이터를 초기화했어요.');}}/>
         {store.health && consentInForce(store.health) && <div className="notice health-consent" role="status"><Info size={18} /><div><strong>건강 관련 입력에 동의했어요</strong>
           <p>{new Date(store.health.at).toLocaleDateString('ko-KR')}에 동의했어요. 철회하면 건강과 관련된 표현이 든 문장과 메모를 지워요. 추천 결과, 선택, 평가는 그대로 남아요.</p>
