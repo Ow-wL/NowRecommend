@@ -900,9 +900,28 @@ main:has(.why[open]) .check-legend .when-open { display: inline; }
 .legal-other { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); }
 .login-panel .notice { margin-bottom: 20px; }
 /* The operator's notice (components/Notice.tsx, 2026-12-18): a calm line that leads to #/notice, not a warning. */
-.operator-notice { background: var(--fill-1); align-items: flex-start; }
-.operator-notice p { margin: 0; color: var(--text); }
-.operator-notice .text-button { display: inline-flex; align-items: center; gap: 4px; margin: 6px 0 0; font-weight: 600; }
+/* The notice's line (components/Notice.tsx, 2026-12-18): the notice page's pastel wash in a small card, the megaphone in a
+   round chip, the day count as a pill, and a glass button. Home gets the larger banner, login and data settings the short. */
+.operator-notice { position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px 14px;
+  margin-bottom: 16px; padding: 14px 16px; border-radius: var(--radius-card);
+  background: linear-gradient(120deg, var(--sun-soft) 0%, var(--food-soft) 60%, var(--music-soft) 100%); }
+.operator-notice::after { content: ''; position: absolute; z-index: -1; width: 180px; height: 180px; top: -90px; right: 12%; border-radius: 50%; background: var(--food); filter: blur(40px); opacity: .4; pointer-events: none; }
+:root[data-theme="dark"] .operator-notice::after { opacity: .18; }
+.operator-notice.banner { max-width: 760px; margin: 4px auto 8px; padding: 16px 18px; }
+.on-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--food-on); background: var(--food-fill); }
+.operator-notice.banner .on-icon { width: 46px; height: 46px; }
+.on-copy { display: grid; gap: 2px; min-width: 0; text-align: left; }
+.on-eyebrow { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 12px !important; font-weight: 700; letter-spacing: .02em; color: var(--food-ink) !important; }
+.on-eyebrow em { padding: 1px 9px; border-radius: 999px; font-style: normal; font-size: 12px; color: var(--food-on); background: var(--food-fill); }
+.on-text { margin: 0; font-size: 14px !important; line-height: 1.5; font-weight: 600; color: var(--text-primary) !important; }
+.operator-notice.banner .on-text { font-size: 15px !important; }
+.on-open { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap;
+  color: var(--text-primary); background: var(--glass-control); -webkit-backdrop-filter: var(--glass-blur-small); backdrop-filter: var(--glass-blur-small); box-shadow: var(--shadow-control); }
+.on-open:hover { background: var(--glass-hover); }
+@media (max-width: 560px) {
+  .operator-notice { grid-template-columns: auto minmax(0, 1fr); }
+  .on-open { grid-column: 1 / -1; justify-content: center; }
+}
 .notice-page { max-width: 880px; margin: 0 auto; padding: 8px 0 56px; display: grid; gap: 16px; }
 .notice-page .legal-back { justify-self: start; }
 .notice-page h2 { display: flex; align-items: center; gap: 10px; font-size: 20px; margin-bottom: 14px; }

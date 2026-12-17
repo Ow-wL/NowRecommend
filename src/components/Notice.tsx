@@ -54,10 +54,16 @@ export function NoticePage({ onBack, onBackup }: { onBack: () => void; onBackup?
   </article>;
 }
 
-/** One line that leads to the notice: `banner` on the home screen, `short` where an account or a backup is handled. */
+/** One line that leads to the notice: `banner` on the home screen, `short` where an account or a backup is handled.
+ * A small card in the notice page's pastels (2026-12-18), with the day count, so it reads as news, not as an error. */
 export function NoticeLine({ kind, onOpen }: { kind: 'banner' | 'short'; onOpen: () => void }) {
-  return <div className={`notice operator-notice ${kind}`} role="note" aria-label="운영 공지">
-    <Megaphone size={18} aria-hidden="true" />
-    <div><p>{NOTICE[kind]}</p><button type="button" className="text-button" onClick={onOpen}>{kind === 'banner' ? '자세히 보기' : '공지 보기'} <ArrowRight size={14} aria-hidden="true" /></button></div>
+  const left = daysLeft();
+  return <div className={`operator-notice ${kind}`} role="note" aria-label="운영 공지">
+    <span className="on-icon" aria-hidden="true"><Megaphone size={kind === 'banner' ? 20 : 17} /></span>
+    <div className="on-copy">
+      <p className="on-eyebrow">운영 공지{left > 0 && <em>D-{left}</em>}</p>
+      <p className="on-text">{NOTICE[kind]}</p>
+    </div>
+    <button type="button" className="on-open" onClick={onOpen}>{kind === 'banner' ? '자세히 보기' : '공지 보기'} <ArrowRight size={15} aria-hidden="true" /></button>
   </div>;
 }
