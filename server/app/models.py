@@ -81,6 +81,28 @@ class NewSong(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
 
+class Notice(Base):
+    """A notice the operator posts from the admin console (2026-12-18, migration 0016). `state`: draft (only admins see it) or
+    published (everyone, from `show_from` on). `banner`: a line for the home screen, shown until `banner_until` (none: as
+    long as the notice shows); `pinned` puts it first."""
+    __tablename__ = "notices"
+    __table_args__ = (
+        CheckConstraint("state IN ('draft','published')", name="notices_state"),
+        Index("notices_state_show_from", "state", "show_from"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    title: Mapped[str] = mapped_column(Text)
+    body: Mapped[str] = mapped_column(Text)
+    banner: Mapped[str] = mapped_column(Text, server_default="")
+    state: Mapped[str] = mapped_column(Text, server_default="draft")
+    pinned: Mapped[bool] = mapped_column(Boolean, server_default=false())
+    show_from: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    banner_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
+
+
 class RecommendationLog(Base):
     __tablename__ = "recommendation_logs"
     __table_args__ = (CheckConstraint("mode IN ('rag','retrieval_only')", name="logs_mode"), Index("recommendation_logs_created_at", "created_at"))

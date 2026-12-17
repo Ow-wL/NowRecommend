@@ -42,4 +42,8 @@ it('the terms and the privacy policy have addresses of their own', () => {
 it('the operator notice has an address of its own, shown without an account (2026-12-18)', () => {
   expect(parseRoute('#/notice').page).toBe('notice');
   expect(routeFor({ ...defaultView, page: 'notice' })).toBe('#/notice');
+  expect(parseRoute('#/notice/pause')).toMatchObject({ page: 'notice', notice: 'pause' });
+  expect(parseRoute('#/notice/0b6f3c1e-2d4a-4f7e-9a51-1c2d3e4f5a6b').notice).toBe('0b6f3c1e-2d4a-4f7e-9a51-1c2d3e4f5a6b');
+  expect(routeFor({ ...defaultView, page: 'notice', notice: 'pause' })).toBe('#/notice/pause');
+  expect(parseRoute('#/notice/<script>').page).toBe('home');
 });
