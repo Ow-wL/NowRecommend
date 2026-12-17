@@ -40,10 +40,10 @@ function Editor({ token, notice, onDone, onCancel }: { token: string; notice: Ad
         placeholder={'빈 줄로 문단을 나눠요.\n\n- 이렇게 쓰면\n- 목록이 돼요'} /><small className="ac-hint">빈 줄 = 새 문단, 줄 앞에 "- " = 목록. 글자 그대로 보여요(링크·서식 없음). {body.length}/5000</small></label>
       <div className="ac-notice-preview" aria-label="미리보기"><p className="ac-hint">미리보기</p>{title.trim() && <h4>{title}</h4>}{body.trim() ? <NoticeBody body={body} /> : <p className="ac-empty">본문을 쓰면 여기에 보여요.</p>}</div>
     </div>
-    <label className="ac-field"><span>홈 배너 문구 (선택)</span><input value={banner} onChange={e => setBanner(e.target.value)} maxLength={100} placeholder="비워 두면 배너 없이 공지 목록에만 올라가요" /></label>
+    <label className="ac-field"><span>홈 배너 문구 (선택)</span><input value={banner} onChange={e => setBanner(e.target.value)} maxLength={100} placeholder="비워 두면 배너 없이 공지 목록에만 올라가요" /><small className="ac-hint">홈 배너는 하나만 떠요. 고정한 공지 → 일부 기능 일시 중단 안내 → 다른 공지 순이라, 지금은 '맨 위에 고정'해야 홈에 보여요.</small></label>
     <div className="ac-notice-times">
-      <label className="ac-field"><span>게시 시각</span><input type="datetime-local" value={showFrom} onChange={e => setShowFrom(e.target.value)} /><small className="ac-hint">비워 두면 지금. 앞으로의 시각이면 그때부터 보여요.</small></label>
-      <label className="ac-field"><span>배너 끝 시각</span><input type="datetime-local" value={bannerUntil} onChange={e => setBannerUntil(e.target.value)} disabled={!banner.trim()} /><small className="ac-hint">비워 두면 공지가 있는 동안 계속.</small></label>
+      <label className="ac-field"><span>게시 시각 (이 기기 시간)</span><input type="datetime-local" value={showFrom} onChange={e => setShowFrom(e.target.value)} /><small className="ac-hint">비워 두면 지금. 앞으로의 시각이면 그때부터 보여요.</small></label>
+      <label className="ac-field"><span>배너 끝 시각 (이 기기 시간)</span><input type="datetime-local" value={bannerUntil} onChange={e => setBannerUntil(e.target.value)} disabled={!banner.trim()} /><small className="ac-hint">비워 두면 공지가 있는 동안 계속.</small></label>
     </div>
     <label className="ac-check"><input type="checkbox" checked={pinned} onChange={e => setPinned(e.target.checked)} /> 맨 위에 고정 (배너도 이 공지가 먼저)</label>
     <div className="ac-newsong-actions">
@@ -81,7 +81,7 @@ export function AdminNotices({ token, stamp }: { token?: string; stamp: number }
   const { data, error } = useLoad(token ? () => fetchAdminNotices(token) : null, `${stamp}|${round}`, '공지 목록');
   const finish = (message: string) => { setDone(message); setEditing(null); setRound(n => n + 1); };
   return <>
-    {editing && token && <Panel title={editing === 'new' ? '새 공지 쓰기' : '공지 고치기'} sub="게시하면 공지사항 목록(#/notice)에 올라가요. 배너 문구를 넣으면 홈 화면 위에도 떠요. 서버가 꺼져 있는 동안에는 보이지 않아요.">
+    {editing && token && <Panel title={editing === 'new' ? '새 공지 쓰기' : '공지 고치기'} sub="게시하면 공지사항 목록(#/notice)에 올라가요. 배너 문구를 넣고 고정하면 홈 화면 위에도 떠요. 서버가 꺼져 있는 동안에는 보이지 않아요.">
       <Editor key={editing === 'new' ? 'new' : editing.id} token={token} notice={editing === 'new' ? null : editing} onDone={finish} onCancel={() => setEditing(null)} />
     </Panel>}
     <Panel title="공지 목록" sub="임시 저장한 공지는 관리자만 봐요. 사이트에 들어 있는 '일부 기능 일시 중단 안내'는 여기 없이 늘 맨 위에 보여요."
