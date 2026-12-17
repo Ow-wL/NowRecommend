@@ -1,19 +1,56 @@
-import { ArrowLeft, ArrowRight, Megaphone } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CalendarClock, ChevronRight, CircleCheck, CirclePause, Heart, Mail, Megaphone, ShieldCheck } from 'lucide-react';
 import { CONTACT_EMAIL } from '../legal';
-import { NOTICE } from '../notice';
-import { linked } from './Legal';
+import { NOTICE, daysLeft, type NoticeLineItem } from '../notice';
 
-/** The notice in full (#/notice), readable without an account, like the terms it keeps. */
-export function NoticePage({ onBack }: { onBack: () => void }) {
-  return <article className="legal-page notice-page">
+const Rows = ({ items }: { items: NoticeLineItem[] }) => <ul className="nt-rows">{items.map(({ icon: Icon, text, detail }) =>
+  <li key={text}><span className="nt-icon" aria-hidden="true"><Icon size={18} /></span><div><b>{text}</b>{detail && <p>{detail}</p>}</div></li>)}</ul>;
+
+/** The notice in full (#/notice), readable without an account, like the terms it keeps: a hero with the date, what stops
+ * and what stays side by side, what happens to accounts with a way to the backup, and a thank-you. */
+export function NoticePage({ onBack, onBackup }: { onBack: () => void; onBackup?: () => void }) {
+  const left = daysLeft();
+  return <article className="notice-page">
     <button className="text-button legal-back" onClick={onBack}><ArrowLeft size={15} /> 돌아가기</button>
-    <h1>{NOTICE.title}</h1>
-    <p className="small muted">{NOTICE.posted} 게시</p>
-    <section>{NOTICE.blocks.map((block, n) => Array.isArray(block)
-      ? <ul key={n}>{block.map(line => <li key={line}>{linked(line)}</li>)}</ul>
-      : <p key={n}>{linked(block)}</p>)}</section>
-    <section>{NOTICE.closing.map(line => <p key={line}>{line}</p>)}</section>
-    {CONTACT_EMAIL && <p className="legal-other"><a className="text-button" href={`mailto:${CONTACT_EMAIL}`}>문의하기</a></p>}
+    <header className="nt-hero">
+      <div className="nt-hero-copy">
+        <p className="nt-eyebrow"><Megaphone size={15} aria-hidden="true" /> 운영 공지 · {NOTICE.posted} 게시</p>
+        <h1><span className="sr-only">{NOTICE.title}: </span>{NOTICE.headline}</h1>
+        {NOTICE.greeting.map(line => <p key={line}>{line}</p>)}
+      </div>
+      <div className="nt-date" aria-label={`중단일 ${NOTICE.when.day}, ${NOTICE.when.rest}`}>
+        <CalendarClock size={22} aria-hidden="true" />
+        <strong>{NOTICE.when.day}</strong>
+        <span>{NOTICE.when.rest}</span>
+        {left > 0 && <em>D-{left}</em>}
+      </div>
+    </header>
+
+    <div className="nt-pair">
+      <section className="nt-card nt-stop" aria-labelledby="nt-stop">
+        <h2 id="nt-stop"><CirclePause size={22} aria-hidden="true" /> 멈추는 기능</h2>
+        <Rows items={NOTICE.stops} />
+      </section>
+      <section className="nt-card nt-keep" aria-labelledby="nt-keep">
+        <h2 id="nt-keep"><CircleCheck size={22} aria-hidden="true" /> 계속 쓸 수 있는 기능</h2>
+        <Rows items={NOTICE.keeps} />
+      </section>
+    </div>
+
+    <section className="nt-card nt-data" aria-labelledby="nt-data">
+      <h2 id="nt-data"><ShieldCheck size={22} aria-hidden="true" /> 계정과 데이터</h2>
+      <Rows items={NOTICE.data} />
+      <div className="nt-backup">
+        <ol className="nt-path" aria-label="백업 파일 받는 곳">{NOTICE.backupPath.map((step, n) =>
+          <li key={step}>{n > 0 && <ChevronRight size={15} aria-hidden="true" />}<span>{step}</span></li>)}</ol>
+        {onBackup && <button type="button" className="button primary" onClick={onBackup}>지금 백업하러 가기 <ArrowRight size={17} aria-hidden="true" /></button>}
+      </div>
+    </section>
+
+    <footer className="nt-closing">
+      <span className="nt-heart" aria-hidden="true"><Heart size={22} fill="currentColor" /></span>
+      {NOTICE.closing.map(line => <p key={line}>{line}</p>)}
+      {CONTACT_EMAIL && <a className="button secondary compact" href={`mailto:${CONTACT_EMAIL}`}><Mail size={15} aria-hidden="true" /> 문의하기</a>}
+    </footer>
   </article>;
 }
 
