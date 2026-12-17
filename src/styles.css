@@ -903,7 +903,66 @@ main:has(.why[open]) .check-legend .when-open { display: inline; }
 .operator-notice { background: var(--fill-1); align-items: flex-start; }
 .operator-notice p { margin: 0; color: var(--text); }
 .operator-notice .text-button { display: inline-flex; align-items: center; gap: 4px; margin: 6px 0 0; font-weight: 600; }
-.notice-page section + section { margin-top: 20px; }
+.notice-page { max-width: 880px; margin: 0 auto; padding: 8px 0 56px; display: grid; gap: 16px; }
+.notice-page .legal-back { justify-self: start; }
+.notice-page h2 { display: flex; align-items: center; gap: 10px; font-size: 20px; margin-bottom: 14px; }
+/* The hero: the site's three pastels washed together, two soft blooms behind, and the date as a tile of its own. */
+.nt-hero { position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px;
+  padding: clamp(24px, 4vw, 44px); border-radius: var(--radius-large);
+  background: linear-gradient(135deg, var(--sun-soft) 0%, var(--food-soft) 52%, var(--music-soft) 100%); }
+.nt-hero::before, .nt-hero::after { content: ''; position: absolute; z-index: -1; border-radius: 50%; filter: blur(48px); opacity: .55; pointer-events: none; }
+.nt-hero::before { width: 280px; height: 280px; top: -110px; right: 18%; background: var(--food); }
+.nt-hero::after { width: 240px; height: 240px; bottom: -120px; left: -60px; background: var(--sun); }
+.nt-hero-copy { display: grid; gap: 10px; }
+.nt-hero h1 { font-size: clamp(28px, 4.2vw, 44px); line-height: 1.2; margin: 4px 0 6px; }
+.nt-hero p { color: var(--text-secondary); font-size: 15px; line-height: 1.7; }
+.nt-eyebrow { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 13px !important; font-weight: 600;
+  color: var(--food-ink) !important; background: var(--glass-control); -webkit-backdrop-filter: var(--glass-blur-small); backdrop-filter: var(--glass-blur-small); box-shadow: var(--shadow-control); }
+.nt-date { display: grid; justify-items: center; gap: 2px; min-width: 190px; padding: 22px 24px; border-radius: var(--radius-card); text-align: center;
+  background: var(--glass-control); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--shadow-raised); color: var(--food-ink); }
+.nt-date strong { font-size: clamp(34px, 5vw, 46px); line-height: 1.1; letter-spacing: -0.04em; color: var(--text-primary); margin-top: 6px; }
+.nt-date span { font-size: 13px; color: var(--text-secondary); }
+.nt-date em { margin-top: 10px; padding: 4px 14px; border-radius: 999px; font-style: normal; font-weight: 700; font-size: 14px; color: var(--food-on); background: var(--food-fill); }
+/* Cards: what stops (peach), what stays (mint), accounts (sky). Each row has its icon in a round chip of the card's colour. */
+.nt-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.nt-card { --tone-bg: var(--card); --tone-chip: var(--fill-1); --tone-ink: var(--text-primary); --tone-on: var(--text-primary);
+  padding: clamp(20px, 3vw, 28px); border-radius: var(--radius-card); background: var(--tone-bg); }
+.nt-card h2 svg { color: var(--tone-ink); }
+.nt-stop { --tone-bg: var(--food-soft); --tone-chip: var(--food-fill); --tone-ink: var(--food-ink); --tone-on: var(--food-on); }
+.nt-keep { --tone-bg: color-mix(in srgb, var(--success) 10%, var(--card)); --tone-chip: color-mix(in srgb, var(--success) 22%, var(--card)); --tone-ink: var(--success); --tone-on: var(--success); }
+.nt-data { --tone-bg: var(--music-soft); --tone-chip: var(--music-fill); --tone-ink: var(--music-ink); --tone-on: var(--music-on); }
+.nt-rows { display: grid; gap: 14px; }
+.nt-rows li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: center; }
+.nt-rows b { display: block; font-size: 15px; font-weight: 600; color: var(--text-primary); line-height: 1.45; }
+.nt-rows p { margin-top: 2px; font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+.nt-data .nt-rows li { align-items: start; }
+.nt-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--tone-chip); color: var(--tone-on); }
+.nt-backup { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-top: 20px; padding: 14px 16px;
+  border-radius: var(--radius); background: var(--glass-control); box-shadow: var(--shadow-control); }
+.nt-path { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.nt-path li { display: inline-flex; align-items: center; gap: 6px; color: var(--music-ink); }
+.nt-path span { padding: 5px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--music-on); background: var(--music-fill); }
+.nt-closing { display: grid; justify-items: center; gap: 6px; padding: 32px 20px 8px; text-align: center; }
+.nt-closing p { font-size: 15px; }
+.nt-closing .button { margin-top: 10px; }
+.nt-heart { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 6px; border-radius: 50%; color: var(--food); background: var(--food-soft); }
+@media (prefers-reduced-motion: no-preference) {
+  .notice-page > :is(.nt-hero, .nt-pair, .nt-data, .nt-closing) { animation: nt-rise 520ms var(--ease) both; }
+  .notice-page > .nt-pair { animation-delay: 80ms; } .notice-page > .nt-data { animation-delay: 160ms; } .notice-page > .nt-closing { animation-delay: 240ms; }
+}
+/* Dark: the blooms only glow, so the hero does not turn brown (tokens.css, 2026-11-24). */
+:root[data-theme="dark"] .nt-hero::before, :root[data-theme="dark"] .nt-hero::after { opacity: .22; }
+@keyframes nt-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (max-width: 720px) {
+  .nt-hero { grid-template-columns: minmax(0, 1fr); }
+  .nt-date { justify-self: stretch; grid-template-columns: auto 1fr auto; justify-items: start; align-items: center; gap: 2px 12px; min-width: 0; padding: 16px 18px; text-align: left; }
+  .nt-date svg { grid-row: span 2; }
+  .nt-date strong { font-size: 30px; margin: 0; }
+  .nt-date span { grid-column: 2; }
+  .nt-date em { grid-column: 3; grid-row: 1 / span 2; margin: 0; }
+  .nt-pair { grid-template-columns: minmax(0, 1fr); }
+  .nt-backup .button { width: 100%; justify-content: center; }
+}
 
 /* ── Dialogs ──────────────────────────────────────── */
 .modal-backdrop { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 16px; background: var(--overlay); animation: fade var(--normal) var(--ease); }
