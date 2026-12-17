@@ -51,6 +51,7 @@ import { countVisit, sendStat } from './api/stats';
 import { dropFromParam, noteLanding, noteReached } from './source';
 import { leavesSite, noteStep, opensLink, type Step as FunnelStep } from './funnel';
 import { DeliveryApps } from './components/DeliveryApps';
+import { NoticeLine, NoticePage } from './components/Notice';
 import { TasteReasons } from './components/TasteReasons';
 import { TasteType } from './components/TasteType';
 import { parseShared, percentsOf, requestForType } from './tasteType';
@@ -616,7 +617,7 @@ export default function App() {
   }
   const presetList=(c:Category)=><Presets category={c} presets={store.presets || []} now={momentPreset(c, slot, weather)} onPreview={chooseQuickCondition} onRename={(id,name)=>withHealth([name],()=>{setStore(s=>({...s,presets:(s.presets || []).map(p=>p.id===id ? {...p,name} : p)}));notify('프리셋 이름을 변경했어요.');})} onDelete={id=>{const deleted=store.presets?.find(p=>p.id===id);setStore(s=>({...s,presets:(s.presets || []).filter(p=>p.id!==id)}));notify('프리셋을 삭제했어요.',()=>{if(deleted)setStore(s=>({...s,presets:[...(s.presets || []),deleted]}));});}}/>;
 
-  const pageTitle: Record<Page, string> = { home: '홈', recommend: `${categoryLabel[category]} 추천`, onboard: editingProfile ? '취향 편집' : '첫 취향 등록', favorites: '즐겨찾기', history: '추천 기록', taste: '내 취향', login: '로그인', complete: '선택 완료', type: '취향 유형 테스트', terms: '이용약관', privacy: '개인정보 처리방침', admin: '오류 신고 관리', pair: '같이 추천' };
+  const pageTitle: Record<Page, string> = { home: '홈', recommend: `${categoryLabel[category]} 추천`, onboard: editingProfile ? '취향 편집' : '첫 취향 등록', favorites: '즐겨찾기', history: '추천 기록', taste: '내 취향', login: '로그인', complete: '선택 완료', type: '취향 유형 테스트', terms: '이용약관', privacy: '개인정보 처리방침', notice: '공지', admin: '오류 신고 관리', pair: '같이 추천' };
   const navItems = [{ page: 'home' as Page, label: '홈', icon: House }, { page: 'recommend' as Page, category: 'food' as Category, label: '음식 추천', icon: Utensils }, { page: 'recommend' as Page, category: 'music' as Category, label: '음악 추천', icon: Headphones }, { page: 'type' as Page, label: '취향 유형', icon: Shapes }];
   const myItems = [{ page: 'favorites' as Page, label: '즐겨찾기', icon: Heart }, { page: 'history' as Page, label: '추천 기록', icon: Clock3 }, { page: 'taste' as Page, label: '내 취향', icon: SlidersHorizontal },
     ...(apiEnabled() && account?.user.isAdmin ? [{ page: 'admin' as Page, label: '관리', icon: ShieldCheck }] : [])];
@@ -696,6 +697,7 @@ export default function App() {
 
       <div className="page-view" key={viewKey} data-direction={motion.current.direction}>
       {page === 'home' && <>
+        {apiEnabled() && <NoticeLine kind="banner" onOpen={() => navigate('notice')} />}
         {/* One promise (2026-11-23): tell today's situation in a sentence, get three dishes for it. Music and pairs come after. */}
         <section className="home-hero home-promise">
           <h1><span>오늘 뭐 먹지?</span> <span>한 문장이면 끝.</span></h1>
@@ -936,6 +938,7 @@ export default function App() {
         </div>
       </div>; })()}
 
+      {page === 'notice' && <NoticePage onBack={() => navigate('home')} />}
       {(page === 'terms' || page === 'privacy') && <Legal kind={page} onBack={() => navigate('home')} onOther={() => navigate(page === 'terms' ? 'privacy' : 'terms')} />}
       {page === 'type' && <TasteType kind={view.kind} onKind={kind => dispatchView({ kind })} items={items} results={store.tasteTypes || {}} likedItems={{ food: store.profiles.food.selected.flatMap(id => { const i = resolveItem(items, id); return i ? [i] : []; }), music: store.profiles.music.selected.flatMap(id => { const i = resolveItem(items, id); return i ? [i] : []; }) }}
         onSave={(c, result) => { if (result.source === 'quiz' && apiEnabled()) sendStat(`type:${c}`); if (apiEnabled()) noteReached(sendStat); setStore(s => ({ ...s, tasteTypes: { ...s.tasteTypes, [c]: result } })); }} owner={store.name === '취향 탐험가' ? '' : store.name} onNotice={notify} onEditTaste={editTaste}
@@ -998,6 +1001,7 @@ export default function App() {
         <div className="login-body">
         <h1>{resetToken ? '새 비밀번호 정하기' : verifyToken ? '이메일 확인' : account ? `${account.user.name}님, 로그인되어 있어요.` : '로그인'}</h1>
         <p>{resetToken ? '메일로 받은 링크예요. 새 비밀번호를 정하면 바로 로그인돼요.' : verifyToken ? '가입 확인 메일로 받은 링크예요.' : account ? '계정의 취향·즐겨찾기·기록이 이 브라우저와 동기화돼요.' : '취향과 기록을 저장해 다른 기기에서도 이어 쓸 수 있어요.'}</p>
+        {apiEnabled() && !resetToken && !verifyToken && <NoticeLine kind="short" onOpen={() => navigate('notice')} />}
         {account && !resetToken && !verifyToken ? <div className="card-actions"><button className="button primary" onClick={() => navigate('home')}>홈으로 <ArrowRight size={16} /></button><button className="button secondary" onClick={() => { signOut(); document.getElementById('main-content')?.focus({ preventScroll: true }); }}><LogOut size={16} />로그아웃</button></div>
           : <AuthPanel key={resetToken ? 'reset' : mailAgain ? 'again' : 'auth'} online={apiEnabled()} initialMode={mailAgain ? 'forgot' : 'login'} initialName={store.name === '취향 탐험가' ? '' : store.name} resetToken={resetToken || undefined} onResetDone={again => { setResetToken(''); setMailAgain(!!again); }} onResetSignedOut={() => { writeAccount(null); setAccount(null); }} verifyToken={verifyToken || undefined} onVerifyDone={() => setVerifyToken('')} onSuccess={signIn} onGuest={() => navigate('home')} />}
         </div>
@@ -1035,6 +1039,7 @@ export default function App() {
       {settingsTab === 'screen' && <AppearanceSettings value={store.appearance} onChange={appearance=>setStore(s=>({...s,appearance}))}/>}
       {settingsTab === 'sound' && <SoundSettings />}
       {settingsTab === 'data' && <>
+        {apiEnabled() && <NoticeLine kind="short" onOpen={() => { setDialog(null); navigate('notice'); }} />}
         <DataManagement store={store} damagedRaw={storageBlocked?loaded.raw:undefined} onImport={importStore} onReset={scope=>{setStore(s=>({...s,[scope]:scope==='profiles'?emptyStore().profiles:[]}));if(scope==='profiles'){setActive(false);setSession(newSession(category));setDraftProfile(emptyStore().profiles[category]);}notify('선택한 데이터를 초기화했어요.');}}/>
         {store.health && consentInForce(store.health) && <div className="notice health-consent" role="status"><Info size={18} /><div><strong>건강 관련 입력에 동의했어요</strong>
           <p>{new Date(store.health.at).toLocaleDateString('ko-KR')}에 동의했어요. 철회하면 건강과 관련된 표현이 든 문장과 메모를 지워요. 추천 결과, 선택, 평가는 그대로 남아요.</p>
@@ -1044,8 +1049,8 @@ export default function App() {
       </>}
     </Modal>}
     {healthAsk ? <HealthConsent terms={healthAsk.terms} onDecline={() => setHealthAsk(null)} onAgree={() => { const { proceed } = healthAsk; agreeHealth(); setHealthAsk(null); proceed(); }} />
-      : healthOwed.length > 0 && adult && !['terms', 'privacy', 'login'].includes(page) && <HealthConsent existing terms={healthOwed} onAgree={agreeHealth} onDecline={() => { dropHealthTexts(); notify('건강 관련 표현이 든 글을 지웠어요.'); }} />}
-    {!adult && page !== 'terms' && page !== 'privacy' && <AgeGate friend={!!parseShared(window.location.search)} onConfirm={() => { confirmAdult(); setAdult(true); }} />}
+      : healthOwed.length > 0 && adult && !['terms', 'privacy', 'notice', 'login'].includes(page) && <HealthConsent existing terms={healthOwed} onAgree={agreeHealth} onDecline={() => { dropHealthTexts(); notify('건강 관련 표현이 든 글을 지웠어요.'); }} />}
+    {!adult && page !== 'terms' && page !== 'privacy' && page !== 'notice' && <AgeGate friend={!!parseShared(window.location.search)} onConfirm={() => { confirmAdult(); setAdult(true); }} />}
     {dialog === 'changePassword' && account && <Modal neutral title="비밀번호 변경" onClose={() => setDialog(null)}><p className="modal-description">비밀번호를 바꾸면 다른 기기에서는 모두 로그아웃돼요. 이 브라우저는 그대로 로그인되어 있어요.</p><form onSubmit={e => { e.preventDefault(); void submitPasswordChange(); }}><label className="field-title" htmlFor="current-password">현재 비밀번호</label><input id="current-password" type="password" autoComplete="current-password" required minLength={8} maxLength={128} value={deletePassword} onChange={e => setDeletePassword(e.target.value)} /><label className="field-title" htmlFor="new-password">새 비밀번호 <small>8자 이상</small></label><input id="new-password" type="password" autoComplete="new-password" required minLength={8} maxLength={128} value={newPassword} onChange={e => setNewPassword(e.target.value)} />{deleteError && <div className="error-box" role="alert">{deleteError}</div>}<div className="modal-actions"><button type="button" data-safe-focus className="button secondary" onClick={() => setDialog(null)}>취소</button><button className="button primary" disabled={deletePassword.length < 8 || newPassword.length < 8}>비밀번호 변경</button></div></form></Modal>}
     {dialog === 'deleteAccount' && account && <Modal neutral title="계정을 삭제할까요?" onClose={() => setDialog(null)}><p className="modal-description">계정과 계정에 저장된 취향·즐겨찾기·기록을 서버에서 지워요. 이 브라우저의 데이터는 남아 있고, 되돌릴 수 없어요.</p><form onSubmit={async e => { e.preventDefault(); setDeleteError(''); try { await deleteAccount(account.token, deletePassword); sync.forget(); writeAccount(null); setAccount(null); setDialog(null); notify('계정을 삭제했어요. 이 브라우저의 데이터는 그대로예요.'); } catch (err) { setDeleteError(err instanceof ApiError && err.status === 401 ? '비밀번호가 맞지 않아요.' : '계정을 삭제하지 못했어요. 잠시 후 다시 시도해주세요.'); } }}><label className="field-title" htmlFor="delete-password">비밀번호 확인</label><input id="delete-password" type="password" autoComplete="current-password" required minLength={8} value={deletePassword} onChange={e => setDeletePassword(e.target.value)} />{deleteError && <div className="error-box" role="alert">{deleteError}</div>}<div className="modal-actions"><button type="button" data-safe-focus className="button secondary" onClick={() => setDialog(null)}>취소</button><button className="button danger-button" disabled={deletePassword.length < 8}>계정 삭제</button></div></form></Modal>}
     {['reset', 'deleteHistory', 'resetTaste'].includes(dialog || '') && <Modal neutral title={dialog === 'reset' ? '이 브라우저의 데이터를 초기화할까요?' : dialog === 'resetTaste' ? `${categoryLabel[category]} 취향을 초기화할까요?` : '이 추천 기록을 삭제할까요?'} onClose={() => setDialog(null)}><p className="modal-description">{dialog === 'reset' ? account && storageBlocked ? '이 브라우저의 손상된 데이터를 지워요. 로그인 중이라 계정에 저장된 취향·기록을 다시 받아와요.' : account ? '이 브라우저의 취향, 즐겨찾기와 추천 기록을 모두 삭제해요. 로그인 중이라 계정에 저장된 데이터도 함께 지워져요. 이 브라우저에서만 지우려면 내 계정의 "로그아웃하고 이 브라우저에서 지우기"를 쓰세요.' : '이 브라우저의 취향, 즐겨찾기와 추천 기록을 모두 삭제해요.' : dialog === 'resetTaste' ? '이 분야의 선호 항목과 장기 비선호를 삭제해요. 즐겨찾기와 기록은 유지해요.' : '삭제한 기록은 복구할 수 없어요. 취향과 즐겨찾기는 유지해요.'}</p><div className="modal-actions"><button data-safe-focus className="button secondary" onClick={() => setDialog(null)}>취소</button><button className="button danger-button" onClick={() => { if (dialog === 'reset') { if (!clearBrowserData(['nowrecommend-auth-v1', ADULT_KEY])) { notify('데이터를 삭제하지 못했어요.'); setDialog(null); return; } if (storageBlocked) sync.forget(false); setStorageBlocked(false); setStore(emptyStore()); setSession(newSession()); setActive(false); setToast(null); navigate('home'); } else if (dialog === 'resetTaste') { setStore(s => ({ ...s, profiles: { ...s.profiles, [category]: { selected: [], tags: [], disliked: [] } } })); } else setStore(s => ({ ...s, history: s.history.filter(h => h.id !== deleteId) })); setDialog(null); notify('삭제했어요.'); }}>삭제하기</button></div></Modal>}

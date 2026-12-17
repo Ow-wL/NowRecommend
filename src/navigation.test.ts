@@ -38,3 +38,8 @@ it('the terms and the privacy policy have addresses of their own', () => {
   expect(parseRoute('#/privacy').page).toBe('privacy');
   expect(routeFor({ ...defaultView, page: 'privacy' })).toBe('#/privacy');
 });
+
+it('the operator notice has an address of its own, shown without an account (2026-12-18)', () => {
+  expect(parseRoute('#/notice').page).toBe('notice');
+  expect(routeFor({ ...defaultView, page: 'notice' })).toBe('#/notice');
+});
